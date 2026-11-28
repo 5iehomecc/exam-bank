@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#000"/>
+    </marker>
+    <marker id="arrb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1f6feb"/>
+    </marker>
+    <marker id="arrg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+
+  <!-- 镜面 MM'：水平主线 + 背面短斜线 -->
+  <path d="M158 430 l-9 13 M176 430 l-9 13 M194 430 l-9 13 M212 430 l-9 13 M230 430 l-9 13 M248 430 l-9 13 M266 430 l-9 13 M284 430 l-9 13 M302 430 l-9 13 M320 430 l-9 13 M338 430 l-9 13 M356 430 l-9 13 M374 430 l-9 13 M392 430 l-9 13 M410 430 l-9 13 M428 430 l-9 13 M446 430 l-9 13 M464 430 l-9 13 M482 430 l-9 13 M500 430 l-9 13 M518 430 l-9 13 M536 430 l-9 13 M554 430 l-9 13 M572 430 l-9 13 M590 430 l-9 13 M608 430 l-9 13 M626 430 l-9 13 M644 430 l-9 13 M662 430 l-9 13 M680 430 l-9 13 M698 430 l-9 13 M716 430 l-9 13 M734 430 l-9 13" stroke="#9aa0a6" stroke-width="1.4" fill="none"/>
+  <line x1="150" y1="430" x2="750" y2="430" stroke="#000" stroke-width="2.6"/>
+  <text x="146" y="462" font-size="20" text-anchor="middle">M</text>
+  <text x="754" y="462" font-size="20" text-anchor="middle">M′</text>
+
+  <!-- 法线 ON（竖直虚线） -->
+  <line x1="450" y1="430" x2="450" y2="108" stroke="#555" stroke-width="1.8" stroke-dasharray="7 6"/>
+  <text x="450" y="98" font-size="21" text-anchor="middle">N</text>
+
+  <!-- 入射光线 AO（左上 -> O），∠AON=45° -->
+  <line x1="270" y1="250" x2="450" y2="430" stroke="#000" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="250" y="244" font-size="21">A</text>
+
+  <!-- 反射候选 OB(30°) / OC(45°,正确) / OD(60°) -->
+  <line x1="450" y1="430" x2="555" y2="248" stroke="#9aa0a6" stroke-width="1.8" marker-end="url(#arrg)"/>
+  <line x1="450" y1="430" x2="613" y2="267" stroke="#1f6feb" stroke-width="3.6" marker-end="url(#arrb)"/>
+  <line x1="450" y1="430" x2="649" y2="315" stroke="#9aa0a6" stroke-width="1.8" marker-end="url(#arrg)"/>
+  <text x="566" y="246" font-size="21" fill="#666">B</text>
+  <text x="626" y="266" font-size="21" fill="#1f6feb" font-weight="bold">C</text>
+  <text x="662" y="318" font-size="21" fill="#666">D</text>
+
+  <!-- O 点 -->
+  <circle cx="450" cy="430" r="4.2" fill="#000"/>
+  <text x="450" y="462" font-size="21" text-anchor="middle">O</text>
+
+  <!-- 角度弧：入射侧 45°（左） -->
+  <path d="M450 372 A58 58 0 0 0 409 389" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="402" y="372" font-size="16">45°</text>
+  <!-- 反射侧 30°/45°/60°（同心、不同半径） -->
+  <path d="M450 386 A44 44 0 0 1 472 392" fill="none" stroke="#9aa0a6" stroke-width="1.4"/>
+  <text x="474" y="383" font-size="14" fill="#666">30°</text>
+  <path d="M450 370 A60 60 0 0 1 492.4 387.6" fill="none" stroke="#1f6feb" stroke-width="1.7"/>
+  <text x="498" y="368" font-size="16" fill="#1f6feb">45°</text>
+  <path d="M450 354 A76 76 0 0 1 515.8 392" fill="none" stroke="#9aa0a6" stroke-width="1.4"/>
+  <text x="522" y="386" font-size="14" fill="#666">60°</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1216" width="1760" height="1216" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1760" height="1216" fill="white"/>
+<line x1="344.496" y1="733.637" x2="1396.714" y2="733.637" stroke="#737373" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="513.603" y1="1165.798" x2="513.603" y2="151.160" stroke="#737373" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="1396.714" y1="733.637" x2="1372.288" y2="719.545" stroke="#737373" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="1396.714" y1="733.637" x2="1372.288" y2="747.730" stroke="#737373" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="513.603" y1="151.160" x2="527.695" y2="175.586" stroke="#737373" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="513.603" y1="151.160" x2="499.511" y2="175.586" stroke="#737373" stroke-width="1.596" stroke-linecap="butt"/>
+<polygon points="889.395,733.637 1077.291,1059.083 1265.187,733.637 1077.291,408.192" fill="#d7e6f8" stroke="#5b7fb0" stroke-width="1.862"/>
+<polygon points="419.655,245.469 607.551,570.915 983.343,570.915 795.447,245.469" fill="#eafaf1" stroke="#27ae60" stroke-width="1.862"/>
+<line x1="513.603" y1="733.637" x2="908.184" y2="50.202" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="889.395" y1="733.637" x2="1265.187" y2="733.637" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="607.551" y1="570.915" x2="607.551" y2="733.637" stroke="#666666" stroke-width="1.729" stroke-dasharray="6 5" stroke-linecap="butt"/>
+<line x1="795.447" y1="245.469" x2="795.447" y2="733.637" stroke="#666666" stroke-width="1.729" stroke-dasharray="6 5" stroke-linecap="butt"/>
+<line x1="889.395" y1="733.637" x2="983.343" y2="570.915" stroke="#9b59b6" stroke-width="2.394" stroke-dasharray="9 6" stroke-linecap="butt"/>
+<path d="M 607.551 722.364 L 596.277 722.364 L 596.277 733.637" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<path d="M 795.447 722.364 L 784.173 722.364 L 784.173 733.637" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<text x="487.297" y="758.064" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="889.395" y="765.580" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="1287.734" y="756.185" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="607.551" y="765.580" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">N</text>
+<text x="795.447" y="765.580" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">M</text>
+<text x="577.487" y="567.157" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="817.994" y="234.195" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="1011.527" y="567.157" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
+<text x="391.470" y="234.195" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">F</text>
+<text x="1101.717" y="393.160" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">H</text>
+<text x="1101.717" y="1074.114" font-size="17.290" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">G</text>
+<text x="1415.504" y="744.911" font-size="17.290" fill="#595959" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x</text>
+<text x="536.150" y="136.128" font-size="17.290" fill="#595959" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">y</text>
+</svg>
