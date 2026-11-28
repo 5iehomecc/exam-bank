@@ -1,4 +1,4 @@
-# 试卷题库（v2.8.0）
+# 试卷题库（v2.9.0）
 
 本地只读的习题试卷库，覆盖小学、中学（初中 / 高中）等学段。数据来自本应用目录下
 `试题题库\` 中已拆分的独立试题 md，**不改动、不移动任何源文件**。
@@ -96,7 +96,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 - **中栏**：题目卡片。搜索命中的关键词会高亮，卡片左侧 ★ 可收藏到选题夹。
 - **右栏**：完整题干、配图、解析。解析默认折叠，点一下展开，也可一键全展开。
 - **配图悬浮窗**：单击右栏配图弹出独立悬浮窗，可拖动标题栏移动、拖右下角改尺寸、以图片中心为锚滚轮缩放（25%–600%），多图并存并自动错开；主页面的题干与解答始终保持可见，双击复位、✕ 或 Esc 关闭。
-- **原题 / 答案 PDF**：题详情头部按卷挂「原题 PDF / 答案 PDF」按钮，点击在题目上方内嵌展开（iframe），原题版与答案版可标签切换，也可「新窗口打开」兜底；左栏「仅看有原题 PDF」可筛出带卷内 PDF 的试卷。
+- **原题 / 答案 PDF**：题详情头部按「同卷目录」精准挂「原题 PDF / 原题+答案 PDF / 答案 PDF」按钮（学科根目录散题不跨目录误挂），点击在题目上方内嵌展开（iframe），多份 PDF 可标签切换，也可「新窗口打开」兜底；左栏「仅看有 PDF」按题目是否有真实关联 PDF 过滤。
+- **全部 PDF 库**：左栏「📚 全部 PDF 库」列出题库层全部 PDF（含含答案版与独立答案册，共 142 个），支持学科/类型筛选、文件名搜索、iframe 预览与新窗口打开，方便浏览未拆题整卷（语文/英语等）与答案版。
 - **选题夹**：「只看收藏」筛出收藏题，「导出 MD」把这批题连同解析导出成一份 Markdown。
 - **色彩方案**：头部右侧的配色按钮，可在「青瓷 / 纸墨 / 纯白」之间切换（默认青瓷），选择会记在本机浏览器里；
   想直接指定可用 `?theme=celadon|paper|white`。
@@ -113,7 +114,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 ```
 
-当前索引规模：2490 题 / 102 套试卷 / 127 个知识点，跳过 0；`questions.json` 约 5.5 MB。
+当前索引规模：2555 题 / 105 套试卷 / 133 个知识点，跳过 0；`questions.json` 约 6.3 MB（含 142 个 PDF 的全量索引）。
 
 ## 已知情况
 
@@ -137,5 +138,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 ## 版本号怎么改
 
-只改 `VERSION` 文件一行，然后重启即可：页面徽标、`/api/meta`、启动横幅、`serve.ps1 -Version`、
-`build-index.ps1 -Version` 都会跟着变。同时在 `CHANGELOG.md` 记一条。
+只改 `VERSION` 文件一行，然后在 `CHANGELOG.md` 记一条。`/api/meta`、启动横幅、`serve.ps1 -Version`、
+`build-index.ps1 -Version` 在重启/重跑后读取新版本；页面徽标读的是 `questions.json` 的 `meta.version`，
+改完 `VERSION` 需再跑一次 `build-index.ps1` 重建索引（或重启服务让其在索引过期时自动重建）才会刷新。
