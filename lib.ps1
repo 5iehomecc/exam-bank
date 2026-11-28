@@ -331,6 +331,32 @@ function Get-QBKnowledgeTree {
     return $tree
 }
 
+function Get-QBPdfKind {
+    # 原题卷 source / 独立答案册 answer / 整卷含答案 both（如“试卷及答案”“（含答案）”）
+    param([string]$Name)
+    if ($Name -notmatch '答案|解析|详解|answer') { return 'source' }
+    if ($Name -match '含答案|及答案|含解析|原题[^-]*答案|答案[^-]*原题') { return 'both' }
+    return 'answer'
+}
+
+function Get-QBPdfSubject {
+    # 按路径学科目录 + 文件名前缀推断 PDF 学科；几何 GEO 归入数学
+    param([string]$Rel, [string]$Name)
+    $all = ($Rel + ' ' + $Name)
+    if ($all -match '初中数学|数学|GEO-|MAT-') { return '数学' }
+    if ($all -match '初中物理|物理|PHY-') { return '物理' }
+    if ($all -match '初中语文|语文|CHI-') { return '语文' }
+    if ($all -match '初中英语|英语|ENG-') { return '英语' }
+    if ($all -match '初中小四门|地理|生物|历史|道法|政治') {
+        if ($Name -match '地理') { return '地理' }
+        if ($Name -match '生物') { return '生物' }
+        if ($Name -match '历史') { return '历史' }
+        if ($Name -match '道法|政治') { return '道法' }
+        return '小四门'
+    }
+    return '其他'
+}
+
 function New-QBIndex {
     param([string]$Vault, [string]$Sub, [string]$Out)
 
@@ -344,7 +370,6 @@ function New-QBIndex {
 
     $items = New-Object System.Collections.Generic.List[object]
     $skipped = 0
-    $paperDirs = @{}
     $sw = [Diagnostics.Stopwatch]::StartNew()
 
     $files = Get-ChildItem -LiteralPath $rootFull -Recurse -File -Force |
@@ -369,7 +394,6 @@ function New-QBIndex {
         $tags = @(Get-QBList $fm['tags'])
 
         $paper = $f.Directory.Name
-        if (-not $paperDirs.ContainsKey($paper)) { $paperDirs[$paper] = $f.DirectoryName }
         $relDir = $f.Directory.FullName.Substring($rootFull.Length).TrimStart('\')
         $category = ''
         if ($relDir) { $category = ($relDir -split '\\')[0] }
@@ -431,22 +455,47 @@ function New-QBIndex {
     }
     $items.Sort($comparison)
 
-    # 扫描每个拆题卷目录里的 PDF：仅 A 侧题目目录（B 镜像在文件扫描阶段已排除），
-    # 不纳入散落在学科根目录、尚未拆题的 PDF。文件名含答案/解析/详解判为答案版。
-    $paperPdfs = [ordered]@{}
-    foreach ($paperName in $paperDirs.Keys) {
-        $dirFull = $paperDirs[$paperName]
-        if (-not (Test-Path -LiteralPath $dirFull -PathType Container)) { continue }
-        $pdfs = @(Get-ChildItem -LiteralPath $dirFull -File -Force -Filter '*.pdf' | Sort-Object Name)
-        if ($pdfs.Count -eq 0) { continue }
-        $list = @()
-        foreach ($p in $pdfs) {
-            # 「(含答案)」仍是原题卷，不算答案版；答案版/详解/解析版或文件名以答案收尾才归类 answer
-            $isAnswer = ($p.Name -notmatch '含答案') -and ($p.Name -match '答案版|详解|解析版|answer|答案[-_.）)]|答案$')
-            $kind = if ($isAnswer) { 'answer' } else { 'source' }
-            $list += [pscustomobject]@{ file = $p.Name; kind = $kind }
+    # ===== 全局 PDF 索引：递归扫描题库层全部 PDF（含语英/小四门等未拆题整卷）=====
+    $pdfIndex = New-Object System.Collections.Generic.List[object]
+    $pdfByDir = @{}
+    $pdfFiles = Get-ChildItem -LiteralPath $rootFull -Recurse -File -Force -Filter '*.pdf' -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -notmatch '\\\.' } |
+                Sort-Object FullName
+    foreach ($p in $pdfFiles) {
+        $relPdf = $p.FullName.Substring($vaultFull.Length).TrimStart('\').Replace('\', '/')
+        $dirPdf = $relPdf.Substring(0, $relPdf.LastIndexOf('/'))
+        $rec = [pscustomobject]@{
+            rel     = $relPdf
+            name    = $p.Name
+            dir     = $dirPdf
+            subject = (Get-QBPdfSubject -Rel $relPdf -Name $p.Name)
+            paper   = $p.Directory.Name
+            kind    = (Get-QBPdfKind -Name $p.Name)
+            size    = [int64]$p.Length
         }
-        $paperPdfs[$paperName] = $list
+        [void]$pdfIndex.Add($rec)
+        if (-not $pdfByDir.ContainsKey($dirPdf)) { $pdfByDir[$dirPdf] = New-Object System.Collections.ArrayList }
+        [void]$pdfByDir[$dirPdf].Add($rec)
+    }
+
+    # ===== 题目 → PDF 精准关联：仅“卷目录”内同目录关联（拆题卷的原题/答案）；
+    # 学科根目录（试题题库/<学科>）下的散题不做目录级挂载——该层混放多卷 PDF，同目录不等于同卷，
+    # 强行关联会把无关 PDF 挂到题上；散题可通过“全部 PDF”库浏览。不做跨目录模糊匹配，避免误挂。 =====
+    $itemPdfs = [ordered]@{}
+    $pdfKindOrder = @{ source = 0; both = 1; answer = 2 }
+    $subPrefix = $Sub + '/'
+    foreach ($it in $items) {
+        $itemDir = $it.rel.Substring(0, $it.rel.LastIndexOf('/'))
+        $relToRoot = $it.rel
+        if ($relToRoot.StartsWith($subPrefix)) { $relToRoot = $relToRoot.Substring($subPrefix.Length) }
+        $dirToRoot = $relToRoot.Substring(0, $relToRoot.LastIndexOf('/'))
+        $depthToRoot = ($dirToRoot -split '/').Count
+        if ($depthToRoot -le 2) { continue }
+        if (-not $pdfByDir.ContainsKey($itemDir)) { continue }
+        $list = @($pdfByDir[$itemDir] | Sort-Object @{ Expression = { $pdfKindOrder[$_.kind] } }, @{ Expression = { $_.name } })
+        if ($list.Count -gt 0) {
+            $itemPdfs[$it.id] = @($list | ForEach-Object { [pscustomobject]@{ rel = $_.rel; name = $_.name; kind = $_.kind } })
+        }
     }
 
     $kpCount = @{}
@@ -504,7 +553,8 @@ function New-QBIndex {
         source         = $Sub
         count          = $items.Count
         papers         = $papers.Count
-        papersWithPdf  = $paperPdfs.Count
+        pdfCount       = $pdfIndex.Count
+        itemsWithPdf   = $itemPdfs.Count
         knowledgeCount = $kpCount.Count
         skipped        = $skipped
         elapsedMs      = $elapsedMs
@@ -515,7 +565,8 @@ function New-QBIndex {
         knowledgeCounts  = $kpCount
         knowledgeSubjects = $kpSubj
         kpTree           = $kpTree
-        paperPdfs        = $paperPdfs
+        pdfIndex         = $pdfIndex
+        itemPdfs         = $itemPdfs
         items            = $items
     }
 

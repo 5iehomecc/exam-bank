@@ -320,6 +320,43 @@ details.ans[open] summary::before{transform:rotate(90deg)}
     box-shadow:-16px 0 40px var(--shadow-2);display:none}
   .detail.show{display:flex}
 }
+/* 全部 PDF 库覆盖层 */
+.pdf-lib{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center}
+.pdf-lib[hidden]{display:none}
+.pdf-lib-mask{position:absolute;inset:0;background:rgba(20,35,28,.42);backdrop-filter:blur(2px)}
+.pdf-lib-panel{position:relative;width:min(1280px,94vw);height:min(860px,90vh);background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 70px var(--shadow-2);
+  display:flex;flex-direction:column;overflow:hidden}
+.pdf-lib-head{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);
+  background:var(--panel2);flex-wrap:wrap}
+.pdf-lib-title{font-weight:700;font-size:14px;color:var(--txt-strong);white-space:nowrap}
+.pdf-lib-title span{color:var(--dim);font-weight:500;font-size:12px;margin-left:6px}
+.pdf-lib-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.pdf-lib-tools .btn{text-decoration:none;display:inline-flex;align-items:center}
+.pdf-lib-search{height:30px;min-width:220px;padding:0 10px;border:1px solid var(--line);border-radius:8px;
+  background:var(--input-bg);color:var(--txt);font-size:12.5px;outline:none}
+.pdf-lib-search:focus{border-color:var(--accent)}
+.pdf-lib-filters{display:flex;gap:18px;padding:9px 16px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap;background:var(--panel)}
+.pdf-lib-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pdf-lib-group .gl{font-size:11.5px;color:var(--dim2);margin-right:2px}
+.pdf-lib-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,380px) 1fr}
+.pdf-lib-list{overflow:auto;padding:10px;border-right:1px solid var(--line-soft);background:var(--panel2)}
+.pdf-lib-item{display:flex;flex-direction:column;gap:5px;padding:9px 11px;margin-bottom:7px;border:1px solid var(--line);
+  border-radius:10px;background:var(--card-bg);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pdf-lib-item:hover{border-color:var(--accent-line);background:var(--hover-bg)}
+.pdf-lib-item.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-line)}
+.pdf-lib-item .nm{font-size:12.5px;color:var(--txt-strong);line-height:1.45;word-break:break-all}
+.pdf-lib-item .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.pdf-lib-item .meta .pp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pdf-lib-badge{padding:1px 7px;border-radius:20px;font-size:10.5px;border:1px solid transparent;white-space:nowrap}
+.pdf-lib-badge.subj{background:var(--accent-soft);color:var(--accent-txt);border-color:var(--accent-line)}
+.pdf-lib-badge.kind-source{background:var(--badge-s-bg);color:var(--badge-s-txt);border-color:var(--badge-s-line)}
+.pdf-lib-badge.kind-both{background:var(--badge-w-bg);color:var(--badge-w-txt);border-color:var(--badge-w-line)}
+.pdf-lib-badge.kind-answer{background:var(--badge-g-bg);color:var(--badge-g-txt);border-color:var(--badge-g-line)}
+.pdf-lib-preview{position:relative;min-width:0;background:#fff}
+.pdf-lib-preview iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+.pdf-lib-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim2);font-size:13px;text-align:center;padding:20px;line-height:1.9}
+@media (max-width:900px){.pdf-lib-body{grid-template-columns:1fr}.pdf-lib-preview{display:none}.pdf-lib-panel{height:92vh}}
 </style>
 </head>
 <body>
@@ -355,7 +392,10 @@ details.ans[open] summary::before{transform:rotate(90deg)}
         <button class="chip" id="favClear">清空</button>
       </div></div>
     <div class="facet"><h3>试卷来源 <span id="c-paper"></span></h3>
-      <div class="chips" style="margin-bottom:7px"><button class="chip" id="favPdf">仅看有原题 PDF</button></div>
+      <div class="chips" style="margin-bottom:7px">
+        <button class="chip" id="favPdf">仅看有 PDF</button>
+        <button class="chip" id="pdfLibBtn">📚 全部 PDF 库</button>
+      </div>
       <select class="select" id="f-paper"><option value="">全部试卷</option></select></div>
     <div class="facet"><h3>知识点树 <span id="c-kp"></span></h3>
       <input class="kpin" id="kpSearch" placeholder="在知识点树中搜索…" autocomplete="off">
@@ -379,6 +419,32 @@ details.ans[open] summary::before{transform:rotate(90deg)}
     <div class="placeholder" id="ph">左侧筛选，点击任意题目<br>在这里查看完整题干、配图与解析</div>
   </div>
 </main>
+
+<!-- 全部 PDF 库覆盖层：全库 PDF（含答案版）筛选 / 搜索 / 内嵌预览 -->
+<div class="pdf-lib" id="pdfLib" hidden>
+  <div class="pdf-lib-mask" id="pdfLibMask"></div>
+  <div class="pdf-lib-panel" role="dialog" aria-modal="true" aria-label="全部 PDF 库">
+    <div class="pdf-lib-head">
+      <div class="pdf-lib-title">📚 全部 PDF 库<span id="pdfLibCount"></span></div>
+      <div class="pdf-lib-tools">
+        <input class="pdf-lib-search" id="pdfLibSearch" placeholder="搜索文件名 / 试卷名…" autocomplete="off">
+        <a class="btn" id="pdfLibOpen" target="_blank" rel="noopener">新窗口打开</a>
+        <button class="btn" id="pdfLibClose">关闭</button>
+      </div>
+    </div>
+    <div class="pdf-lib-filters">
+      <div class="pdf-lib-group" id="pdfLibSubj"></div>
+      <div class="pdf-lib-group" id="pdfLibKind"></div>
+    </div>
+    <div class="pdf-lib-body">
+      <div class="pdf-lib-list" id="pdfLibList"></div>
+      <div class="pdf-lib-preview">
+        <iframe id="pdfLibFrame" title="PDF 预览"></iframe>
+        <div class="pdf-lib-empty" id="pdfLibEmpty">从左侧选择一个 PDF 进行内嵌预览<br>也可点右上角“新窗口打开”在浏览器/阅读器中查看</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 const S = { grade:new Set(), subject:new Set(), type:new Set(), volume:new Set(), kp:new Set(), paper:"", q:"", kpQ:"", sort:"default", page:1, size:40, favOnly:false, onlyPdf:false };
@@ -671,7 +737,7 @@ $("#q").addEventListener("input", e => {
 
 function match(x){
   if(S.favOnly && !FAV.has(x.id)) return false;
-  if(S.onlyPdf && !(DATA.paperPdfs && DATA.paperPdfs[x.paper])) return false;
+  if(S.onlyPdf && !(DATA.itemPdfs && DATA.itemPdfs[x.id] && DATA.itemPdfs[x.id].length)) return false;
   if(S.grade.size && !S.grade.has(x.grade)) return false;
   if(S.subject.size && !S.subject.has(x.subject)) return false;
   if(S.type.size && !S.type.has(x.type)) return false;
@@ -978,8 +1044,9 @@ async function openDetail(id, card){
   const item = ITEMS.find(x => x.id === id);
   if(!item) return;
   const dir = item.rel.split("/").slice(0,-1).join("/");
-  const pdfs = (DATA.paperPdfs && DATA.paperPdfs[item.paper]) || [];
-  const pdfBtns = pdfs.map((p,i) => `<button class="btn" data-pdf="${i}">${p.kind==='answer'?'答案 PDF':'原题 PDF'}</button>`).join("");
+  const pdfs = (DATA.itemPdfs && DATA.itemPdfs[item.id]) || [];
+  const pdfLabel = k => k==='answer' ? '答案 PDF' : (k==='both' ? '原题+答案 PDF' : '原题 PDF');
+  const pdfBtns = pdfs.map((p,i) => `<button class="btn" data-pdf="${i}">${pdfLabel(p.kind)}</button>`).join("");
   const detail = $("#detail");
   detail.classList.add("show");
   detail.innerHTML = `<div class="detail-head">
@@ -1030,7 +1097,7 @@ async function openDetail(id, card){
 
   // 原题 / 答案 PDF 内嵌面板：标签切换、iframe 内嵌、新窗口兜底、可收起
   let pdfPanel = null;
-  const pdfUrl = i => vaultURL((dir ? dir + "/" : "") + pdfs[i].file);
+  const pdfUrl = i => vaultURL(pdfs[i].rel);
   const closePdf = () => {
     if(!pdfPanel) return;
     const frame = pdfPanel.querySelector("#pdfFrame"); if(frame) frame.src = "about:blank";
@@ -1043,7 +1110,7 @@ async function openDetail(id, card){
       pdfPanel.className = "pdf-panel";
       pdfPanel.innerHTML = `
         <div class="pdf-bar">
-          <div class="pdf-tabs">${pdfs.map((p,idx)=>`<button class="pdf-tab" data-i="${idx}">${p.kind==='answer'?'答案':'原题'}</button>`).join("")}</div>
+          <div class="pdf-tabs">${pdfs.map((p,idx)=>`<button class="pdf-tab" data-i="${idx}">${p.kind==='answer'?'答案':(p.kind==='both'?'含答案':'原题')}</button>`).join("")}</div>
           <a class="btn" id="pdfOpen" target="_blank" rel="noopener">新窗口打开</a>
           <button class="btn" id="pdfClose">收起</button>
         </div>
@@ -1061,6 +1128,73 @@ async function openDetail(id, card){
   };
   detail.querySelectorAll("[data-pdf]").forEach(b => b.addEventListener("click", () => showPdf(+b.dataset.pdf)));
 }
+
+/* ============ 全部 PDF 库：浏览全库 PDF（含答案版），学科/类型筛选 + 搜索 + 内嵌预览 ============ */
+const PDFLIB = { subj:"全部", kind:"全部", q:"", sel:null };
+function pdfKindLabel(k){ return k==='answer' ? '答案' : (k==='both' ? '原题+答案' : '原题'); }
+function pdfSize(n){ return n>1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB'; }
+function pdfLibFiltered(){
+  const q = PDFLIB.q.trim().toLowerCase();
+  return (DATA.pdfIndex||[]).filter(p=>{
+    if(PDFLIB.subj!=="全部" && p.subject!==PDFLIB.subj) return false;
+    if(PDFLIB.kind!=="全部" && p.kind!==PDFLIB.kind) return false;
+    if(q && !(p.name.toLowerCase().includes(q) || (p.paper||"").toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+function renderPdfLibFilters(){
+  const subs = ["全部", ...new Set((DATA.pdfIndex||[]).map(p=>p.subject))];
+  $("#pdfLibSubj").innerHTML = '<span class="gl">学科</span>' +
+    subs.map(s=>`<button class="chip${PDFLIB.subj===s?' on':''}" data-ps="${esc(s)}">${esc(s)}</button>`).join("");
+  const kinds = [["全部","全部"],["source","原题"],["both","含答案"],["answer","答案"]];
+  $("#pdfLibKind").innerHTML = '<span class="gl">类型</span>' +
+    kinds.map(([v,t])=>`<button class="chip${PDFLIB.kind===v?' on':''}" data-pk="${v}">${t}</button>`).join("");
+}
+function renderPdfLibList(){
+  const list = pdfLibFiltered();
+  $("#pdfLibCount").textContent = `（${list.length} / ${(DATA.pdfIndex||[]).length}）`;
+  const box = $("#pdfLibList");
+  if(!list.length){ box.innerHTML = '<div class="placeholder" style="height:120px">没有匹配的 PDF</div>'; return; }
+  box.innerHTML = list.map(p=>`
+    <div class="pdf-lib-item${PDFLIB.sel===p.rel?' on':''}" data-rel="${esc(p.rel)}" title="${esc(p.name)}">
+      <div class="nm">${esc(p.name)}</div>
+      <div class="meta">
+        <span class="pdf-lib-badge subj">${esc(p.subject)}</span>
+        <span class="pdf-lib-badge kind-${p.kind}">${pdfKindLabel(p.kind)}</span>
+        <span>${pdfSize(p.size)}</span>
+        <span class="pp">${esc(p.paper||"")}</span>
+      </div>
+    </div>`).join("");
+  box.querySelectorAll(".pdf-lib-item").forEach(el=>el.addEventListener("click",()=>selectPdfLib(el.dataset.rel)));
+}
+function selectPdfLib(rel){
+  const p = (DATA.pdfIndex||[]).find(x=>x.rel===rel);
+  if(!p) return;
+  PDFLIB.sel = rel;
+  $("#pdfLibList").querySelectorAll(".pdf-lib-item").forEach(el=>el.classList.toggle("on", el.dataset.rel===rel));
+  const url = vaultURL(p.rel);
+  $("#pdfLibFrame").src = url;
+  $("#pdfLibOpen").href = url;
+  $("#pdfLibEmpty").style.display = "none";
+}
+function openPdfLib(){
+  if(!DATA.pdfIndex || !DATA.pdfIndex.length){ alert("索引中没有 PDF 数据，请先运行 build-index.ps1 重建索引。"); return; }
+  renderPdfLibFilters();
+  renderPdfLibList();
+  $("#pdfLib").hidden = false;
+  if(PDFLIB.sel) selectPdfLib(PDFLIB.sel);
+}
+function closePdfLib(){
+  $("#pdfLib").hidden = true;
+  $("#pdfLibFrame").src = "about:blank";
+}
+$("#pdfLibBtn").addEventListener("click", openPdfLib);
+$("#pdfLibClose").addEventListener("click", closePdfLib);
+$("#pdfLibMask").addEventListener("click", closePdfLib);
+$("#pdfLibSearch").addEventListener("input", e=>{ PDFLIB.q = e.target.value; renderPdfLibList(); });
+$("#pdfLibSubj").addEventListener("click", e=>{ const b=e.target.closest("[data-ps]"); if(!b)return; PDFLIB.subj=b.dataset.ps; renderPdfLibFilters(); renderPdfLibList(); });
+$("#pdfLibKind").addEventListener("click", e=>{ const b=e.target.closest("[data-pk]"); if(!b)return; PDFLIB.kind=b.dataset.pk; renderPdfLibFilters(); renderPdfLibList(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#pdfLib").hidden) closePdfLib(); });
 </script>
 </body>
 </html>
