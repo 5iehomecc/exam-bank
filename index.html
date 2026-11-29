@@ -171,6 +171,8 @@ aside::-webkit-scrollbar-thumb,.list::-webkit-scrollbar-thumb,.detail-body::-web
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-txt)}
 .chip .n{color:var(--dim2);margin-left:5px;font-size:11px}
 .chip.on .n{color:var(--accent-ink)}
+.chip:disabled{opacity:.38;cursor:not-allowed}
+.chip:disabled .n{color:var(--dim2)}
 .kp-list{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto;padding-right:4px}
 .kp{
   display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:7px;cursor:pointer;
@@ -1247,47 +1249,67 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#pdfLib").h
 /* ============ 历年作文库：语英整卷作文/书面表达，真题为主、练习可切换，筛选/搜索/详情/导出 ============ */
 const ESSAYLIB = { subj:"全部", grade:"全部", year:"全部", kind:"real", q:"", sel:null };
 function essayKindLabel(e){ return e.isReal ? (e.kind || "真题") : "练习/复习"; }
-function essayFiltered(){
-  const q = ESSAYLIB.q.trim().toLowerCase();
-  return ESSAYS.filter(e=>{
-    if(ESSAYLIB.subj!=="全部" && e.subject!==ESSAYLIB.subj) return false;
-    if(ESSAYLIB.grade!=="全部" && e.grade!==ESSAYLIB.grade) return false;
-    if(ESSAYLIB.year!=="全部" && (e.year||"未标注")!==ESSAYLIB.year) return false;
+function essayMatch(e, ignore){
+  if(ignore!=="subj" && ESSAYLIB.subj!=="全部" && e.subject!==ESSAYLIB.subj) return false;
+  if(ignore!=="grade" && ESSAYLIB.grade!=="全部" && e.grade!==ESSAYLIB.grade) return false;
+  if(ignore!=="year" && ESSAYLIB.year!=="全部" && (e.year||"未标注")!==ESSAYLIB.year) return false;
+  if(ignore!=="kind"){
     if(ESSAYLIB.kind==="real" && !e.isReal) return false;
     if(ESSAYLIB.kind==="practice" && e.isReal) return false;
-    if(q){
-      const hay = (e.title+" "+e.stem+" "+(e.topic||"")+" "+e.paper+" "+(e.search||"")).toLowerCase();
-      if(!hay.includes(q)) return false;
-    }
-    return true;
+  }
+  const q = ESSAYLIB.q.trim().toLowerCase();
+  if(q){
+    const hay = (e.title+" "+e.stem+" "+(e.topic||"")+" "+e.paper+" "+(e.search||"")).toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+function essayFiltered(){ return ESSAYS.filter(e=>essayMatch(e)); }
+function essayFacetBase(dim){ return ESSAYS.filter(e=>essayMatch(e,dim)); }
+function essayChip(group, val, label, cnt, disabled){
+  const on = ESSAYLIB[group]===val;
+  return `<button class="chip${on?" on":""}" data-eg="${group}" data-ev="${esc(val)}"${disabled?" disabled":""}>${esc(label)}<span class="n">${cnt||0}</span></button>`;
+}
+function normalizeEssayLib(){
+  ["subj","grade","year","kind"].forEach(dim=>{
+    const cur = ESSAYLIB[dim];
+    if(cur==="全部" || cur==="all") return;
+    const base = essayFacetBase(dim);
+    let ok = false;
+    if(dim==="subj") ok = base.some(e=>e.subject===cur);
+    else if(dim==="grade") ok = base.some(e=>e.grade===cur);
+    else if(dim==="year") ok = base.some(e=>(e.year||"未标注")===cur);
+    else if(dim==="kind") ok = base.some(e=>cur==="real"?e.isReal:!e.isReal);
+    if(!ok) ESSAYLIB[dim] = dim==="kind" ? "all" : "全部";
   });
 }
-function essayChip(group, val, label, cnt){
-  const on = ESSAYLIB[group]===val;
-  return `<button class="chip${on?" on":""}" data-eg="${group}" data-ev="${esc(val)}">${esc(label)}<span class="n">${cnt||0}</span></button>`;
-}
 function renderEssayFilters(){
-  const all = ESSAYS;
-  const subjCnt = {}; all.forEach(e=>subjCnt[e.subject]=(subjCnt[e.subject]||0)+1);
-  const subs = ["全部", ...Object.keys(subjCnt).sort((a,b)=>subjCnt[b]-subjCnt[a])];
+  const subjBase = essayFacetBase("subj");
+  const subjCnt = {}; subjBase.forEach(e=>subjCnt[e.subject]=(subjCnt[e.subject]||0)+1);
+  const subs = Object.keys(subjCnt).sort((a,b)=>subjCnt[b]-subjCnt[a]);
   $("#essayLibSubj").innerHTML = '<span class="gl">学科</span>' +
-    subs.map(s=>essayChip("subj", s, s, s==="全部"?all.length:subjCnt[s])).join("");
-  const gCnt = {}; all.forEach(e=>{ if(e.grade) gCnt[e.grade]=(gCnt[e.grade]||0)+1; });
+    essayChip("subj","全部","全部",subjBase.length) +
+    subs.map(s=>essayChip("subj",s,s,subjCnt[s])).join("");
+  const gradeBase = essayFacetBase("grade");
+  const gCnt = {}; gradeBase.forEach(e=>{ if(e.grade) gCnt[e.grade]=(gCnt[e.grade]||0)+1; });
   const grades = ["七年级","八年级","九年级"].filter(g=>gCnt[g]);
   $("#essayLibGrade").innerHTML = '<span class="gl">年级</span>' +
-    essayChip("grade","全部","全部",all.length) +
+    essayChip("grade","全部","全部",gradeBase.length) +
     grades.map(g=>essayChip("grade",g,g.replace("年级",""),gCnt[g])).join("");
-  const yCnt = {}; all.forEach(e=>{ const y=e.year||"未标注"; yCnt[y]=(yCnt[y]||0)+1; });
-  const years = [...new Set(all.map(e=>e.year||"未标注"))].sort((a,b)=>{
+  const yearBase = essayFacetBase("year");
+  const yCnt = {}; yearBase.forEach(e=>{ const y=e.year||"未标注"; yCnt[y]=(yCnt[y]||0)+1; });
+  const years = [...new Set(yearBase.map(e=>e.year||"未标注"))].sort((a,b)=>{
     if(a==="未标注") return 1; if(b==="未标注") return -1; return b.localeCompare(a);
   });
   $("#essayLibYear").innerHTML = '<span class="gl">年份</span>' +
-    essayChip("year","全部","全部",all.length) +
+    essayChip("year","全部","全部",yearBase.length) +
     years.map(y=>essayChip("year",y,y,yCnt[y])).join("");
-  const kCnt = { real: all.filter(e=>e.isReal).length, practice: all.filter(e=>!e.isReal).length };
-  const kinds = [["real","真题"],["all","全部"],["practice","练习/复习"]];
+  const kindBase = essayFacetBase("kind");
+  const kReal = kindBase.filter(e=>e.isReal).length;
+  const kPrac = kindBase.filter(e=>!e.isReal).length;
+  const kinds = [["real","真题",kReal],["all","全部",kindBase.length],["practice","练习/复习",kPrac]];
   $("#essayLibKind").innerHTML = '<span class="gl">来源</span>' +
-    kinds.map(([v,t])=>essayChip("kind",v,t, v==="all"?all.length:kCnt[v])).join("");
+    kinds.map(([v,t,c])=>essayChip("kind",v,t,c, v!=="all" && c===0)).join("");
 }
 function renderEssayList(){
   const list = essayFiltered();
@@ -1386,12 +1408,13 @@ function exportEssayList(){
 $("#essayLibBtn").addEventListener("click", openEssayLib);
 $("#essayLibClose").addEventListener("click", closeEssayLib);
 $("#essayLibMask").addEventListener("click", closeEssayLib);
-$("#essayLibSearch").addEventListener("input", e=>{ ESSAYLIB.q=e.target.value; renderEssayList(); });
+$("#essayLibSearch").addEventListener("input", e=>{ ESSAYLIB.q=e.target.value; normalizeEssayLib(); renderEssayFilters(); renderEssayList(); });
 $("#essayLibExport").addEventListener("click", exportEssayList);
 ["essayLibSubj","essayLibGrade","essayLibYear","essayLibKind"].forEach(id=>{
   $("#"+id).addEventListener("click", e=>{
-    const b=e.target.closest("[data-eg]"); if(!b) return;
+    const b=e.target.closest("[data-eg]"); if(!b || b.disabled) return;
     ESSAYLIB[b.dataset.eg]=b.dataset.ev;
+    normalizeEssayLib();
     renderEssayFilters(); renderEssayList();
   });
 });
