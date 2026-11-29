@@ -1,4 +1,4 @@
-# 试卷题库（v2.10.2）
+# 试卷题库（v2.10.3）
 
 本地只读的习题试卷库，覆盖小学、中学（初中 / 高中）等学段。数据来自本应用目录下
 `试题题库\` 中已拆分的独立试题 md，**不改动、不移动任何源文件**。
@@ -86,8 +86,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 - 选了取消：已有可用配置就沿用上次的（只提示一句，不再追问）；第一次用且没配置则提示无法启动并退出。
 - `port` / `idleExit`：起始端口、无心跳多少秒后自动退出，可省略（默认 8787 / 300）。
 - 手改 config 写错（指向没有 `*-Q*.md` 的文件夹）时，启动会直接拒绝并让你重新选，不会带着空库跑。
-- 给别人用：整个文件夹发过去或推到 GitHub，对方解压后双击 `启动题库.bat`，第一次会自己弹框让选题库层；
-  `config.json` 用相对路径、不含本机绝对路径，可随仓库一起入库。
+- 给别人用：整个文件夹发过去或推到 GitHub，对方解压后双击 `启动题库.bat`，第一次会自己弹框让选题库层并自动生成本机 `config.json`；
+  `config.json` 是本机配置（含相对路径、端口、空闲退出等），已加入 `.gitignore`、**不随仓库入库**，仓库另附 `config.example.json` 模板供参考。
 
 ## 文件说明
 
@@ -97,9 +97,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 | `CHANGELOG.md` | 版本变更记录 |
 | `LICENSE` | MIT 许可 |
 | `.gitattributes` | 换行约定：`.bat` 强制 CRLF（保证 clone 下来能直接双击）、前端与 JSON 用 LF |
-| `config.json` | **题库路径配置**（vault / sub / port / idleExit）；vault 用相对程序目录的路径，不含本机绝对路径 |
-| `config.example.json` | 配置模板，给别人的参考 |
-| `.gitignore` | 忽略 `__pycache__/`、`*.pyc` 与本地 `*.bak-*` 备份；`questions.json` 是可再生的索引产物 |
+| `config.json` | **本机题库路径配置**（vault / sub / port / idleExit）；vault 用相对程序目录的路径，不含本机绝对路径；已被 `.gitignore` 忽略、不入库，首次启动自动生成 |
+| `config.example.json` | 配置模板（随仓库入库），新克隆可复制为 `config.json` 后按本机路径修改 |
+| `.gitignore` | 忽略本机 `config.json`、`__pycache__/`、`*.pyc` 与本地 `*.bak-*` 备份；`questions.json` 是可再生的索引产物（当前随版本提交，克隆后可直接运行） |
 | `启动题库.bat` | 唯一的入口 bat：启动服务；首次/换库时在里面选题库文件夹，关页面自动停 |
 | `serve.ps1` | 本地只读服务：启动引导（选择题库文件夹、确认上次路径）、页面、`/api/questions`、`/api/meta`（版本/库名/路径）、`/api/ping`（心跳）、`/vault/`（只开放题库那一层）、`/assets/` |
 | `lib.ps1` | 索引核心逻辑 + 配置读写 + 文件夹选择框：扫描试题 md 的 frontmatter，推导年级/学科/题型，解析知识点体系文件，生成 `questions.json`；并从语文/英语整卷 MD 派生作文索引 `essays`（不拆题、不改源文件） |

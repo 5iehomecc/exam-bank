@@ -2,6 +2,15 @@
 
 版本号唯一来源是根目录的 `VERSION` 文件。改版本号只需改这一处，页面、服务、索引构建都会自动读取。
 
+## v2.10.3 — 2026-11-29
+
+- **修：`/api/questions` 缓存接口内存泄漏（连续请求私有内存阶梯上涨）**：上一版新增的索引字节缓存 `Get-QBQuestionsBytes` 用 `return $byte[]` 返回，Windows PowerShell 5.1 的函数管道会把 6.77MB 的 `byte[]` 枚举成数百万个装箱 `byte`，调用方再绑定到 `[byte[]]` 时产生上百 MB 临时对象且不及时回收；压测连续 5 次 questions 私有内存到 365MB、再 2 次到 697MB。改为 `Write-Output -NoEnumerate` 原样返回字节数组，重复请求复用同一份缓存；PS5.1 压测连续 5 次 questions + 6 次 9.2MB PDF 后私有内存稳定在约 75MB。
+- **性能：大文件改流式发送**：`/vault/` 与 `/assets/` 由 `ReadAllBytes` 整文件入内存改为 `FileStream` 64KB 分块拷贝（新增 `Send-FileResponse`），9.2MB PDF 下载前后服务端工作集增量约 0；`/vault/` 图片/PDF 等静态资源 `Cache-Control: max-age=3600`，Markdown 仍 `no-store` 保证解析实时。
+- **性能/健壮性：索引字节按 mtime 缓存、请求异常不再静默**：`/api/questions` 首次读取后按 `questions.json` 的 `LastWriteTime` 复用内存字节，索引未变不重复读盘；主循环单请求异常改为打印 `[!] 请求处理异常：…`，连接仍在 `finally` 关闭。
+- **性能（前端）：首屏关键路径瘦身**：`boot()` 不再串行等待 `/api/meta`（源路径仅用于顶部展示与详情跳转，改为后台加载），`questions.json` 立即请求；试卷下拉计数由 O(卷×题) 的逐卷 `filter` 改为一次 `countBy("paper")`；切换题目/重开详情前先把旧详情内 PDF iframe 置 `about:blank`，避免大 PDF 查看器驻留。
+- **仓库：本机 `config.json` 停止跟踪**：该文件含本机相对路径、端口与空闲退出等个性化配置，加入 `.gitignore` 并从 Git 索引移除（**磁盘文件保留**，本地启动不受影响）；仓库保留 `config.example.json` 模板，新克隆首次启动仍会自动引导选择/探测题库并生成本机配置。
+- **校验**：`serve.ps1` PowerShell 语法解析通过、`index.html` 内联脚本 vm 语法校验通过；Windows PowerShell 5.1 冒烟 8 项全过（`/api/meta`、`/api/questions` 6,771,234 字节、`/assets/tex-svg.js` 2,108,580 字节、9.2MB PDF GET/HEAD、md `no-store`、不存在文件 404）；内存压测无阶梯增长；重建 `questions.json`，题量/卷数/PDF/作文计数不回归。
+
 ## v2.10.2 — 2026-11-29
 
 - **修：作文库筛选计数不联动导致“chip 有数字、列表却为空”**：原 `renderEssayFilters` 的学科 / 年级 / 年份 / 来源 chip 计数全部基于全量 `ESSAYS`，而列表 `essayFiltered` 叠加当前全部条件；先选学科（如语文）再点只在其他学科存在的年份（如 2018）时，chip 仍显示全局计数、点击后列表为空。改为 **faceted 联动计数**：每个维度的 chip 数字按“应用除该维度外的当前筛选（含搜索词）”后的结果统计，选定学科后年份只保留该学科下确实有结果的选项；零计数的具体选项自动置灰 `disabled` 不可点；切换维度或输入搜索后 `normalizeEssayLib()` 自动把在新组合下失效的选中维度重置为“全部”，搜索时筛选计数同步联动。浏览器实测：默认真题 25（英语 18 / 语文 7，年份 2026:18 / 2025:4 / 2020:2 / 2018:1）；选语文后年份仅 2026:7、练习来源 0 置灰，再选 2026 学科计数联动为全部 18 / 英语 11 / 语文 7，列表始终非空；恢复默认计数一致。
