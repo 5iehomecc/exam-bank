@@ -202,6 +202,21 @@ Write-Host ('[i] 题库路径：' + $VaultAbs + '\' + $Sub)
 $AppDir = $PSScriptRoot
 $QJson = Join-Path $AppDir 'questions.json'
 
+# /api/questions 内存缓存：按文件 LastWriteTime 失效，避免每次请求都把整份索引读盘
+$script:QJsonCache = $null
+$script:QJsonCacheMtime = [datetime]::MinValue
+function Get-QBQuestionsBytes {
+    if (-not (Test-Path -LiteralPath $QJson)) { return $null }
+    $fi = Get-Item -LiteralPath $QJson
+    if ($null -eq $script:QJsonCache -or $fi.LastWriteTime -ne $script:QJsonCacheMtime) {
+        $script:QJsonCache = [IO.File]::ReadAllBytes($QJson)
+        $script:QJsonCacheMtime = $fi.LastWriteTime
+    }
+    # 必须 -NoEnumerate：byte[] 经函数管道 return 会被枚举成数百万个装箱 byte，
+    # 调用方再绑定到 [byte[]] 时产生上百 MB 临时对象（PS5.1 不及时回收）
+    Write-Output -NoEnumerate $script:QJsonCache
+}
+
 # 兜底：这一层必须真有拆好的试题，否则拒绝启动（避免挂空路径读到旧索引）
 if (-not (Test-QBQuestionFolder $SubAbs)) {
     Write-Host ('[!] 这个文件夹里没有拆好的试题（*-Q*.md）：' + $SubAbs)
@@ -312,6 +327,25 @@ function Send-Response {
     $Stream.Flush()
 }
 
+function Send-FileResponse {
+    param($Stream, [string]$FilePath, [string]$CType, [string]$Cache, [bool]$HeadOnly)
+    # 大文件（PDF/图片）分块流式发送，避免 ReadAllBytes 把整个文件塞进托管堆（PS5.1 大对象堆高水位）
+    $fi = Get-Item -LiteralPath $FilePath
+    $len = $fi.Length
+    $head = "HTTP/1.1 200 OK`r`nContent-Type: $CType`r`nContent-Length: $len`r`nCache-Control: $Cache`r`nConnection: close`r`n`r`n"
+    $hb = [Text.Encoding]::ASCII.GetBytes($head)
+    $Stream.Write($hb, 0, $hb.Length)
+    if ($HeadOnly -or $len -le 0) { $Stream.Flush(); return }
+    $fs = $null
+    try {
+        $fs = [IO.File]::OpenRead($FilePath)
+        $fs.CopyTo($Stream, 65536)
+        $Stream.Flush()
+    } finally {
+        if ($fs) { try { $fs.Close() } catch { } }
+    }
+}
+
 function Get-SafePath {
     param([string]$Root, [string]$Rel)
     if ($null -eq $Rel) { return $null }
@@ -375,11 +409,12 @@ function Serve-Request {
     }
 
     if ($path -eq '/api/questions') {
-        if (-not (Test-Path -LiteralPath $QJson)) {
+        $qBytes = Get-QBQuestionsBytes
+        if ($null -eq $qBytes) {
             Send-Response $stream 500 'application/json; charset=utf-8' ([Text.Encoding]::UTF8.GetBytes('{"error":"index missing"}')) 'no-store' $headOnly
             return
         }
-        Send-Response $stream 200 'application/json; charset=utf-8' ([IO.File]::ReadAllBytes($QJson)) 'no-store' $headOnly
+        Send-Response $stream 200 'application/json; charset=utf-8' $qBytes 'no-store' $headOnly
         return
     }
 
@@ -402,7 +437,7 @@ function Serve-Request {
             Send-Response $stream 404 'text/plain; charset=utf-8' $null 'no-store' $headOnly
             return
         }
-        Send-Response $stream 200 (Get-MimeType $file) ([IO.File]::ReadAllBytes($file)) 'max-age=3600' $headOnly
+        Send-FileResponse $stream $file (Get-MimeType $file) 'max-age=3600' $headOnly
         return
     }
 
@@ -422,7 +457,9 @@ function Serve-Request {
             Send-Response $stream 404 'text/plain; charset=utf-8' $null 'no-store' $headOnly
             return
         }
-        Send-Response $stream 200 (Get-MimeType $file) ([IO.File]::ReadAllBytes($file)) 'no-store' $headOnly
+        # Markdown 解析会随索引更新，保持 no-store；图片/PDF 等静态资源允许浏览器缓存 1 小时
+        $vaultCache = if ($ext -eq '.md') { 'no-store' } else { 'max-age=3600' }
+        Send-FileResponse $stream $file (Get-MimeType $file) $vaultCache $headOnly
         return
     }
 
@@ -456,6 +493,8 @@ try {
             try {
                 Serve-Request $client
             } catch {
+                # 单请求异常不应拖垮服务；打印到控制台便于排查（连接仍在 finally 关闭）
+                Write-Host ('[!] 请求处理异常：' + $_.Exception.Message)
             } finally {
                 try { $client.Close() } catch { }
             }
