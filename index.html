@@ -358,7 +358,10 @@ details.ans[open] summary::before{transform:rotate(90deg)}
 .pdf-lib-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim2);font-size:13px;text-align:center;padding:20px;line-height:1.9}
 @media (max-width:900px){.pdf-lib-body{grid-template-columns:1fr}.pdf-lib-preview{display:none}.pdf-lib-panel{height:92vh}}
 /* 历年作文库覆盖层（复用 pdf-lib 布局，右栏为作文详情） */
-#essayLib .pdf-lib-preview{background:var(--panel);display:flex;flex-direction:column}
+/* grid 行高约束为容器高度，避免长题干/范文把两列撑出面板（PDF 库右栏是 iframe 不撑高，作文库是普通 div） */
+#essayLib .pdf-lib-body{grid-template-rows:minmax(0,1fr);overflow:hidden}
+#essayLib .pdf-lib-list{min-height:0}
+#essayLib .pdf-lib-preview{background:var(--panel);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .essay-detail{flex:1;min-height:0;overflow:auto;padding:16px 20px 40px}
 .essay-detail .ed-title{font-size:15px;font-weight:700;color:var(--txt-strong);line-height:1.55;margin-bottom:9px}
 .essay-detail .ed-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
