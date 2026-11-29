@@ -626,7 +626,8 @@ function fallbackCopy(text, done){
 }
 
 async function boot(){
-  try{ await loadSrcPath(); }catch(e){}
+  // 源路径仅用于顶部展示与详情跳转，后台加载即可，不阻塞题库主数据首屏
+  loadSrcPath().catch(()=>{});
   const r = await fetch("api/questions");
   DATA = await r.json();
   ITEMS = DATA.items;
@@ -668,9 +669,10 @@ function buildFacets(){
   $("#c-subject").textContent = "共 "+subs.length;
   $("#c-grade").textContent = "共 "+Object.keys(cG).length;
 
-  const papers = [...new Set(ITEMS.map(x=>x.paper))].sort();
+  const cPaper = countBy("paper");
+  const papers = Object.keys(cPaper).sort();
   $("#f-paper").innerHTML = `<option value="">全部试卷（${papers.length}）</option>` +
-    papers.map(p => `<option value="${esc(p)}">${esc(p)}（${ITEMS.filter(x=>x.paper===p).length}）</option>`).join("");
+    papers.map(p => `<option value="${esc(p)}">${esc(p)}（${cPaper[p]||0}）</option>`).join("");
 }
 function renderKpTree(){
   const counts = DATA.knowledgeCounts || {}, tree = DATA.kpTree || {}, q = S.kpQ;
@@ -1097,6 +1099,8 @@ async function openDetail(id, card){
   const pdfLabel = k => k==='answer' ? '答案 PDF' : (k==='both' ? '原题+答案 PDF' : '原题 PDF');
   const pdfBtns = pdfs.map((p,i) => `<button class="btn" data-pdf="${i}">${pdfLabel(p.kind)}</button>`).join("");
   const detail = $("#detail");
+  // 切换题目/重开详情前先让旧 PDF iframe 卸载文档，避免大 PDF 查看器驻留内存
+  detail.querySelectorAll("iframe").forEach(f => { try{ f.src = "about:blank"; }catch(e){} });
   detail.classList.add("show");
   detail.innerHTML = `<div class="detail-head">
       <div class="line1"><span class="qno">Q${String(item.qno).padStart(2,"0")}</span>
