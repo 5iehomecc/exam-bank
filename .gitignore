@@ -7,3 +7,6 @@ __pycache__/
 
 # 脚本本地备份（可按版本回滚，不入库）
 *.bak-*
+
+# 本机题库路径配置（含绝对路径/端口），仅保留 config.example.json 模板入库
+config.json
