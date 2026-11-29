@@ -357,6 +357,19 @@ details.ans[open] summary::before{transform:rotate(90deg)}
 .pdf-lib-preview iframe{width:100%;height:100%;border:0;background:#fff;display:block}
 .pdf-lib-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim2);font-size:13px;text-align:center;padding:20px;line-height:1.9}
 @media (max-width:900px){.pdf-lib-body{grid-template-columns:1fr}.pdf-lib-preview{display:none}.pdf-lib-panel{height:92vh}}
+/* 历年作文库覆盖层（复用 pdf-lib 布局，右栏为作文详情） */
+#essayLib .pdf-lib-preview{background:var(--panel);display:flex;flex-direction:column}
+.essay-detail{flex:1;min-height:0;overflow:auto;padding:16px 20px 40px}
+.essay-detail .ed-title{font-size:15px;font-weight:700;color:var(--txt-strong);line-height:1.55;margin-bottom:9px}
+.essay-detail .ed-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.essay-detail .ed-meta .pp{font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.essay-detail .ed-actions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.essay-detail .ed-sec{font-size:12.5px;font-weight:700;color:var(--accent-ink);margin:16px 0 7px;padding-left:9px;border-left:3px solid var(--accent-line)}
+.essay-detail .md{font-size:13.5px;line-height:1.8}
+.essay-detail details.ans{margin-top:6px}
+.essay-stem{font-size:12px;color:var(--txt-6);line-height:1.55;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.essay-empty{color:var(--dim2);font-size:13px;text-align:center;padding:48px 20px;line-height:1.9}
+@media (max-width:900px){#essayLib .pdf-lib-preview{display:none}}
 </style>
 </head>
 <body>
@@ -395,6 +408,7 @@ details.ans[open] summary::before{transform:rotate(90deg)}
       <div class="chips" style="margin-bottom:7px">
         <button class="chip" id="favPdf">仅看有 PDF</button>
         <button class="chip" id="pdfLibBtn">📚 全部 PDF 库</button>
+        <button class="chip" id="essayLibBtn">✍️ 历年作文库</button>
       </div>
       <select class="select" id="f-paper"><option value="">全部试卷</option></select></div>
     <div class="facet"><h3>知识点树 <span id="c-kp"></span></h3>
@@ -446,9 +460,38 @@ details.ans[open] summary::before{transform:rotate(90deg)}
   </div>
 </div>
 
+<!-- 历年作文库覆盖层：语英整卷作文/书面表达，真题为主、练习可切换，筛选/搜索/详情/导出 -->
+<div class="pdf-lib" id="essayLib" hidden>
+  <div class="pdf-lib-mask" id="essayLibMask"></div>
+  <div class="pdf-lib-panel" role="dialog" aria-modal="true" aria-label="历年作文库">
+    <div class="pdf-lib-head">
+      <div class="pdf-lib-title">✍️ 历年作文库<span id="essayLibCount"></span></div>
+      <div class="pdf-lib-tools">
+        <input class="pdf-lib-search" id="essayLibSearch" placeholder="搜索题目 / 考点 / 试卷名…" autocomplete="off">
+        <button class="btn" id="essayLibExport">导出当前清单 MD</button>
+        <button class="btn" id="essayLibClose">关闭</button>
+      </div>
+    </div>
+    <div class="pdf-lib-filters">
+      <div class="pdf-lib-group" id="essayLibSubj"></div>
+      <div class="pdf-lib-group" id="essayLibGrade"></div>
+      <div class="pdf-lib-group" id="essayLibYear"></div>
+      <div class="pdf-lib-group" id="essayLibKind"></div>
+    </div>
+    <div class="pdf-lib-body">
+      <div class="pdf-lib-list" id="essayLibList"></div>
+      <div class="pdf-lib-preview" id="essayLibPreview">
+        <div class="essay-detail" id="essayLibDetail">
+          <div class="essay-empty">从左侧选择一篇作文查看题干、考点与范文解析<br>默认展示历年真题，可在上方“来源”切换到全部 / 练习复习</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const S = { grade:new Set(), subject:new Set(), type:new Set(), volume:new Set(), kp:new Set(), paper:"", q:"", kpQ:"", sort:"default", page:1, size:40, favOnly:false, onlyPdf:false };
-let DATA = null, ITEMS = [], VIEW = [], SEL = null, META = null;
+let DATA = null, ITEMS = [], ESSAYS = [], VIEW = [], SEL = null, META = null;
 const FAV_KEY = "qb.fav";
 let FAV = new Set();
 try{ FAV = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }catch(e){ FAV = new Set(); }
@@ -582,6 +625,7 @@ async function boot(){
   const r = await fetch("api/questions");
   DATA = await r.json();
   ITEMS = DATA.items;
+  ESSAYS = DATA.essays || [];
   const m = DATA.meta;
   $("#ver").textContent = "v" + (m.version || "?");
   $("#stats").innerHTML = `<span><b>${m.count}</b> 题</span><span><b>${m.papers}</b> 卷</span>`+
@@ -1179,6 +1223,7 @@ function selectPdfLib(rel){
 }
 function openPdfLib(){
   if(!DATA.pdfIndex || !DATA.pdfIndex.length){ alert("索引中没有 PDF 数据，请先运行 build-index.ps1 重建索引。"); return; }
+  if(typeof closeEssayLib==="function") closeEssayLib();
   renderPdfLibFilters();
   renderPdfLibList();
   $("#pdfLib").hidden = false;
@@ -1195,6 +1240,159 @@ $("#pdfLibSearch").addEventListener("input", e=>{ PDFLIB.q = e.target.value; ren
 $("#pdfLibSubj").addEventListener("click", e=>{ const b=e.target.closest("[data-ps]"); if(!b)return; PDFLIB.subj=b.dataset.ps; renderPdfLibFilters(); renderPdfLibList(); });
 $("#pdfLibKind").addEventListener("click", e=>{ const b=e.target.closest("[data-pk]"); if(!b)return; PDFLIB.kind=b.dataset.pk; renderPdfLibFilters(); renderPdfLibList(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#pdfLib").hidden) closePdfLib(); });
+
+/* ============ 历年作文库：语英整卷作文/书面表达，真题为主、练习可切换，筛选/搜索/详情/导出 ============ */
+const ESSAYLIB = { subj:"全部", grade:"全部", year:"全部", kind:"real", q:"", sel:null };
+function essayKindLabel(e){ return e.isReal ? (e.kind || "真题") : "练习/复习"; }
+function essayFiltered(){
+  const q = ESSAYLIB.q.trim().toLowerCase();
+  return ESSAYS.filter(e=>{
+    if(ESSAYLIB.subj!=="全部" && e.subject!==ESSAYLIB.subj) return false;
+    if(ESSAYLIB.grade!=="全部" && e.grade!==ESSAYLIB.grade) return false;
+    if(ESSAYLIB.year!=="全部" && (e.year||"未标注")!==ESSAYLIB.year) return false;
+    if(ESSAYLIB.kind==="real" && !e.isReal) return false;
+    if(ESSAYLIB.kind==="practice" && e.isReal) return false;
+    if(q){
+      const hay = (e.title+" "+e.stem+" "+(e.topic||"")+" "+e.paper+" "+(e.search||"")).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function essayChip(group, val, label, cnt){
+  const on = ESSAYLIB[group]===val;
+  return `<button class="chip${on?" on":""}" data-eg="${group}" data-ev="${esc(val)}">${esc(label)}<span class="n">${cnt||0}</span></button>`;
+}
+function renderEssayFilters(){
+  const all = ESSAYS;
+  const subjCnt = {}; all.forEach(e=>subjCnt[e.subject]=(subjCnt[e.subject]||0)+1);
+  const subs = ["全部", ...Object.keys(subjCnt).sort((a,b)=>subjCnt[b]-subjCnt[a])];
+  $("#essayLibSubj").innerHTML = '<span class="gl">学科</span>' +
+    subs.map(s=>essayChip("subj", s, s, s==="全部"?all.length:subjCnt[s])).join("");
+  const gCnt = {}; all.forEach(e=>{ if(e.grade) gCnt[e.grade]=(gCnt[e.grade]||0)+1; });
+  const grades = ["七年级","八年级","九年级"].filter(g=>gCnt[g]);
+  $("#essayLibGrade").innerHTML = '<span class="gl">年级</span>' +
+    essayChip("grade","全部","全部",all.length) +
+    grades.map(g=>essayChip("grade",g,g.replace("年级",""),gCnt[g])).join("");
+  const yCnt = {}; all.forEach(e=>{ const y=e.year||"未标注"; yCnt[y]=(yCnt[y]||0)+1; });
+  const years = [...new Set(all.map(e=>e.year||"未标注"))].sort((a,b)=>{
+    if(a==="未标注") return 1; if(b==="未标注") return -1; return b.localeCompare(a);
+  });
+  $("#essayLibYear").innerHTML = '<span class="gl">年份</span>' +
+    essayChip("year","全部","全部",all.length) +
+    years.map(y=>essayChip("year",y,y,yCnt[y])).join("");
+  const kCnt = { real: all.filter(e=>e.isReal).length, practice: all.filter(e=>!e.isReal).length };
+  const kinds = [["real","真题"],["all","全部"],["practice","练习/复习"]];
+  $("#essayLibKind").innerHTML = '<span class="gl">来源</span>' +
+    kinds.map(([v,t])=>essayChip("kind",v,t, v==="all"?all.length:kCnt[v])).join("");
+}
+function renderEssayList(){
+  const list = essayFiltered();
+  $("#essayLibCount").textContent = `（${list.length} / ${ESSAYS.length}）`;
+  const box = $("#essayLibList");
+  if(!list.length){ box.innerHTML = '<div class="placeholder" style="height:120px">没有匹配的作文，试试放宽筛选或切换“来源”</div>'; return; }
+  box.innerHTML = list.map(e=>`
+    <div class="pdf-lib-item${ESSAYLIB.sel===e.id?" on":""}" data-id="${esc(e.id)}" title="${esc(e.title||e.stem)}">
+      <div class="nm">${esc(e.title || e.stem || "（无标题）")}</div>
+      <div class="meta">
+        <span class="pdf-lib-badge subj">${esc(e.subject)}</span>
+        <span class="pdf-lib-badge ${e.isReal?"kind-source":"kind-answer"}">${esc(essayKindLabel(e))}</span>
+        <span>${esc(e.year||"—")}${e.grade?" · "+esc(e.grade.replace("年级","")):""}</span>
+        ${e.topic?`<span class="pp">${esc(e.topic)}</span>`:""}
+      </div>
+      <div class="essay-stem">${esc(e.stem||"")}</div>
+    </div>`).join("");
+  box.querySelectorAll(".pdf-lib-item").forEach(el=>el.addEventListener("click",()=>selectEssay(el.dataset.id)));
+}
+function essayAnswerHTML(e, dir){
+  if(!e.answerMd) return `<div class="md" style="color:var(--dim2)">（暂无解析/范文，可点“在 Obsidian 打开”查看源卷）</div>`;
+  const segs = splitCallouts(e.answerMd);
+  let html = "";
+  for(const s of segs){
+    if(s.type==="md"){ html += renderMD(s.text, dir); }
+    else { html += `<details class="ans" open><summary>解析 / 范文</summary><div class="ans-body">${renderMD(s.text, dir)}</div></details>`; }
+  }
+  return html;
+}
+function selectEssay(id){
+  const e = ESSAYS.find(x=>x.id===id);
+  if(!e) return;
+  ESSAYLIB.sel = id;
+  $("#essayLibList").querySelectorAll(".pdf-lib-item").forEach(el=>el.classList.toggle("on", el.dataset.id===id));
+  const dir = e.rel.split("/").slice(0,-1).join("/");
+  const vaultName = encodeURIComponent((META && META.vaultName) || "【Knowledge Notes】");
+  const file = encodeURIComponent(e.rel.replace(/\.md$/,""));
+  const obsUrl = `obsidian://open?vault=${vaultName}&file=${file}`;
+  const meta = [
+    `<span class="pdf-lib-badge subj">${esc(e.subject)}</span>`,
+    `<span class="pdf-lib-badge ${e.isReal?"kind-source":"kind-answer"}">${esc(essayKindLabel(e))}</span>`,
+    `<span>${esc(e.year||"年份未标注")}${e.grade?" · "+esc(e.grade):""}${e.volume?" · "+esc(e.volume):""}</span>`,
+    e.qno?`<span class="badge">题号 ${e.qno}${e.subNo?(" · "+esc(e.subNo)):""}</span>`:"",
+    e.topic?`<span class="pp" title="${esc(e.topic)}">考点：${esc(e.topic)}</span>`:""
+  ].join("");
+  $("#essayLibDetail").innerHTML = `
+    <div class="ed-title">${esc(e.title || e.stem || "（无标题）")}</div>
+    <div class="ed-meta">${meta}<span class="pp" title="${esc(e.paper)}">${esc(e.paper)}</span></div>
+    <div class="ed-actions">
+      <a class="btn" href="${obsUrl}" target="_blank" rel="noopener">在 Obsidian 打开源 MD</a>
+      <button class="btn" id="essayCopyPath">复制源路径</button>
+    </div>
+    <div class="ed-sec">题干</div>
+    <div class="md" id="essayStemMd">${renderMD(e.stemMd || e.stem, dir)}</div>
+    <div class="ed-sec">解析 / 范文</div>
+    <div id="essayAnswerMd">${essayAnswerHTML(e, dir)}</div>`;
+  const cp = $("#essayCopyPath");
+  if(cp) cp.addEventListener("click", async ()=>{
+    try{ await navigator.clipboard.writeText(e.rel); cp.textContent="已复制"; setTimeout(()=>cp.textContent="复制源路径",1200);}catch(err){}
+  });
+  typeset($("#essayLibDetail"));
+}
+function openEssayLib(){
+  if(!ESSAYS.length){ alert("索引中没有作文数据，请先运行 build-index.ps1 重建索引。"); return; }
+  if(typeof closePdfLib==="function") closePdfLib();
+  renderEssayFilters();
+  renderEssayList();
+  $("#essayLib").hidden = false;
+  if(ESSAYLIB.sel) selectEssay(ESSAYLIB.sel);
+}
+function closeEssayLib(){ $("#essayLib").hidden = true; }
+function exportEssayList(){
+  const list = essayFiltered();
+  if(!list.length){ alert("当前筛选结果为空，没有可导出的作文。"); return; }
+  const pad=n=>String(n).padStart(2,"0");
+  const now=new Date();
+  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const kindLabel = ESSAYLIB.kind==="real"?"真题":(ESSAYLIB.kind==="practice"?"练习/复习":"全部");
+  let out = `# 历年作文清单（${list.length} 篇）\n\n> 由试卷题库 v${DATA.meta.version} 导出 · ${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())} · 来源：${kindLabel} · 学科：${ESSAYLIB.subj} · 年级：${ESSAYLIB.grade} · 年份：${ESSAYLIB.year}\n\n`;
+  list.forEach((e,i)=>{
+    const ans = (e.answerMd||"").replace(/^>\s*\[!question\][^\n]*\n?/m,"").replace(/^>\s?/gm,"").trim();
+    out += `---\n\n## ${i+1}. [${e.subject}] ${e.year||"年份未标注"} · ${essayKindLabel(e)} · ${e.paper}${e.qno?(" · 题"+e.qno+(e.subNo?(" "+e.subNo):"")):""}\n\n`;
+    out += `**题目：** ${e.title||e.stem}\n\n`;
+    if(e.topic) out += `**考点：** ${e.topic}\n\n`;
+    out += `**题干：**\n\n${(e.stemMd||e.stem).trim()}\n\n`;
+    if(ans) out += `**解析 / 范文：**\n\n${ans}\n\n`;
+    out += `> 源文件：${e.rel}\n\n`;
+  });
+  const blob=new Blob([out],{type:"text/markdown;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`历年作文清单-${stamp}.md`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$("#essayLibBtn").addEventListener("click", openEssayLib);
+$("#essayLibClose").addEventListener("click", closeEssayLib);
+$("#essayLibMask").addEventListener("click", closeEssayLib);
+$("#essayLibSearch").addEventListener("input", e=>{ ESSAYLIB.q=e.target.value; renderEssayList(); });
+$("#essayLibExport").addEventListener("click", exportEssayList);
+["essayLibSubj","essayLibGrade","essayLibYear","essayLibKind"].forEach(id=>{
+  $("#"+id).addEventListener("click", e=>{
+    const b=e.target.closest("[data-eg]"); if(!b) return;
+    ESSAYLIB[b.dataset.eg]=b.dataset.ev;
+    renderEssayFilters(); renderEssayList();
+  });
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#essayLib").hidden) closeEssayLib(); });
 </script>
 </body>
 </html>

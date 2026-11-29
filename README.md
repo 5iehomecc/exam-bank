@@ -1,4 +1,4 @@
-# 试卷题库（v2.9.0）
+# 试卷题库（v2.10.0）
 
 本地只读的习题试卷库，覆盖小学、中学（初中 / 高中）等学段。数据来自本应用目录下
 `试题题库\` 中已拆分的独立试题 md，**不改动、不移动任何源文件**。
@@ -78,9 +78,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 | `.gitignore` | 忽略 `__pycache__/`、`*.pyc` 与本地 `*.bak-*` 备份；`questions.json` 是可再生的索引产物 |
 | `启动题库.bat` | 唯一的入口 bat：启动服务；首次/换库时在里面选题库文件夹，关页面自动停 |
 | `serve.ps1` | 本地只读服务：启动引导（选择题库文件夹、确认上次路径）、页面、`/api/questions`、`/api/meta`（版本/库名/路径）、`/api/ping`（心跳）、`/vault/`（只开放题库那一层）、`/assets/` |
-| `lib.ps1` | 索引核心逻辑 + 配置读写 + 文件夹选择框：扫描试题 md 的 frontmatter，推导年级/学科/题型，解析知识点体系文件，生成 `questions.json` |
+| `lib.ps1` | 索引核心逻辑 + 配置读写 + 文件夹选择框：扫描试题 md 的 frontmatter，推导年级/学科/题型，解析知识点体系文件，生成 `questions.json`；并从语文/英语整卷 MD 派生作文索引 `essays`（不拆题、不改源文件） |
 | `build-index.ps1` | 只建索引的命令行入口（同样读 `config.json`） |
-| `index.html` | 单页前端（三栏） |
+| `index.html` | 单页前端（三栏 + 全部 PDF 库 / 历年作文库弹窗） |
 | `questions.json` | 索引产物，可随时重建，不需要手工编辑 |
 | `assets/` | `marked.min.js` + `tex-svg.js`，公式与 Markdown 本地离线渲染 |
 | `旧版-python（已停用）/` | 早先的 `index.py` / `serve.py`，仅留档，脚本不再调用 |
@@ -98,6 +98,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 - **配图悬浮窗**：单击右栏配图弹出独立悬浮窗，可拖动标题栏移动、拖右下角改尺寸、以图片中心为锚滚轮缩放（25%–600%），多图并存并自动错开；主页面的题干与解答始终保持可见，双击复位、✕ 或 Esc 关闭。
 - **原题 / 答案 PDF**：题详情头部按「同卷目录」精准挂「原题 PDF / 原题+答案 PDF / 答案 PDF」按钮（学科根目录散题不跨目录误挂），点击在题目上方内嵌展开（iframe），多份 PDF 可标签切换，也可「新窗口打开」兜底；左栏「仅看有 PDF」按题目是否有真实关联 PDF 过滤。
 - **全部 PDF 库**：左栏「📚 全部 PDF 库」列出题库层全部 PDF（含含答案版与独立答案册，共 142 个），支持学科/类型筛选、文件名搜索、iframe 预览与新窗口打开，方便浏览未拆题整卷（语文/英语等）与答案版。
+- **历年作文库**：左栏「✍️ 历年作文库」把语文/英语整卷里的作文、书面表达汇总成清单（不拆原卷、不改源文件）。默认显示历年真题（语文 7 / 英语 18，共 25 篇），可按学科、年级、年份、来源（真题 / 全部 / 练习复习）筛选并搜索题目、考点与卷名；右侧看题干、考点与范文解析，可在 Obsidian 打开源 MD、复制源路径，或把当前筛选结果导出为 Markdown 清单。
 - **选题夹**：「只看收藏」筛出收藏题，「导出 MD」把这批题连同解析导出成一份 Markdown。
 - **色彩方案**：头部右侧的配色按钮，可在「青瓷 / 纸墨 / 纯白」之间切换（默认青瓷），选择会记在本机浏览器里；
   想直接指定可用 `?theme=celadon|paper|white`。
@@ -114,7 +115,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 ```
 
-当前索引规模：2555 题 / 105 套试卷 / 133 个知识点，跳过 0；`questions.json` 约 6.3 MB（含 142 个 PDF 的全量索引）。
+当前索引规模：2555 题 / 105 套试卷 / 133 个知识点，跳过 0；另有 39 篇语英作文 / 书面表达（真题 25、练习 14）；`questions.json` 约 6.46 MB（含 142 个 PDF 的全量索引）。
 
 ## 已知情况
 

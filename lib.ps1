@@ -357,6 +357,298 @@ function Get-QBPdfSubject {
     return '其他'
 }
 
+function Test-QBEssayHeading {
+    # 仅把“真正的作文大题标题”算作作文章节；排除阅读鉴赏里的“写作手法/写作目的”等。
+    param([string]$Title)
+    if ([string]::IsNullOrWhiteSpace($Title)) { return $false }
+    if ($Title -notmatch '书面表达|文段表达|作文|写作|Writing') { return $false }
+    if ($Title -match '写作手法|写作特点|写作技巧|写作赏析|写作背景|写作目的|写作要点') { return $false }
+    return $true
+}
+
+function Get-QBEssayTopic {
+    param([string]$AnswerMd)
+    $m = [regex]::Match($AnswerMd, '【考点】\s*\**\s*([^\r\n>]+)')
+    if ($m.Success) {
+        $t = ($m.Groups[1].Value -replace '[*>`]', '')
+        $t = ($t -replace '\s+', ' ').Trim()
+        if ($t.Length -gt 80) { $t = $t.Substring(0, 80) }
+        return $t
+    }
+    return ''
+}
+
+function Get-QBEssayTitle {
+    param([string]$Subject, [string]$StemMd, [string]$AnswerMd)
+    $plain = Get-QBPlainText $StemMd
+    if ($Subject -eq '语文') {
+        $m = [regex]::Match($StemMd, '请以\s*[“"「『]?\s*([^”"」』\n]{2,40}?)\s*[”"」』]?\s*为题')
+        if ($m.Success) { return $m.Groups[1].Value.Trim() }
+        if ($StemMd -match '在\s*[_＿]{2,}\s*中成长') { return '在 ___ 中成长（半命题）' }
+        $m = [regex]::Match($StemMd, '题目\s*[①②③④⑤⑥⑦⑧⑨1-9一二三四五六七八九十]\s*[:：]?\s*([^\n]{2,40})')
+        if ($m.Success) { return $m.Groups[1].Value.Trim() }
+    } else {
+        $m = [regex]::Match($AnswerMd, '【考点】\s*\**\s*([^\r\n>]+)')
+        if ($m.Success) {
+            $t = ($m.Groups[1].Value -replace '[*>`]', '')
+            $t = ($t -replace '\s+', ' ').Trim()
+            if ($t.Length -gt 40) { $t = $t.Substring(0, 40) }
+            if ($t) { return $t }
+        }
+        $m = [regex]::Match($StemMd, '(假设你是|假如你是|假定你是)[^。\n]{0,60}')
+        if ($m.Success) { return $m.Value.Trim() }
+    }
+    $s = ($plain -replace '^\s*\d{1,2}\s*[.、．]\s*', '').Trim()
+    if ($s.Length -gt 48) { $s = $s.Substring(0, 48) }
+    return $s
+}
+
+function Get-QBEssayIndex {
+    # 语英整卷 MD（按用户规则不拆题、不建文件夹）中的作文/书面表达派生索引。
+    # 只读取并解析源 MD，产出 questions.json 的 essays 数组；不修改、不拆分任何源文件。
+    param([string]$RootFull, [string]$VaultFull, [string]$Sub, $Enc)
+
+    $essays = New-Object System.Collections.Generic.List[object]
+    $essaySeq = 0
+
+    $mdFiles = Get-ChildItem -LiteralPath $RootFull -Recurse -File -Force -Filter '*.md' -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notmatch '\\\.' -and $_.FullName -match '\\初中(语文|英语)\\' -and $_.Name -notmatch '-Q\d+\.md$' } |
+        Sort-Object FullName
+
+    foreach ($f in $mdFiles) {
+        $text = ''
+        try { $text = [IO.File]::ReadAllText($f.FullName, $Enc) } catch { continue }
+        if (-not $text) { continue }
+
+        $split = Split-QBFrontmatter $text
+        $body = $split.Body
+        $fm = $null
+        if ($split.Yaml) { $fm = ConvertFrom-QBYamlLite $split.Yaml }
+        $tags = @()
+        if ($fm -and $fm.ContainsKey('tags')) { $tags = @(Get-QBList $fm['tags']) }
+
+        $rel = $f.FullName.Substring($VaultFull.Length).TrimStart('\').Replace('\', '/')
+        $paper = [IO.Path]::GetFileNameWithoutExtension($f.Name)
+        $subject = '语文'
+        if ($f.FullName -match '\\初中英语\\' -or $paper -match '^英语|ENG-') { $subject = '英语' }
+        elseif ($f.FullName -match '\\初中语文\\' -or $paper -match '^语文|CHI-') { $subject = '语文' }
+
+        $gradeInfo = Get-QBGrade -Paper $paper -Tags $tags -DocId $paper
+        $grade = $gradeInfo.Grade
+        $volume = $gradeInfo.Volume
+        $gradeTag = $gradeInfo.GradeTag
+        if ($paper -match '中考|初中学业|学业考试|学业水平') { $grade = '九年级'; $gradeTag = '中考' }
+
+        # 年份/日期：优先前部考试年（如 2018北京四中），其次学年结束年，最后尾部 yyyyMMdd/yyyyMM
+        $year = ''; $date = ''
+        $tailM = [regex]::Match($paper, '-?(20\d{2})(\d{2})(\d{2})?$')
+        if ($tailM.Success) {
+            $ty = $tailM.Groups[1].Value
+            if ($tailM.Groups[3].Success) { $date = "$ty-$($tailM.Groups[2].Value)-$($tailM.Groups[3].Value)" }
+            elseif ($tailM.Groups[2].Success) { $date = "$ty-$($tailM.Groups[2].Value)" }
+        }
+        $examY = [regex]::Match($paper, '(20\d{2})\s*北京')
+        if ($examY.Success) {
+            $year = $examY.Groups[1].Value
+        } else {
+            $schY = [regex]::Match($paper, '(20\d{2})\s*[-–—]\s*(20\d{2})\s*学年')
+            if ($schY.Success) {
+                if ($date) { $year = $date.Substring(0, 4) } else { $year = $schY.Groups[2].Value }
+            } elseif ($tailM.Success) {
+                $year = $tailM.Groups[1].Value
+            } else {
+                $anyY = [regex]::Match($paper, '(20\d{2})')
+                if ($anyY.Success) { $year = $anyY.Groups[1].Value }
+            }
+        }
+
+        # 来源类型：练习/复习优先（“期末复习书面表达”是复习资料而非真题卷），否则按考试关键词归类
+        $kind = '其他'; $isReal = $false
+        if ($paper -match '复习|专项|练习|单元|Unit|仿真|早读|反馈|语法|完成句子|阅读练习|范文') {
+            $kind = '练习/复习'; $isReal = $false
+        } elseif ($paper -match '中考|初中学业|学业考试|学业水平') {
+            $kind = '中考真题'; $isReal = $true
+        } elseif ($paper -match '期末') {
+            $kind = '期末真题'; $isReal = $true
+        } elseif ($paper -match '期中') {
+            $kind = '期中真题'; $isReal = $true
+        } elseif ($paper -match '学段|诊断|月考|模拟|联考|统考|统一检测|检测') {
+            $kind = '诊断/模拟'; $isReal = $true
+        } else {
+            $kind = '其他'; $isReal = $false
+        }
+
+        $body = $body.Replace("`r`n", "`n").Replace("`r", "`n")
+        $lines = $body -split "`n"
+
+        # 全部 markdown 标题（行号 / 级别 / 文本）
+        $heads = New-Object System.Collections.ArrayList
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            $hm = [regex]::Match($lines[$i], '^(\s*)(#{1,6})\s+(.*?)\s*$')
+            if ($hm.Success) {
+                [void]$heads.Add([pscustomobject]@{ idx = $i; level = $hm.Groups[2].Value.Length; title = $hm.Groups[3].Value.Trim() })
+            }
+        }
+
+        $cand = @($heads | Where-Object { Test-QBEssayHeading $_.title })
+        foreach ($h in $cand) {
+            # 章节范围：到下一个级别 <= 当前标题的标题，或下一个作文标题（截断嵌套作文大题，防重复）
+            $end = $lines.Count
+            foreach ($j in $heads) {
+                if ($j.idx -le $h.idx) { continue }
+                if ($j.level -le $h.level -or (Test-QBEssayHeading $j.title)) { $end = $j.idx; break }
+            }
+            $secLines = @($lines[$h.idx..($end - 1)])
+
+            # 题边界：子题标题（#### 题目①）/ 普通子题行（题目一：）/ 数字题号（22. 38. 43.）
+            $bounds = New-Object System.Collections.ArrayList
+            for ($k = 0; $k -lt $secLines.Count; $k++) {
+                $ln = $secLines[$k]
+                $isSubHead = [regex]::IsMatch($ln, '^#{1,6}\s*题目\s*[\$]?\s*[①②③④⑤⑥⑦⑧⑨1-9一二三四五六七八九十]')
+                $isSubLine = [regex]::IsMatch($ln, '^\s*题目\s*[①②③④⑤⑥⑦⑧⑨1-9一二三四五六七八九十]\s*[:：]')
+                $isNum = [regex]::IsMatch($ln, '^\s*\d{1,2}\s*[.、．]\s*\S')
+                if ($isSubHead -or $isSubLine -or $isNum) {
+                    $bk = if ($isSubHead -or $isSubLine) { 'sub' } else { 'num' }
+                    [void]$bounds.Add([pscustomobject]@{ rel = $k; kind = $bk })
+                }
+            }
+
+            $blocks = New-Object System.Collections.ArrayList
+            $subBounds = @($bounds | Where-Object { $_.kind -eq 'sub' })
+            if ($subBounds.Count -gt 0) {
+                # 有“题目一/题目①”子题：章首总说明并入第一个子题，避免“任选一题”引导段成空题
+                $firstSub = $subBounds[0].rel
+                $intro = ($secLines[0..([Math]::Max(0, $firstSub - 1))] -join "`n").Trim()
+                for ($bi = 0; $bi -lt $subBounds.Count; $bi++) {
+                    $start = $subBounds[$bi].rel
+                    if ($bi + 1 -lt $subBounds.Count) { $stop = $subBounds[$bi + 1].rel } else { $stop = $secLines.Count }
+                    $blk = @($secLines[$start..($stop - 1)])
+                    if ($bi -eq 0 -and $intro) { $blk = @($intro -split "`n") + @('') + $blk }
+                    [void]$blocks.Add($blk)
+                }
+            } elseif ($bounds.Count -gt 0) {
+                for ($bi = 0; $bi -lt $bounds.Count; $bi++) {
+                    $start = $bounds[$bi].rel
+                    if ($bi + 1 -lt $bounds.Count) { $stop = $bounds[$bi + 1].rel } else { $stop = $secLines.Count }
+                    [void]$blocks.Add(@($secLines[$start..($stop - 1)]))
+                }
+            } else {
+                [void]$blocks.Add($secLines)
+            }
+
+            # 逐块分离题干与答案 callout，并做作文信号过滤（剔除音标/翻译/选择等非作文题块）
+            $parsed = New-Object System.Collections.ArrayList
+            foreach ($blk in $blocks) {
+                $callStart = -1; $callEnd = -1
+                for ($k = 0; $k -lt $blk.Count; $k++) {
+                    if ($callStart -lt 0 -and $blk[$k] -match '^\s*>\s*\[!question\]') { $callStart = $k; $callEnd = $k; continue }
+                    if ($callStart -ge 0 -and $blk[$k] -match '^\s*>') { $callEnd = $k }
+                }
+                if ($callStart -lt 0) { $stemLines = @($blk) }
+                elseif ($callStart -gt 0) { $stemLines = @($blk[0..($callStart - 1)]) }
+                else { $stemLines = @() }
+                $stemMd = ($stemLines -join "`n").Trim()
+                if ($callStart -ge 0) { $answerMd = ($blk[$callStart..$callEnd] -join "`n").Trim() } else { $answerMd = '' }
+
+                $stemPlain = Get-QBPlainText $stemMd
+                $ansPlain = Get-QBPlainText $answerMd
+                # 去掉 markdown 标题行、题号与“题目①”标记后的实质题干，防止容器大标题（如“第四部分 书面表达”）被当成作文
+                $stemCoreMd = [regex]::Replace($stemMd, '(?m)^\s*#{1,6}\s.*$', ' ')
+                $stemCoreMd = [regex]::Replace($stemCoreMd, '(?m)^\s*\d{1,2}\s*[.、．]\s*', ' ')
+                $stemCoreMd = [regex]::Replace($stemCoreMd, '题目\s*[\$]?\s*[①②③④⑤⑥⑦⑧⑨1-9一二三四五六七八九十]', ' ')
+                $stemCore = (Get-QBPlainText $stemCoreMd).Trim()
+                if ($stemCore.Length -lt 15) { continue }
+                # 练习范文集里的“参考作文N / Sample N”是范文而非题目，默认不收录
+                if ($stemCore -match '^(参考作文|范文|Sample)\s*\d' -and $stemMd -notmatch '假设你是|假如你是|假定你是|提示词语|内容提示') { continue }
+                $isEssay = $false
+                if ($stemPlain.Length -ge 12) {
+                    if ($subject -eq '语文') {
+                        if ($stemMd -match '请以[\s\S]{0,40}?为题' -or $stemMd -match '写一篇作文|写一篇文章|不少于\s*\d{3}\s*字|字数在?\s*\d{3}') { $isEssay = $true }
+                    } else {
+                        if ($stemMd -match '假设你是|假如你是|假定你是|Suppose you are|You are Li Hua|文段写作|书面表达|提示词语|提示问题|内容提示|征文|投稿') { $isEssay = $true }
+                        if ($ansPlain -match '考点[\s\S]{0,30}(作文|书面表达|文段表达|图表作文|记叙文|说明文|应用文|征文|写作)') { $isEssay = $true }
+                    }
+                    if (-not $isEssay -and $stemCore.Length -ge 20 -and ($stemPlain -match '作文|书面表达|文段表达|写作|Writing|essay')) { $isEssay = $true }
+                }
+                if (-not $isEssay) { continue }
+
+                [void]$parsed.Add([pscustomobject]@{ stemMd = $stemMd; answerMd = $answerMd; stemPlain = $stemPlain })
+            }
+
+            # 多子题共用一个 callout（如语文“任选一题”）：把唯一解析共享给缺答案的子题
+            if ($parsed.Count -gt 1) {
+                $withAns = @($parsed | Where-Object { $_.answerMd })
+                $noAns = @($parsed | Where-Object { -not $_.answerMd })
+                if ($noAns.Count -gt 0 -and $withAns.Count -eq 1) {
+                    $shared = $withAns[0].answerMd
+                    foreach ($p in $noAns) { $p.answerMd = $shared }
+                }
+            }
+
+            foreach ($p in $parsed) {
+                $essaySeq++
+                $qno = 0
+                $qm = [regex]::Match($p.stemMd, '(?m)^\s*(\d{1,2})\s*[.、．]')
+                if ($qm.Success) { $qno = [int]$qm.Groups[1].Value }
+                $subNo = ''
+                $sm = [regex]::Match(($p.stemMd + "`n" + $h.title), '题目\s*[\$]?\s*([①②③④⑤⑥⑦⑧⑨1-9一二三四五六七八九十])')
+                if ($sm.Success) { $subNo = $sm.Groups[1].Value }
+
+                $title = Get-QBEssayTitle -Subject $subject -StemMd $p.stemMd -AnswerMd $p.answerMd
+                $topic = Get-QBEssayTopic -AnswerMd $p.answerMd
+                $stem = $p.stemPlain
+                if ($stem.Length -gt 240) { $stem = $stem.Substring(0, 240) }
+                $hasSample = $p.answerMd -match '范文|参考范文|Sample'
+                $code = if ($subject -eq '语文') { 'CHI' } else { 'ENG' }
+                $yr = if ($year) { $year } else { '0000' }
+
+                [void]$essays.Add([pscustomobject]@{
+                    id        = "ESS-$code-$yr-{0:D3}" -f $essaySeq
+                    seq       = $essaySeq
+                    rel       = $rel
+                    file      = $f.Name
+                    paper     = $paper
+                    subject   = $subject
+                    grade     = $grade
+                    volume    = $volume
+                    gradeTag  = $gradeTag
+                    year      = $year
+                    date      = $date
+                    kind      = $kind
+                    isReal    = $isReal
+                    qno       = $qno
+                    subNo     = $subNo
+                    anchor    = $h.title
+                    title     = $title
+                    topic     = $topic
+                    stem      = $stem
+                    stemMd    = $p.stemMd
+                    answerMd  = $p.answerMd
+                    hasAnswer = [bool]$p.answerMd
+                    hasSample = [bool]$hasSample
+                    search    = (($title + ' ' + $stem + ' ' + $topic + ' ' + $paper + ' ' + $subject + ' ' + $grade + ' ' + $year + ' ' + $kind).ToLower())
+                })
+            }
+        }
+    }
+
+    $subjOrder = @{ '语文' = 1; '英语' = 2 }
+    $essays.Sort([System.Comparison[object]]{
+        param($a, $b)
+        $sa = 9; if ($subjOrder.ContainsKey($a.subject)) { $sa = $subjOrder[$a.subject] }
+        $sb = 9; if ($subjOrder.ContainsKey($b.subject)) { $sb = $subjOrder[$b.subject] }
+        if ($sa -ne $sb) { return [Math]::Sign($sa - $sb) }
+        $ya = 0; if ($a.year) { $ya = [int]$a.year }
+        $yb = 0; if ($b.year) { $yb = [int]$b.year }
+        if ($ya -ne $yb) { return [Math]::Sign($yb - $ya) }
+        $pc = [string]::CompareOrdinal($a.paper, $b.paper)
+        if ($pc -ne 0) { return [Math]::Sign($pc) }
+        return [Math]::Sign($a.seq - $b.seq)
+    })
+
+    return $essays
+}
+
 function New-QBIndex {
     param([string]$Vault, [string]$Sub, [string]$Out)
 
@@ -498,6 +790,9 @@ function New-QBIndex {
         }
     }
 
+    # ===== 语英作文派生索引：解析整卷 MD 的作文/书面表达章节（不拆题、不改源文件）=====
+    $essays = Get-QBEssayIndex -RootFull $rootFull -VaultFull $vaultFull -Sub $Sub -Enc $enc
+
     $kpCount = @{}
     $kpSubj = @{}
     $papers = @{}
@@ -555,6 +850,8 @@ function New-QBIndex {
         papers         = $papers.Count
         pdfCount       = $pdfIndex.Count
         itemsWithPdf   = $itemPdfs.Count
+        essayCount     = $essays.Count
+        essayRealCount = @($essays | Where-Object { $_.isReal }).Count
         knowledgeCount = $kpCount.Count
         skipped        = $skipped
         elapsedMs      = $elapsedMs
@@ -567,6 +864,7 @@ function New-QBIndex {
         kpTree           = $kpTree
         pdfIndex         = $pdfIndex
         itemPdfs         = $itemPdfs
+        essays           = $essays
         items            = $items
     }
 
