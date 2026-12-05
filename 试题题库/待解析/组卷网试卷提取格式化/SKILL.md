@@ -12,7 +12,7 @@ description: 从组卷网（zujuan.xkw.com / xkw.com）组卷详情页识别并�
 ## 前置依赖
 
 - 规则全文：`D:\【Knowledge Notes】\12-试卷解析\待解析\【Rules-数理化试卷】.md`（第一、二章为格式化依据，落盘前逐条对照）。
-- 耦合技能：`C:\Users\LSSTUDIO\.agents\skills\数学试卷格式化\SKILL.md`、`C:\Users\LSSTUDIO\.agents\skills\试卷解析\SKILL.md`。
+- 耦合技能：`C:\Users\LSSTUDIO\.agents\skills\试卷格式化\SKILL.md`、`C:\Users\LSSTUDIO\.agents\skills\试卷解析\SKILL.md`。
 - 浏览器：Browser Use（`computer_use_tool`，`plane="bu"`）；匿名 HTTP 直抓只返回 JS 挑战壳（见 `references/dom-and-gating.md` 第 1 节），不得用 `Invoke-WebRequest` / fetch 直抓代替。
 
 ## 工作流程

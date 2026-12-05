@@ -44,7 +44,7 @@ This skill parses an existing Markdown exam file (typically located in `12-试�
 
 # Edge Cases & Error Handling
 - **File not found**: List available files and ask the user to select.
-- **`数学试卷格式化` fails**: Relay the error and suggest checking the source file.
+- **`试卷格式化` fails**: Relay the error and suggest checking the source file.
 - **Non‑PDF/Image**: Warn the user that only PDF/Image are supported.
 - **User requests specific questions**: Validate the range and generate only those sections.
 
@@ -58,6 +58,6 @@ Assistant response after running the skill:
 ```
 
 # Notes for Maintainers
-- The core solving logic resides in this skill; ensure the `数学试卷格式化` skill is up‑to‑date.
+- The core solving logic resides in this skill; ensure the `试卷格式化` skill is up‑to‑date.
 - Keep the template in `Rules-试卷解析.md` synchronized with any changes to the output format.
 - Periodically review generated files for consistency and correctness.

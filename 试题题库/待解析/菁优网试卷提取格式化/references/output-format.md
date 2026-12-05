@@ -60,7 +60,7 @@ tags:
   - 第一章：公式 `$` 包裹、圈数、标点前空格、独立数字空格、独立字母/连续表达式整体包裹。
   - 第二章：题号、公式、圈数、选项分行、填空线、独立数字/字母六项格式化任务。
 - 耦合技能：
-  - `C:\Users\LSSTUDIO\.agents\skills\数学试卷格式化\SKILL.md`
+  - `C:\Users\LSSTUDIO\.agents\skills\试卷格式化\SKILL.md`
   - `C:\Users\LSSTUDIO\.agents\skills\试卷解析\SKILL.md`
 
 转换器脚本只做结构级清洗；**规则 1.6/1.7 的独立数字空格与独立字母 `$` 包裹必须在落盘前人工逐题复核补全**，不得把脚本输出直接当成最终 MD。
