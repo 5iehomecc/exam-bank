@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="960" height="960" fill="white"/>
+<circle cx="480.000" cy="494.892" r="425.475" stroke="black" stroke-width="2.394" fill="none"/>
+<line x1="224.715" y1="835.272" x2="735.285" y2="835.272" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="480.000" y1="69.416" x2="480.000" y2="835.272" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="480.000" y1="494.892" x2="224.715" y2="835.272" stroke="#9b59b6" stroke-width="1.862" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="480.000" y1="494.892" x2="480.000" y2="835.272" stroke="black" stroke-width="1.596" stroke-linecap="butt"/>
+<path d="M 454.471 835.272 L 454.471 809.743 L 480.000 809.743" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<text x="190.677" y="856.546" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="765.068" y="856.546" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="454.471" y="39.633" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="488.510" y="882.074" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="514.038" y="499.146" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1120" height="1120" fill="white"/>
+<line x1="46.239" y1="1073.761" x2="46.239" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="1073.761" x2="1073.761" y2="1073.761" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="193.028" y1="1073.761" x2="193.028" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="926.972" x2="1073.761" y2="926.972" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="339.817" y1="1073.761" x2="339.817" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="780.183" x2="1073.761" y2="780.183" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="486.606" y1="1073.761" x2="486.606" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="633.394" x2="1073.761" y2="633.394" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="633.394" y1="1073.761" x2="633.394" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="486.606" x2="1073.761" y2="486.606" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="780.183" y1="1073.761" x2="780.183" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="339.817" x2="1073.761" y2="339.817" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="926.972" y1="1073.761" x2="926.972" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="193.028" x2="1073.761" y2="193.028" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="1073.761" y1="1073.761" x2="1073.761" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="46.239" y1="46.239" x2="1073.761" y2="46.239" stroke="#9aa7b5" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<path d="M 193.028 193.028 L 339.817 193.028 L 339.817 486.606 L 486.606 486.606 L 486.606 633.394 L 193.028 633.394 L 193.028 193.028" fill="none" stroke="black" stroke-width="3.458" stroke-linejoin="round"/>
+<path d="M 926.972 633.394 L 926.972 780.183 L 633.394 780.183 L 633.394 926.972 L 486.606 926.972 L 486.606 633.394 L 926.972 633.394" fill="none" stroke="black" stroke-width="2.660" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<line x1="486.606" y1="633.394" x2="633.394" y2="633.394" stroke="black" stroke-width="3.458" stroke-linecap="butt"/>
+<line x1="486.606" y1="926.972" x2="486.606" y2="1073.761" stroke="black" stroke-width="3.458" stroke-linecap="butt"/>
+<line x1="75.596" y1="1044.404" x2="809.541" y2="310.459" stroke="#9b59b6" stroke-width="1.729" stroke-dasharray="8 6" stroke-linecap="butt"/>
+<line x1="486.606" y1="780.183" x2="838.899" y2="780.183" stroke="#9b59b6" stroke-width="1.729" stroke-dasharray="8 6" stroke-linecap="butt"/>
+<text x="342.752" y="168.073" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="317.798" y="479.266" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="463.119" y="646.606" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="947.523" y="771.376" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A′</text>
+<text x="652.477" y="761.101" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C′</text>
+<text x="471.927" y="951.927" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B′</text>
+<text x="317.798" y="799.266" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="560.000" y="608.440" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">m</text>
+<text x="486.606" y="1028.257" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">m′</text>
+</svg>

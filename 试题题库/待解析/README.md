@@ -14,7 +14,17 @@
     ├── 初中小四门\
     ├── 初中英语\
     ├── 初中语文\
-    └── 待解析\                     ← 本目录：规则 + 知识点库 + 技能脚本 + 待处理试卷
+    └── 待解析\                     ← 本目录：规则 + 知识点库 + 待处理试卷 + tools\
+        ├── 【Rules-*.md】           ← 规则文件
+        ├── 【初中*知识点体系-*.md】  ← 知识点锚点库
+        ├── 【Skill-*.md】           ← 技能摘要
+        ├── {年级}-{学科}-*.md/.pdf  ← 待处理源卷
+        ├── {卷名}\                  ← 已拆题卷夹（Q 文件 + 配图 + 原卷 MD/PDF）
+        ├── {学科}试卷提取格式化\     ← 菁优/组卷/出卷网提取技能副本
+        ├── tools\
+        │   ├── geo.py               ← 几何配图渲染小库
+        │   └── verify_imgs.py       ← 全库配图对账脚本
+        └── temp\                    ← 备份与临时产物
 ```
 
 ## 二、本目录文件清单
@@ -43,11 +53,50 @@
 |---|---|
 | `【Skill-数学试卷格式化】.md` | 格式化技能摘要：六项格式化任务（题号、公式、圈数、选项分行、填空线、独立数字/字母） |
 | `【Skill-试卷解析】.md` | 解析技能摘要：四段式 callout 与拆题流程 |
-| `geo.py` | 几何配图渲染小库（Fig / Report / P / proj / inter），算坐标 → 画 SVG/PNG → 数值自校验 |
+| `tools/geo.py` | 几何配图渲染小库（Fig / Report / P / proj / inter），算坐标 → 画 SVG/PNG → 数值自校验。绘图脚本用 `sys.path.insert(0, r'…\待解析\tools')` 后 `import geo`，或复制到临时目录 |
+| `tools/verify_imgs.py` | **配图对账脚本**：全库逐卷检查图数、缺失、孤儿、HTML/远程残留、图名题号归属。见下方「2.4」 |
 | `菁优网试卷提取格式化/` | 菁优网分享卷提取技能副本：`SKILL.md`、`references/dom-and-gating.md`（DOM 选择器与门禁判定）、`references/output-format.md`（落盘格式与校验清单）、`scripts/jyeoo_html_to_md.js`（HTML→MD 转换器） |
 | `组卷网试卷提取格式化/` | 组卷网（zujuan.xkw.com）试卷提取技能副本：`SKILL.md`、`references/dom-and-gating.md`（JS 挑战壳、DOM 选择器与门禁判定）、`references/output-format.md`（落盘格式与校验清单）、`scripts/zujuan_html_to_md.js`（HTML→MD 转换器） |
 | `出卷网试卷提取格式化/` | 出卷网（chujuan.cn，21cnjy 后端）试卷提取技能副本：`SKILL.md`、`references/dom-and-gating.md`（直抓可达性、内嵌 `paper_detail` JSON 结构、门禁判定、MathML 映射）、`references/output-format.md`（落盘格式与校验清单）、`scripts/chujuan_html_to_md.js`（内嵌 JSON→MD 转换器，公式 MathML 解码为 LaTeX） |
 | `__pycache__/` | Python 运行缓存，可随时删除，不影响流程 |
+
+### 2.4 配图对账脚本 `tools/verify_imgs.py`
+
+拆题后检查「原卷每题的图，是否都落到了对应 Q 文件里」。规则 4.7 第 22 条落地工具。
+
+```powershell
+python tools\verify_imgs.py                 # 递归扫整个试题题库（默认，深度≤3，跳过 temp）
+python tools\verify_imgs.py --vol <卷夹>     # 只查一个卷夹
+python tools\verify_imgs.py --root <目录>    # 只查某个学科文件夹
+python tools\verify_imgs.py --csv out.csv   # 明细落 CSV（UTF-8-BOM，Excel/Obsidian 可开）
+```
+
+**五项检查**
+
+| 检查 | 判定 |
+|---|---|
+| 图数不符 | 原卷该题唯一图片数 ≠ Q 文件题干区 `-P{nn}` 引用数（去重后） |
+| 文件缺失 | Q 文件引用的本地图不存在 |
+| 孤儿图 | 卷夹内 `*-P*.jpg/png…` 没有任何 Q 文件引用（解析区引用也算用过） |
+| HTML/远程残留 | 题干区含 `<div>/<img>/<table>/<center>` 或 `http`（frontmatter 的 `source` 不算） |
+| 图归属错 | 图文件名里的 `Q{nn}` 与所在 Q 文件不一致 |
+
+**口径（避免误报的关键）**
+
+- 材料区「请阅读《…》并回答 N 题」之后、以及图注写明「第 N 题图」的图，归 N 题而非排在它前面的那题；
+- 教师版答案区（`## 参考答案` / `…评分参考` 这类标题之后）的图属解答，不计入题图；
+- 原卷题号 OCR 缺失、重复（如专题卷用「### 第 14 题」+「24.」混排）时，逐题对账不可靠，脚本改按**卷级总量**核对，输出「原卷图 N / 本地图 M 一致」的结构提示；
+- 原卷多张 OCR 碎片在 Q 文件里合并成一张图（很常见），数量必然不符——在该卷夹建 `_imgcheck.json` 登记，脚本即把该项标为「已核」并从待核里剔除：
+
+```json
+{ "Q23": "原卷三张图已合并为一张，内容含图1图2图3" }
+```
+
+**分级**：`!` 待修（真丢图/缺文件/孤儿/HTML 残留）、`?` 待核（题号结构异常）、`v` 已核（`_imgcheck.json` 登记过）。
+
+**退出码**：0 = 无待修；1 = 还有待修项（待核、已核都不影响退出码）。
+
+当前全库基线：114 个卷夹，`待修 0 / 待核 8 / 已核 5`。待核 8 全是原卷题号 OCR 缺失或混排（题号 1:1 对不上），逐卷已按卷级总量确认图片数一致。
 
 ## 三、标准工作流
 
@@ -79,7 +128,7 @@
    - 正文：原题干原样保留；解析写在 `> [!question]-` callout 内，四段：**【答案】【考点】【解析】【易错点】**。
 3. **图片本地化**：扫描题干网络图片，下载到卷夹（与 Q 文件同目录，**禁止子文件夹**），命名 `{题目ID}-P{序号}.扩展名`，每题从 P01 重新编号；Q 文件内引用换本地路径；源 MD 图片保持网络链接不动。
 4. **几何配图**（涉及辅助线的几何题，走 geo-figure 流程，见第五节）：`{题目ID}-FIG01.svg` 同目录，callout 内【解析】末尾、【易错点】前引用 `![解题配图|600]({题目ID}-FIG01.svg)`。
-5. **终检**：按 Rules 4.7 拆题验证清单（20 项）+ 5.5 配图验证清单（11 项）逐项过。
+5. **终检**：按 Rules 4.7 拆题验证清单（22 项）+ 5.5 配图验证清单（11 项）逐项过；最后跑 `python tools\verify_imgs.py --vol <卷夹>`，`待修` 必须为 0。
 6. **归档**：整卷移入上级对应学科文件夹。
 
 ### 收藏汇总类（微信公众号 / 收藏链接）
@@ -141,10 +190,11 @@ MAT-7-2-20260730-001-Q01
 
 | 项 | 说明 |
 |---|---|
-| Python | PATH 中的 `python` 是 Windows 商店占位程序，不可用；用 uv 拉起：`uv run --python 3.12 --with numpy --with matplotlib python <脚本>.py`（出 SVG 只需 numpy，PNG 预览才需 matplotlib） |
+| Python | 本机 `python` 可直接运行（已装 numpy / matplotlib / Pillow / PyMuPDF）；只有报「应用商店占位程序」时才用 uv：`uv run --python 3.12 --with numpy --with matplotlib python <脚本>.py`（出 SVG 只需 numpy，PNG 预览才需 matplotlib） |
+| 工具目录 | `tools\geo.py`（几何配图库）、`tools\verify_imgs.py`（配图对账） |
 | Node | v22，运行 `scripts/jyeoo_html_to_md.js` 做 HTML→MD 转换 |
 | 题库网页应用 | 仓库根（相对本目录 `..\..\`）：`serve.ps1` 检索已拆分试题；`启动题库.bat` 单脚本启动，config 记录题库路径，关页即停；内置青瓷/纸墨/纯白配色，支持配图悬浮窗与卷内原题/答案 PDF 内嵌 |
 
 ## 八、云盘副本说明
 
-本目录的规则文件、知识点体系、技能摘要、`geo.py` 与菁优提取技能已同步一份到豆包云盘，便于在线查阅规则与流程；其中 `geo.py`、转换器脚本需在本机 uv / Node 环境运行，在线副本仅作规则与格式参考。
+本目录的规则文件、知识点体系、技能摘要、`tools/geo.py` 与菁优提取技能已同步一份到豆包云盘，便于在线查阅规则与流程；其中 `tools/geo.py`、转换器脚本需在本机 Python / Node 环境运行，在线副本仅作规则与格式参考。

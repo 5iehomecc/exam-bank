@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 1120" width="1216" height="1120" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1216" height="1120" fill="white"/>
+<circle cx="608.000" cy="452.480" r="369.351" stroke="black" stroke-width="2.394" fill="none"/>
+<line x1="608.000" y1="974.820" x2="85.659" y2="452.480" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="608.000" y1="974.820" x2="1130.341" y2="452.480" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="608.000" y1="452.480" x2="346.830" y2="713.650" stroke="#9b59b6" stroke-width="1.596" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="608.000" y1="452.480" x2="869.170" y2="713.650" stroke="#9b59b6" stroke-width="1.596" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="608.000" y1="452.480" x2="608.000" y2="974.820" stroke="#7f8c8d" stroke-width="1.330" stroke-dasharray="3 3" stroke-linecap="butt"/>
+<path d="M 380.260 747.080 L 413.689 713.650 L 380.260 680.220" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<path d="M 835.740 747.080 L 802.311 713.650 L 835.740 680.220" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<text x="50.202" y="414.067" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="1165.798" y="414.067" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="243.412" y="772.746" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="928.266" y="772.746" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="652.322" y="393.383" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="625.729" y="1036.871" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">P</text>
+</svg>
