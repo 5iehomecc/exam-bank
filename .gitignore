@@ -15,3 +15,6 @@ __pycache__/
 
 # 本机题库路径配置（含绝对路径/端口），仅保留 config.example.json 模板入库
 config.json
+
+# 校验脚本控制台输出残留
+*.ver2.txt
