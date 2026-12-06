@@ -144,12 +144,30 @@ function Get-QBPlainText {
         return $m.Groups[1].Value
     })
     $s = [regex]::Replace($s, '\[([^\]]*)\]\([^)]*\)', '$1')
-    $s = [regex]::Replace($s, '\$\$?(.+?)\$\$?', '$1', [Text.RegularExpressions.RegexOptions]::Singleline)
     $s = Convert-QBEntities $s
-    $s = Remove-QBTableMarks $s
-    $s = [regex]::Replace($s, '(?m)^>\s*\[![^\]]*\][-+]?\s*', ' ')
-    $s = [regex]::Replace($s, '(?m)^>\s?', ' ')
-    $s = [regex]::Replace($s, '[#*_`>|]', ' ')
+    # 表格分隔行整行判掉（不含数学内容，先做不影响公式段）
+    $s = [regex]::Replace($s, '(?m)^\s*\|?[\s:|-]+\|[\s:|-]*\s*$', ' ')
+    # 按行内 / 显示公式分段：数学段原样保留 > < _ | 及 LaTeX 源码，只解转义下划线；
+    # 正文段才做 markdown 标记清洗，避免把不等式 a>b、绝对值 |a|、下标 P_{1} 清成空格。
+    $parts = [regex]::Split($s, '(\$\$[^$]+\$\$|\$[^$]+\$)')
+    $kept = New-Object System.Collections.ArrayList
+    foreach ($p in $parts) {
+        if ($null -eq $p) { continue }
+        $isMath = $p.Length -gt 1 -and $p.StartsWith('$') -and $p.EndsWith('$')
+        if ($isMath) {
+            $q = $p
+            if ($q.StartsWith('$$')) { $q = $q.Substring(2, $q.Length - 4) } else { $q = $q.Substring(1, $q.Length - 2) }
+            [void]$kept.Add($q.Replace('\_', '_'))
+            continue
+        }
+        $q = $p
+        $q = $q.Replace('|', ' ')
+        $q = [regex]::Replace($q, '(?m)^>\s*\[![^\]]*\][-+]?\s*', ' ')
+        $q = [regex]::Replace($q, '(?m)^>\s?', ' ')
+        $q = [regex]::Replace($q, '[#*_`>]', ' ')
+        [void]$kept.Add($q)
+    }
+    $s = ($kept -join '')
     $s = [regex]::Replace($s, '\s+', ' ')
     return $s.Trim()
 }
@@ -656,6 +674,9 @@ function New-QBIndex {
     $root = Join-Path $Vault $Sub
     if (-not (Test-Path -LiteralPath $root)) { throw "找不到目录：$root" }
 
+    # 先取磁盘签名（在扫描前），与本次写入的索引配对，供下次启动判断是否需要重建
+    $srcSig = Get-QBSourceSig -Vault $Vault -Sub $Sub
+
     $rootFull = (Resolve-Path -LiteralPath $root).Path.TrimEnd('\')
     $vaultFull = (Resolve-Path -LiteralPath $Vault).Path.TrimEnd('\')
     $enc = New-Object Text.UTF8Encoding($false)
@@ -846,6 +867,7 @@ function New-QBIndex {
         generatedAt    = $generatedAt
         vault          = (Split-Path -Leaf $vaultFull)
         source         = $Sub
+        srcSig         = $srcSig
         count          = $items.Count
         papers         = $papers.Count
         pdfCount       = $pdfIndex.Count
@@ -882,6 +904,77 @@ function Get-QBNewestMd {
         Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' } |
         ForEach-Object { if ($_.LastWriteTime -gt $newest) { $newest = $_.LastWriteTime } }
     return $newest
+}
+
+function Get-QBSourceSig {
+    # 题库签名 = 文件数 | 最大修改时间 | 路径·大小·时间哈希。
+    # 相比「只看最新 *-Q*.md 的 mtime」，可感知新增、删除、改名、跨卷移动与内容修改——
+    # 移动/改名不改 mtime，正是归档到学科目录后索引不更新的漏判原因。
+    # 只统计参与索引的 .md/.pdf；【Rules…】【…知识点体系】等文档与 README 改版本说明不触发重建。
+    param([string]$Vault, [string]$Sub)
+    $root = Join-Path $Vault $Sub
+    if (-not (Test-Path -LiteralPath $root)) { return '' }
+    $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -ErrorAction SilentlyContinue |
+        Where-Object {
+            ($_.Extension -eq '.md' -or $_.Extension -eq '.pdf') -and
+            $_.DirectoryName -notmatch '\\\.' -and
+            $_.Name -notmatch '^【' -and
+            $_.Name -ne 'README.md' -and
+            $_.Name -ne '试卷网站.md'
+        })
+    if ($files.Count -eq 0) { return '0|0|' }
+    # 必须用序数排序：PowerShell 5.1 与 7 的默认排序文化不同，会算出不同签名，
+    # 导致 build-index（5.1）建好后 serve（7）每次启动都误判「有变动」。
+    $map = @{}
+    foreach ($f in $files) { $map[$f.FullName] = $f }
+    $paths = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($k in $map.Keys) { [void]$paths.Add($k) }
+    $paths.Sort([StringComparer]::Ordinal)
+    $maxTicks = [long]0
+    $sb = New-Object Text.StringBuilder
+    foreach ($p in $paths) {
+        $f = $map[$p]
+        $rel = $p.Substring($root.Length).TrimStart('\').Replace('\', '/')
+        $t = $f.LastWriteTimeUtc.Ticks
+        if ($t -gt $maxTicks) { $maxTicks = $t }
+        [void]$sb.Append($rel).Append('|').Append($f.Length).Append('|').Append($t).Append("`n")
+    }
+    $md5 = [Security.Cryptography.MD5]::Create()
+    try {
+        # 版本号也进签名：改 VERSION 后必须重生索引，否则前端会显示旧版本
+        $verFile = Join-Path $script:QBAppDir 'VERSION'
+        if (Test-Path -LiteralPath $verFile) {
+            [void]$sb.Append('VERSION|').Append(([IO.File]::ReadAllText($verFile)).Trim()).Append("`n")
+        }
+        $hash = [BitConverter]::ToString($md5.ComputeHash([Text.Encoding]::UTF8.GetBytes($sb.ToString()))).Replace('-', '').ToLower()
+    } finally { $md5.Dispose() }
+    return ([string]$files.Count + '|' + [string]$maxTicks + '|' + $hash)
+}
+
+function Test-QBIndexFresh {
+    # 索引是否与题库现状一致。返回 @{ Fresh; Reason }
+    # 顺序：索引缺失 → 属于别的题库 → 旧版无签名（v2.13.0 及更早）→ 签名比对
+    param([string]$IndexPath, [string]$Vault, [string]$Sub)
+    if (-not (Test-Path -LiteralPath $IndexPath)) { return @{ Fresh = $false; Reason = '索引不存在' } }
+    $sigInIndex = ''
+    $srcInIndex = ''
+    try {
+        $fs = [IO.File]::OpenRead($IndexPath)
+        try {
+            $buf = New-Object byte[] 16384
+            $n = $fs.Read($buf, 0, $buf.Length)
+        } finally { $fs.Close() }
+        $head = [Text.Encoding]::UTF8.GetString($buf, 0, $n)
+        $m = [regex]::Match($head, '"srcSig":"([^"]*)"')
+        if ($m.Success) { $sigInIndex = $m.Groups[1].Value }
+        $m2 = [regex]::Match($head, '"source":"([^"]*)"')
+        if ($m2.Success) { $srcInIndex = $m2.Groups[1].Value.Replace('\\', '\').TrimEnd('\') }
+    } catch { }
+    if ($srcInIndex -and ($srcInIndex -ne $Sub)) { return @{ Fresh = $false; Reason = '索引是别的题库建的（' + $srcInIndex + '）' } }
+    if (-not $sigInIndex) { return @{ Fresh = $false; Reason = '旧版索引没有签名' } }
+    $now = Get-QBSourceSig -Vault $Vault -Sub $Sub
+    if ($now -ne $sigInIndex) { return @{ Fresh = $false; Reason = '题库有变动' } }
+    return @{ Fresh = $true; Reason = '' }
 }
 
 # ============ 题库路径配置（可自定义，便于分享给别人） ============

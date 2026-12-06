@@ -224,36 +224,31 @@ if (-not (Test-QBQuestionFolder $SubAbs)) {
     exit 1
 }
 
-# 索引：缺失 / 比最新 md 旧 / 是别的题库建的 → 重建
-$needBuild = [bool]$Rebuild -or (-not (Test-Path -LiteralPath $QJson))
+# 索引：缺失 / 旧版无签名 / 属于别的题库 / 题库有变动（增删改移）→ 自动重建，不询问
+$needBuild = [bool]$Rebuild
+$whyBuild = '命令行 -Rebuild'
 if (-not $needBuild) {
-    try {
-        # 只读文件头几 KB 取 meta.source，不必把 4.7MB 索引整份读进内存
-        $fs = [IO.File]::OpenRead($QJson)
-        try {
-            $buf = New-Object byte[] 8192
-            $n = $fs.Read($buf, 0, $buf.Length)
-        } finally { $fs.Close() }
-        $head = [Text.Encoding]::UTF8.GetString($buf, 0, $n)
-        $sm = [regex]::Match($head, '"source":"([^"]*)"')
-        if ($sm.Success) {
-            $idxSrc = $sm.Groups[1].Value.Replace('\\', '\').TrimEnd('\')
-            if ($idxSrc -and ($idxSrc -ne $Sub)) {
-                Write-Host ('[i] 现有索引是别的题库建的（' + $idxSrc + '），按新路径重建')
-                $needBuild = $true
-            }
-        }
-    } catch { }
-}
-if (-not $needBuild) {
-    $qTime = (Get-Item -LiteralPath $QJson).LastWriteTime
-    $newest = Get-QBNewestMd -Vault $VaultAbs -Sub $Sub
-    if ($newest -gt $qTime) { $needBuild = $true }
+    $chk = Test-QBIndexFresh -IndexPath $QJson -Vault $VaultAbs -Sub $Sub
+    if (-not $chk.Fresh) { $needBuild = $true; $whyBuild = $chk.Reason }
 }
 if ($needBuild) {
-    Write-Host '[..] 正在重建索引…'
-    $payload = New-QBIndex -Vault $VaultAbs -Sub $Sub -Out $QJson
-    Write-Host ('[OK] 索引重建完成：' + $payload['meta']['count'] + ' 题 / ' + $payload['meta']['elapsedMs'] + 'ms')
+    Write-Host ('[..] ' + $whyBuild + '，正在自动重建索引（只读试卷，不改动任何文件）…')
+    $bak = $QJson + '.bak'
+    $hadIndex = Test-Path -LiteralPath $QJson
+    if ($hadIndex) { try { Copy-Item -LiteralPath $QJson -Destination $bak -Force } catch { } }
+    try {
+        $payload = New-QBIndex -Vault $VaultAbs -Sub $Sub -Out $QJson
+        $m = $payload['meta']
+        if ([int]$m['skipped'] -gt 0 -or [int]$m['count'] -eq 0) {
+            if ($hadIndex) { try { Copy-Item -LiteralPath $bak -Destination $QJson -Force } catch { } }
+            Write-Host ('[!] 重建结果异常（跳过 ' + $m['skipped'] + ' 题 / 收录 ' + $m['count'] + ' 题），已保留原索引')
+        } else {
+            Write-Host ('[OK] 索引已重建：' + $m['count'] + ' 题 / ' + $m['papers'] + ' 卷 / ' + $m['elapsedMs'] + 'ms')
+        }
+    } catch {
+        if ($hadIndex) { try { Copy-Item -LiteralPath $bak -Destination $QJson -Force } catch { } }
+        Write-Host ('[!] 重建失败，已保留原索引：' + $_.Exception.Message)
+    }
 }
 
 $listener = $null

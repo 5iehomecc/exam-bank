@@ -102,16 +102,7 @@ body[data-theme="white"]{
   --kptag-bg:#f4f7fb; --kptag-txt:#47596e; --kp-sj-txt:#5a6d84;
   --ok:#1f8f4d; --warn:#b4820f; --danger:#cf3a2a;
 }
-/* 色彩方案切换 */
-.theme{position:relative;flex:0 0 auto}
-.theme-btn{display:flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:9px;
-  border:1px solid var(--line);background:var(--input-bg);color:var(--txt-3);font-size:12px;cursor:pointer}
-.theme-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
-.theme-btn .sw{width:13px;height:13px;border-radius:50%;border:1px solid var(--line)}
-.theme-btn .cv{color:var(--dim2);font-size:9px}
-.theme-menu{position:absolute;right:0;top:40px;z-index:30;min-width:148px;padding:6px;border-radius:11px;
-  border:1px solid var(--line);background:var(--panel2);box-shadow:0 12px 30px var(--shadow-1);display:none}
-.theme-menu.open{display:block}
+/* 色彩方案项（面板容器见 .smenu） */
 .theme-item{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;cursor:pointer;
   font-size:12.5px;color:var(--txt-3);border:1px solid transparent}
 .theme-item:hover{background:var(--hover-bg)}
@@ -190,13 +181,41 @@ aside::-webkit-scrollbar-thumb,.list::-webkit-scrollbar-thumb,.detail-body::-web
 .ver{font-size:11px;color:var(--accent-ink);background:var(--accent-soft-2);border:1px solid var(--accent-line);
   border-radius:6px;padding:1px 6px;font-weight:600;letter-spacing:.3px}
 .kptree{display:flex;flex-direction:column;gap:1px;max-height:44vh;overflow:auto;padding-right:2px}
-.srcpath{flex:0 1 auto;min-width:0;max-width:min(40vw,520px);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;
-  padding:3px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);
-  font-size:11px;color:var(--dim);cursor:pointer;line-height:1.35}
-.srcpath:hover{border-color:var(--accent);color:var(--accent-ink)}
-.srcpath.copied{border-color:var(--ok);color:var(--ok)}
-.srcpath .k{flex:0 0 auto;color:var(--dim2);font-size:10px;border:1px solid var(--line-2);border-radius:4px;padding:0 4px}
-.srcpath .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Consolas,monospace;font-size:10.5px}
+/* 设置面板：承接原顶部「题库路径」与「色彩方案」两个低频控件 */
+.settings{position:relative;flex:0 0 auto}
+.sbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--input-bg);
+  color:var(--txt-3);cursor:pointer;font-size:15px;line-height:1;padding:0}
+.sbtn:hover,.sbtn.on{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.smenu{position:absolute;right:0;top:42px;z-index:40;width:296px;padding:9px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel2);box-shadow:0 14px 34px var(--shadow-1);display:none}
+.smenu.open{display:block}
+.srow{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:8px;cursor:pointer;
+  border:1px solid transparent;overflow:hidden}
+.srow:hover{background:var(--hover-bg);border-color:var(--line)}
+.srow.copied{border-color:var(--ok)}
+.srow .k{flex:0 0 auto;color:var(--dim2);font-size:10px;border:1px solid var(--line-2);border-radius:4px;padding:0 4px}
+.srow .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:Consolas,monospace;font-size:10.5px;color:var(--dim)}
+.ssep{height:1px;background:var(--line);margin:8px 2px}
+.slabel{font-size:11px;color:var(--dim2);padding:0 7px 4px;letter-spacing:.5px}
+.themes{display:flex;flex-direction:column;gap:2px}
+/* 收藏工具条：从筛选栏移出，不再打断「学科→年级→题型→来源→知识点」动线 */
+.bar .favbar{display:flex;gap:6px;flex:0 0 auto}
+.bar .favbar .chip{height:26px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px}
+.bar .favbar .chip .n{background:var(--accent-soft);border-radius:5px;padding:0 4px;font-size:10px;margin:0}
+/* 知识点树默认折叠 */
+.facet h3.foldhead{cursor:pointer;user-select:none}
+.facet h3.foldhead:hover{color:var(--accent-ink)}
+.fdi{font-style:normal;font-size:10px;color:var(--dim3);transition:.15s;flex:0 0 auto}
+.foldhead.open .fdi{transform:rotate(90deg)}
+/* 详情「更多」菜单 */
+.more-wrap{position:relative;display:inline-flex}
+.more-menu{position:absolute;left:0;top:26px;z-index:20;min-width:132px;padding:5px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel2);box-shadow:0 10px 26px var(--shadow-1);display:none}
+.more-menu.open{display:block}
+.mi{display:block;width:100%;text-align:left;border:0;background:none;color:var(--txt-3);
+  font-size:12px;padding:6px 9px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.mi:hover{background:var(--hover-bg);color:var(--accent-ink)}
 .kptree .lvl1{font-size:11px;color:var(--accent-ink-2);letter-spacing:.5px;margin:8px 0 3px;padding-left:4px;
   border-left:2px solid rgba(63,189,245,.4)}
 .kptree summary{list-style:none;cursor:pointer;font-size:12px;color:var(--txt-3);padding:2px 5px;border-radius:6px;
@@ -382,18 +401,21 @@ details.ans[open] summary::before{transform:rotate(90deg)}
   <button class="leftbtn" id="leftBtn" title="收起筛选栏（Ctrl+B）">◧</button>
   <div class="brand"><div class="logo">题</div><span>试卷题库</span><span class="ver" id="ver"></span></div>
   <div class="stats" id="stats"></div>
-  <div class="srcpath" id="srcPath" title="点击复制题库路径">
-    <span class="k">题库路径</span><span class="v" id="srcPathVal">读取中…</span></div>
   <div class="search">
     <span class="ico">⌕</span>
     <input id="q" placeholder="搜题干、知识点、试卷名…（回车筛选）" autocomplete="off">
     <button class="clr" id="qClear" title="清空">✕</button>
   </div>
-  <div class="theme">
-    <button class="theme-btn" id="themeBtn" title="切换色彩方案">
-      <span class="sw" id="themeSw"></span><span id="themeName">青瓷</span><span class="cv">▾</span>
-    </button>
-    <div class="theme-menu" id="themeMenu"></div>
+  <div class="settings">
+    <button class="sbtn" id="setBtn" title="设置（题库路径 / 色彩方案）">⚙</button>
+    <div class="smenu" id="setMenu">
+      <div class="srow" id="srcPath" title="点击复制题库路径">
+        <span class="k">题库</span><span class="v" id="srcPathVal">读取中…</span>
+      </div>
+      <div class="ssep"></div>
+      <div class="slabel">色彩方案</div>
+      <div class="themes" id="themeMenu"></div>
+    </div>
   </div>
 </header>
 
@@ -403,12 +425,6 @@ details.ans[open] summary::before{transform:rotate(90deg)}
     <div class="facet"><h3>年级 <span id="c-grade"></span></h3><div class="chips" id="f-grade"></div>
       <div class="chips" id="f-volume" style="margin-top:7px"></div></div>
     <div class="facet"><h3>题型 <span id="c-type"></span></h3><div class="chips" id="f-type"></div></div>
-    <div class="facet"><h3>我的选题 <span id="c-fav">0</span></h3>
-      <div class="chips">
-        <button class="chip" id="favOnly">只看收藏</button>
-        <button class="chip" id="favExport">导出 MD</button>
-        <button class="chip" id="favClear">清空</button>
-      </div></div>
     <div class="facet"><h3>试卷来源 <span id="c-paper"></span></h3>
       <div class="chips" style="margin-bottom:7px">
         <button class="chip" id="favPdf">仅看有 PDF</button>
@@ -416,13 +432,20 @@ details.ans[open] summary::before{transform:rotate(90deg)}
         <button class="chip" id="essayLibBtn">✍️ 历年作文库</button>
       </div>
       <select class="select" id="f-paper"><option value="">全部试卷</option></select></div>
-    <div class="facet"><h3>知识点树 <span id="c-kp"></span></h3>
-      <input class="kpin" id="kpSearch" placeholder="在知识点树中搜索…" autocomplete="off">
-      <div class="kptree" id="kpTree"></div></div>
+    <div class="facet"><h3 class="foldhead" id="kpH">知识点树 <span id="c-kp"></span><i class="fdi">▸</i></h3>
+      <div id="kpBody" hidden>
+        <input class="kpin" id="kpSearch" placeholder="在知识点树中搜索…" autocomplete="off">
+        <div class="kptree" id="kpTree"></div>
+      </div></div>
   </aside>
 
   <div class="center">
     <div class="bar">
+      <div class="favbar">
+        <button class="chip" id="favOnly" title="只看已收藏的题">☆ 收藏<span class="n" id="c-fav">0</span></button>
+        <button class="chip" id="favExport" title="把收藏导出为 Markdown">导出</button>
+        <button class="chip" id="favClear" title="清空收藏">清空</button>
+      </div>
       <div class="cnt" id="cnt"></div>
       <div class="active" id="active"></div>
       <select id="sort">
@@ -547,18 +570,23 @@ function applyTheme(id, persist){
   if(persist){ try{ localStorage.setItem(THEME_KEY, t.id); }catch(e){} }
 }
 function initTheme(){
-  const menu = $("#themeMenu"), btn = $("#themeBtn");
-  if(!menu || !btn) return;
+  const menu = $("#themeMenu"), btn = $("#setBtn"), panel = $("#setMenu");
+  if(!menu || !btn || !panel) return;
+  const close = () => { panel.classList.remove("open"); btn.classList.remove("on"); };
   menu.innerHTML = THEMES.map(t => `<div class="theme-item" data-t="${t.id}">
       <span class="dot" style="background:linear-gradient(135deg, ${t.bg} 46%, ${t.ac} 46%)"></span>
       <span class="nm">${t.name}</span><span class="ck"></span></div>`).join("");
   menu.querySelectorAll(".theme-item").forEach(el => el.addEventListener("click", () => {
     applyTheme(el.dataset.t, true);
-    menu.classList.remove("open");
+    close();
   }));
-  btn.addEventListener("click", e => { e.stopPropagation(); menu.classList.toggle("open"); });
-  document.addEventListener("click", () => menu.classList.remove("open"));
-  document.addEventListener("keydown", e => { if(e.key === "Escape") menu.classList.remove("open"); });
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const on = panel.classList.toggle("open");
+    btn.classList.toggle("on", on);
+  });
+  document.addEventListener("click", close);
+  document.addEventListener("keydown", e => { if(e.key === "Escape") close(); });
 
   let saved = null;
   try{ saved = localStorage.getItem(THEME_KEY); }catch(e){}
@@ -568,6 +596,26 @@ function initTheme(){
   applyTheme((q && THEMES.some(t => t.id === q)) ? q : (saved || DEFAULT_THEME), false);
 }
 initTheme();
+
+/* 知识点树：默认折叠，点标题展开，聚焦搜索框自动展开 */
+(function initKpFold(){
+  const h = $("#kpH"), body = $("#kpBody"), s = $("#kpSearch");
+  if(!h || !body) return;
+  h.addEventListener("click", () => {
+    body.hidden = !body.hidden;
+    h.classList.toggle("open", !body.hidden);
+  });
+  if(s) s.addEventListener("focus", () => { body.hidden = false; h.classList.add("open"); });
+})();
+
+/* 详情「更多」菜单：点击外部或 Esc 关闭（全局只绑一次） */
+document.addEventListener("click", e => {
+  const m = $("#moreMenu");
+  if(m && m.classList.contains("open") && !(e.target.closest && e.target.closest(".more-wrap"))) m.classList.remove("open");
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){ const m = $("#moreMenu"); if(m) m.classList.remove("open"); }
+});
 
 /* ---------- 左栏收起 / 展开 ---------- */
 const LEFT_KEY = "qb-left";
@@ -605,7 +653,8 @@ async function loadSrcPath(){
     const el = $("#srcPathVal"), box = $("#srcPath");
     el.textContent = p || "（未配置）";
     box.title = "点击复制：" + p;
-    box.onclick = () => {
+    box.onclick = ev => {
+      ev.stopPropagation();
       const done = () => {
         box.classList.add("copied"); el.textContent = "已复制到剪贴板";
         setTimeout(() => { box.classList.remove("copied"); el.textContent = p; }, 1200);
@@ -702,6 +751,9 @@ function renderKpTree(){
   }
   $("#kpTree").innerHTML = html || `<div class="none">没有匹配的知识点</div>`;
   $("#c-kp").textContent = q ? `命中 ${shown}` : `共 ${Object.keys(counts).length} 个`;
+  if(S.kp && S.kp.size && $("#kpBody") && $("#kpBody").hidden){
+    $("#kpBody").hidden = false; $("#kpH").classList.add("open");
+  }
 }
 
 /* ---------- 我的选题 ---------- */
@@ -1108,9 +1160,14 @@ async function openDetail(id, card){
       <div class="sub"><span>${esc(item.paper)}</span><span style="color:var(--dim3)">${esc(item.id)}</span></div>
       <div class="actions">
         <button class="btn" id="toggleAll">展开/收起解析</button>
-        <button class="btn" id="copyId">复制 ID</button>
-        <button class="btn" id="openObs">在 Obsidian 打开</button>
         ${pdfBtns}
+        <div class="more-wrap">
+          <button class="btn" id="moreBtn" title="更多操作">⋯</button>
+          <div class="more-menu" id="moreMenu">
+            <button class="mi" id="copyId">复制 ID</button>
+            <button class="mi" id="openObs">在 Obsidian 打开</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="detail-body"><div class="md" id="md">正在加载…</div></div>`;
@@ -1147,6 +1204,11 @@ async function openDetail(id, card){
     const file = encodeURIComponent(item.rel.replace(/\.md$/,""));
     location.href = `obsidian://open?vault=${vaultName}&file=${file}`;
   });
+  const moreBtn = $("#moreBtn"), moreMenu = $("#moreMenu");
+  if(moreBtn && moreMenu) moreBtn.onclick = e => {
+    e.stopPropagation();
+    moreMenu.classList.toggle("open");
+  };
 
   // 原题 / 答案 PDF 内嵌面板：标签切换、iframe 内嵌、新窗口兜底、可收起
   let pdfPanel = null;
