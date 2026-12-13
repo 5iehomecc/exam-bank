@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1088 928" width="1088" height="928" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1088" height="928" fill="white"/>
+<line x1="550.013" y1="112.237" x2="89.013" y2="713.541" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="550.013" y1="112.237" x2="1011.013" y2="713.541" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="89.013" y1="713.541" x2="1011.013" y2="713.541" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="89.013" y1="713.541" x2="550.013" y2="473.020" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="1011.013" y1="713.541" x2="550.013" y2="473.020" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<text x="550.013" y="64.133" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="550.013" y="420.907" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">D</text>
+<text x="44.917" y="745.611" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="1043.083" y="745.611" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">C</text>
+<text x="550.013" y="863.867" font-size="25.270" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.613">图 3</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 1024" width="1792" height="1024" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1792" height="1024" fill="white"/>
+<line x1="177.730" y1="789.168" x2="1664.972" y2="789.168" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="279.133" y1="113.149" x2="177.730" y2="789.168" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="279.133" y1="113.149" x2="583.341" y2="282.153" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="583.341" y1="282.153" x2="617.142" y2="789.168" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="279.133" y1="113.149" x2="955.152" y2="789.168" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="583.341" y1="282.153" x2="955.152" y2="789.168" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="583.341" y1="282.153" x2="1602.440" y2="848.320" stroke="black" stroke-width="3.192" stroke-dasharray="7 6" stroke-linecap="butt"/>
+<text x="235.191" y="69.207" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="127.028" y="829.729" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="556.300" y="224.692" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">C</text>
+<text x="600.242" y="850.010" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">D</text>
+<text x="975.432" y="850.010" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">M</text>
+<text x="634.043" y="954.793" font-size="25.270" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.613">图 3</text>
+</svg>

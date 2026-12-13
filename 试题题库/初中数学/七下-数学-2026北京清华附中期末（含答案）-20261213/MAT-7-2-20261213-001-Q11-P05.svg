@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 1376" width="1344" height="1376" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1344" height="1376" fill="white"/>
+<line x1="840.681" y1="103.965" x2="187.723" y2="1047.127" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="840.681" y1="103.965" x2="1167.160" y2="793.199" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="840.681" y1="103.965" x2="858.819" y2="1192.229" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="187.723" y1="1047.127" x2="713.717" y2="684.372" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="1167.160" y1="793.199" x2="713.717" y2="684.372" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="631.734" y1="405.777" x2="713.717" y2="684.372" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="713.717" y1="684.372" x2="916.859" y2="517.505" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="840.681" y1="103.965" x2="916.859" y2="517.505" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="713.717" y1="684.372" x2="858.819" y2="1192.229" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<text x="840.681" y="56.807" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="147.820" y="1079.775" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="1196.180" y="822.219" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">C</text>
+<text x="584.576" y="380.384" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">G</text>
+<text x="655.676" y="688.000" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">D</text>
+<text x="945.880" y="517.505" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">E</text>
+<text x="858.819" y="1243.014" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">F</text>
+<text x="804.405" y="1319.193" font-size="25.270" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.613">图 5</text>
+</svg>

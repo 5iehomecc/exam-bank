@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1088" width="1024" height="1088" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1024" height="1088" fill="white"/>
+<line x1="516.296" y1="105.769" x2="86.658" y2="750.226" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="516.296" y1="105.769" x2="945.935" y2="750.226" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="86.658" y1="750.226" x2="516.296" y2="513.925" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="945.935" y1="750.226" x2="516.296" y2="513.925" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="516.296" y1="105.769" x2="516.296" y2="879.118" stroke="black" stroke-width="3.192" stroke-dasharray="7 6" stroke-linecap="butt"/>
+<text x="554.964" y="58.509" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="43.694" y="788.894" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="980.306" y="788.894" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">C</text>
+<text x="451.851" y="509.629" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">D</text>
+<text x="542.075" y="922.082" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">E</text>
+<text x="516.296" y="1029.491" font-size="25.270" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.613">图 1</text>
+</svg>

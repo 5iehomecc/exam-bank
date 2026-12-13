@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 544" width="1120" height="544" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1120" height="544" fill="white"/>
+<line x1="82.773" y1="202.357" x2="1041.794" y2="202.357" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<circle cx="562.283" cy="202.357" r="15.984" stroke="black" stroke-width="1.330" fill="black"/>
+<text x="46.239" y="147.556" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="562.283" y="279.992" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">O</text>
+<text x="1073.761" y="147.556" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="562.283" y="396.444" font-size="25.270" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.613">备用图 2</text>
+</svg>

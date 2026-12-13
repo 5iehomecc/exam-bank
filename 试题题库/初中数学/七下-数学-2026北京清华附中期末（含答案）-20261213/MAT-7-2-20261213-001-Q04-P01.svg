@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 992" width="1600" height="992" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="992" fill="white"/>
+<line x1="248.331" y1="320.919" x2="1361.208" y2="320.919" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="311.924" y1="797.866" x2="1286.405" y2="797.866" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="248.331" y1="320.919" x2="423.211" y2="103.514" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="423.211" y1="103.514" x2="1286.405" y2="797.866" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<text x="197.456" y="368.614" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="423.211" y="54.229" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="661.685" y="387.692" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">D</text>
+<text x="1402.544" y="285.943" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">M</text>
+<text x="267.409" y="842.382" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">N</text>
+<text x="1315.022" y="842.382" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">C</text>
+<text x="820.668" y="937.771" font-size="25.270" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.613">图 1</text>
+</svg>

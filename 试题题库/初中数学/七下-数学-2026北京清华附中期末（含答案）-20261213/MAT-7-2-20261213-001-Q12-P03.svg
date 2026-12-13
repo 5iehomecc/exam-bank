@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 1024" width="1184" height="1024" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1184" height="1024" fill="white"/>
+<line x1="636.455" y1="123.505" x2="95.268" y2="471.411" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="636.455" y1="123.505" x2="1100.329" y2="626.036" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="95.268" y1="471.411" x2="597.798" y2="780.660" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="597.798" y1="780.660" x2="1100.329" y2="626.036" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="636.455" y1="123.505" x2="406.837" y2="663.146" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<line x1="636.455" y1="123.505" x2="597.798" y2="780.660" stroke="black" stroke-width="3.192" stroke-linecap="butt"/>
+<text x="636.455" y="73.252" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">A</text>
+<text x="48.881" y="467.545" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">B</text>
+<text x="360.450" y="682.474" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">D</text>
+<text x="597.798" y="838.645" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">E</text>
+<text x="1135.119" y="622.170" font-size="29.260" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="12.289">C</text>
+<text x="578.470" y="950.748" font-size="27.930" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="11.731">③</text>
+</svg>
