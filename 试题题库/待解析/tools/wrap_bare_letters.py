@@ -5,32 +5,36 @@
 保护（不包裹）：
   - frontmatter、图片行 ![、双链行 [[、callout 标记行 [!、源卷 H1 标题行；
   - 已有 `$...$` 公式段（占位符保护，避免重复包裹/破坏公式）；
-  - 结构性选项标记：行首标签 `A. `、`【答案】B` 孤立选项答案、`选项A`/`选B`/`B选项`/`A 正确` 等解析正文选项指代；
-  - 英文/非数学词（PDF/Image/Rt/URL 等，大小写不敏感）与小写单位（cm/mm/km/kg/mg/g/s/min/h/ml 等，仅小写精确匹配，避免误杀大写点名 G/H/S）；
+  - 结构性选项标记：行首标签 `A. `（含 callout `> A.`）、`【答案】B` 孤立选项答案、`选项A`/`选B`/`B选项`/`A 正确`/`干扰项 B` 等解析正文选项指代；
+  - 英文/非数学词（PDF/Image/Rt/URL/FIG/SVG/OCR 等，大小写不敏感）、几何定理缩写（SAS/ASA/AAS/SSS/HL）与小写单位（cm/mm/km/kg/mg/g/s/min/h/ml 等，仅小写精确匹配，避免误杀大写点名 G/H/S）；
   - 形状比喻：引号内或后接“形”的 U/F/Z（如 “U”形、F形、Z形）；
   - 单位 m（数值/公式结束后、后接中文标点/行尾）按上下文判定，变量 m（如（m，…）、m+1、2m-1）包裹；
   - 相邻行内公式边界（还原后形如 `$a$$b$`）自动补一个空格为 `$a$ $b$`，避免 `$$` 粘连。
-默认 dry-run；--apply 写回并首次备份到 tools/backup_wrap/<卷名>/；--dir 可指定卷（可重复）。
+默认 dry-run；必须用 --dir 指定卷（可重复），不带 --dir 打印用法并退出；--apply 写回并首次备份到 tools/backup_wrap/<卷名>/。
 apply 后建议再跑 fix_spacing_units.py --apply 统一 `$` 边界空格（本脚本不负责空格）。
 幂等：已包裹的字母位于 `$...$` 内，二次运行不再匹配。
 """
-import os, re, glob, shutil, argparse
+import os, re, glob, shutil, argparse, sys
 
-BASE = r"D:\【Knowledge Notes】\12-试卷解析\试题题库\初中数学"
-DEFAULT_VOLS = [
-    "七下-数学-第7章相交线与平行线单元测试（基础卷）-20260504",
-    "七下-数学-第7章相交线与平行线单元测试（提升卷）-20260504",
-    "七下-数学-第9章平面直角坐标系单元测试（基础卷）-20260504",
-]
 HERE = os.path.dirname(os.path.abspath(__file__))
+# 本脚本位于 试题题库\待解析\tools\，上两级到 试题题库，再进 初中数学
+BASE = os.path.join(os.path.dirname(os.path.dirname(HERE)), "初中数学")
+# 不再内置默认卷；无 --dir 时安全退出，避免误扫历史批次
+DEFAULT_VOLS = []
 BAK = os.path.join(HERE, "backup_wrap")
 
 RE_FORMULA = re.compile(r"\$[^$]*\$")
+# 公式外“数字 + 空白 + 符号单位”先合并去空格（40 m -> 40m），随后由 RE_ALL 整体包成 $40m$；
+# 单位后接运算符/字母/数字时视为代数式变量（2m-1），不合并
+RE_NUM_UNIT_JOIN = re.compile(
+    r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s+(cm/s|m/s|km/h|cm|mm|km|kg|mg|min|h|ml|g|m|s)"
+    r"(?![A-Za-z0-9\-+*/^=<>])"
+)
 # 字母/数字开头、由 ASCII 数学字符组成的连续串（可数字开头以覆盖 2m-1；回调内要求含字母）
 RE_ALL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_′'.+\-*/^=<>()]*")
 RE_HAS_LETTER = re.compile(r"[A-Za-z]")
-# 行首选项标签 A. / B、
-RE_OPT_LABEL = re.compile(r"^(\s*)([A-Da-d])(?=\s*[.．、])")
+# 行首选项标签 A. / B、（兼容 callout 引用前缀 > 与多级 >>）
+RE_OPT_LABEL = re.compile(r"^(\s*(?:>\s*)*)([A-Da-d])(?=\s*[.．、])")
 # 【答案】后孤立选项字母（后接行尾/句读），如 “> 【答案】B”
 RE_ANS_OPT = re.compile(r"(【答案】\s*)([A-Da-d])(?=\s*[。．.；;]?\s*$)")
 # 选项引用 “选项A”
@@ -41,6 +45,8 @@ RE_OPT_PICK = re.compile(r"(选\s*)([A-Da-d])(?![A-Za-z0-9])")
 RE_OPT_SUFFIX = re.compile(r"([A-Da-d])(\s*选项)")
 # 选项判断 “A 正确 / B 错误 / C 对 / D 错”
 RE_OPT_JUDGE = re.compile(r"([A-Da-d])(?=\s*(?:正确|错误|符合|不符合|对|错))")
+# 选项指代 “干扰项 B / 正确项 C / 备选项 D / 答案项 A”（名词在前、字母在后）
+RE_OPT_NOUN = re.compile(r"(干扰项|正确项|错误项|备选项|答案项|候选项)\s*([A-Da-d])(?![A-Za-z0-9])")
 # 形状比喻：引号内 U/F/Z
 RE_SHAPE_Q = re.compile(r"([\"“‘']\s*)([UFZufz])(\s*[\"”’'])")
 # 形状比喻：后接“形”的 U/F/Z
@@ -51,6 +57,10 @@ BLACK_WORD = {
     "pdf", "image", "jpg", "jpeg", "png", "gif", "http", "https", "www", "id",
     "source", "knowledge", "tags", "question", "answer", "callout", "todo", "url",
     "html", "md", "doc", "docx", "rt",
+    # 技术/排版缩写（定稿卷裸写，不包 $）：配图阶段标记、矢量图、OCR
+    "fig", "svg", "ocr",
+    # 几何全等判定定理缩写（多字母大写，正体裸写；区别于线段名 AB/CD 仍需包裹）
+    "sas", "asa", "aas", "sss", "hl",
 }
 # 小写单位：仅精确小写匹配，避免大写点名 G/H/S/M/L 被误杀；单独 l（升）不列入（线名 l 需包裹），毫升用 ml
 BLACK_UNIT = {
@@ -86,6 +96,7 @@ def build_protected(line2):
     spans = []
     for rx, grp in ((RE_OPT_LABEL, 2), (RE_ANS_OPT, 2), (RE_OPT_REF, 2),
                    (RE_OPT_PICK, 2), (RE_OPT_SUFFIX, 1), (RE_OPT_JUDGE, 1),
+                   (RE_OPT_NOUN, 2),
                    (RE_SHAPE_Q, 2), (RE_SHAPE_X, 1)):
         for m in rx.finditer(line2):
             spans.append((m.start(grp), m.end(grp)))
@@ -114,6 +125,7 @@ def wrap_line(line, in_fm, is_h1):
         return "\x00%d\x00" % (len(store) - 1)
 
     line2 = RE_FORMULA.sub(stash, line)
+    line2 = RE_NUM_UNIT_JOIN.sub(r"\1\2", line2)
     spans = build_protected(line2)
 
     # 2) 扫描并包裹
@@ -150,9 +162,9 @@ def wrap_line(line, in_fm, is_h1):
 
 
 def resolve_targets(args):
-    if args.dir:
-        return [d if os.path.isabs(d) else os.path.join(BASE, d) for d in args.dir]
-    return [os.path.join(BASE, v) for v in DEFAULT_VOLS]
+    if not args.dir:
+        return []
+    return [d if os.path.isabs(d) else os.path.join(BASE, d) for d in args.dir]
 
 
 def main():
@@ -162,6 +174,10 @@ def main():
     args = ap.parse_args()
     apply = args.apply
     targets = resolve_targets(args)
+    if not targets:
+        ap.print_help()
+        print("\n请用 --dir <卷夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
+        return 2
 
     total_files = total_lines = 0
     samples = []
@@ -211,4 +227,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
