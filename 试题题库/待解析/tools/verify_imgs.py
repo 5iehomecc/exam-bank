@@ -30,8 +30,8 @@ def md_imgs(text):
     return MD_IMG_MD.findall(text) + MD_IMG_HTML.findall(text)
 
 
-LOCAL_P_REF = re.compile(r"-P\d+\.(?:jpg|jpeg|png|gif|webp|bmp)", re.I)
-P_FILE = re.compile(r"-P\d+\.(?:jpg|jpeg|png|gif|webp|bmp)$", re.I)
+LOCAL_P_REF = re.compile(r"-P\d+\.(?:jpg|jpeg|png|gif|webp|bmp|svg)", re.I)
+P_FILE = re.compile(r"-P\d+\.(?:jpg|jpeg|png|gif|webp|bmp|svg)$", re.I)
 MATERIAL_KEYS = ("请阅读", "阅读下列材料", "阅读材料", "请根据上述材料")
 
 
@@ -39,8 +39,15 @@ def list_volumes(root):
     """递归收集含 Q 文件的目录（视为卷夹），深度不超过 3，跳过 temp/缓存目录。"""
     vols = []
     root = os.path.abspath(root)
+    skip_exact = {"temp", "__pycache__", ".git", ".obsidian", "tools", "cache",
+                  "node_modules", "旧版-python"}
+
+    def _skipped(name):
+        n = name.lower()
+        return n in skip_exact or n.startswith("backup")
+
     for cur, dirs, _files in os.walk(root):
-        dirs[:] = [x for x in dirs if x.lower() not in ("temp", "__pycache__", ".git", ".obsidian")]
+        dirs[:] = [x for x in dirs if not _skipped(x)]
         depth = cur[len(root):].count(os.sep)
         if depth > 3:
             dirs[:] = []
@@ -51,12 +58,12 @@ def list_volumes(root):
 
 
 def has_q_files(d):
-    return bool(glob.glob(os.path.join(d, "*-Q[0-9][0-9].md")))
+    return bool(glob.glob(os.path.join(d, "*-Q[0-9]*.md")))
 
 
 def q_files(d):
     out = {}
-    for p in glob.glob(os.path.join(d, "*-Q[0-9][0-9].md")):
+    for p in glob.glob(os.path.join(d, "*-Q[0-9]*.md")):
         m = re.search(r"-Q(\d+)\.md$", os.path.basename(p))
         if m:
             out[int(m.group(1))] = p
@@ -86,13 +93,14 @@ def md_image_counts(path):
       · 其余属于本题。
     答案区（教师版评分参考）整体剔除。
     """
-    txt = open(path, encoding="utf-8", errors="ignore").read()
+    with open(path, encoding="utf-8", errors="ignore") as fh:
+        txt = fh.read()
     # 教师版/含答案卷：答案区（含评分参考）里的图属于解答，不计入题图。
     # 只在标题行以“答案/评分参考”结尾时才截断，避免“请把答案填写在横线上”这类误判。
     m = re.search(r"(?m)^#{1,4}\s*[^\n]{0,20}?(参考答案|答案及评分参考|答案与解析|试题答案|评分参考|评分标准)\s*$", txt)
     if m and m.start() > 200:
         txt = txt[:m.start()]
-    parts = re.split(r"(?m)^(\d{1,2})[.．]\s", txt)
+    parts = re.split(r"(?m)^(\d{1,3})[.．]\s*", txt)
     blocks = {}
     for i in range(1, len(parts), 2):
         n = int(parts[i])
@@ -108,7 +116,7 @@ def md_image_counts(path):
                 cut = j
         mat_target = None
         if cut > 60:
-            mm = re.search(r"回答\s*(\d{1,2})\s*题", b[cut:])
+            mm = re.search(r"回答\s*(\d{1,3})\s*题", b[cut:])
             if mm:
                 mat_target = int(mm.group(1))
         # 逐张图判断图注归属
@@ -116,7 +124,7 @@ def md_image_counts(path):
             for mm in rx.finditer(b):
                 url = mm.group(1)
                 tail = b[mm.end():mm.end() + 160]
-                cap = re.search(r"第\s*(\d{1,2})\s*(?:[（(][^）)]{0,8}[）)])?\s*题\s*图", tail)
+                cap = re.search(r"第\s*(\d{1,3})\s*(?:[（(][^）)]{0,8}[）)])?\s*题\s*图", tail)
                 if cap:
                     owner = int(cap.group(1))
                 elif mat_target is not None and mm.start() > cut:
@@ -142,7 +150,8 @@ def load_waiver(d):
         return {}
     try:
         import json
-        return json.load(open(p, encoding="utf-8"))
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
     except Exception:
         return {}
 
@@ -170,7 +179,8 @@ def check_volume(d):
         md_total = None
     used = set()
     for q, p in sorted(qs.items()):
-        t = open(p, encoding="utf-8", errors="ignore").read()
+        with open(p, encoding="utf-8", errors="ignore") as fh:
+            t = fh.read()
         head = stem_part(t)
         refs = [r for r in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", head)]
         p_refs = [r for r in refs if LOCAL_P_REF.search(r)]

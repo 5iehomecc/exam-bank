@@ -14,6 +14,7 @@
 import argparse
 import difflib
 import re
+import sys
 
 import pymupdf
 
@@ -28,7 +29,7 @@ def md_questions(md_text):
     lines = md_text.split("\n")
     qs, cur, buf = {}, None, []
     for ln in lines:
-        m = re.match(r"^(\d{1,2})[.．]\s", ln)
+        m = re.match(r"^(\d{1,3})[.．]\s*", ln)
         if m:
             if cur is not None:
                 qs[cur] = "\n".join(buf)
@@ -51,8 +52,10 @@ def main():
     ap.add_argument("--json", default="")
     a = ap.parse_args()
 
-    md = open(a.md, encoding="utf-8").read()
-    ref = cjk_only("\n".join(p.get_text("text") for p in pymupdf.open(a.pdf)))
+    with open(a.md, encoding="utf-8") as fh:
+        md = fh.read()
+    with pymupdf.open(a.pdf) as doc:
+        ref = cjk_only("\n".join(p.get_text("text") for p in doc))
     qs = md_questions(md)
 
     seq = sorted(qs)
@@ -94,9 +97,11 @@ def main():
     print("\n共 %d 题，平均 cov_md = %.3f，需复核 %d 题：%s" % (len(seq), avg, len(bad), bad))
     if a.json:
         import json
-        json.dump({str(k): round(v, 4) for k, v in res.items()}, open(a.json, "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
+        with open(a.json, "w", encoding="utf-8") as fh:
+            json.dump({str(k): round(v, 4) for k, v in res.items()}, fh,
+                      ensure_ascii=False, indent=1)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

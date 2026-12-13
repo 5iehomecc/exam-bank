@@ -12,7 +12,7 @@
   cov_ocr = OCR 文本中被 MD 覆盖的占比（图注、页脚会造成它偏低，仅供参考）
   cov_md < --th 判为"需复核"；数字串差异仅作提示（OCR 易把 0/O、1/l 混淆）
 """
-import argparse, json, os, re
+import argparse, json, os, re, sys
 from difflib import SequenceMatcher
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
@@ -27,13 +27,16 @@ def cjk_only(s: str) -> str:
 
 def md_questions(md_text: str):
     lines = md_text.replace("\r\n", "\n").split("\n")
-    starts = [(i, int(re.match(r"^(\d+)\.", l).group(1))) for i, l in enumerate(lines)
-              if re.match(r"^\d+\.\s", l)]
+    starts = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^(\d+)[.．]\s*", l)
+        if m:
+            starts.append((i, int(m.group(1))))
     out = {}
     for i, num in starts:
         j = i + 1
         while j < len(lines):
-            if lines[j].startswith("## ") or re.match(r"^\d+\.\s", lines[j]):
+            if lines[j].startswith("## ") or re.match(r"^\d+[.．]\s*", lines[j]):
                 break
             j += 1
         out[num] = "\n".join(l for l in lines[i:j] if not l.startswith("!["))
@@ -99,7 +102,8 @@ def main():
     ap.add_argument("--json")
     a = ap.parse_args()
 
-    md_q = md_questions(open(a.md, encoding="utf-8").read())
+    with open(a.md, encoding="utf-8") as fh:
+        md_q = md_questions(fh.read())
     seg = split_by_anchor(md_q, ocr_lines(a.ocr))
 
     rows, bad = [], []
@@ -133,7 +137,8 @@ def main():
             json.dump([{"q": n, "cov_md": r, "cov_ocr": c, "flag": f, "missing_numbers": miss}
                        for n, r, c, f, miss in rows], fh, ensure_ascii=False, indent=1)
         print("已写出", a.json)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

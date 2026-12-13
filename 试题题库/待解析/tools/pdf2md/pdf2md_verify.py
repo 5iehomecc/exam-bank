@@ -32,8 +32,13 @@ def main():
             lines = fh.read().splitlines()
         in_fm = False
         for i, line in enumerate(lines, 1):
-            if line.strip() == "---":
-                in_fm = not in_fm
+            s = line.strip()
+            # 只把文件头第一个 ---...--- 识别为 frontmatter；正文里的水平分割线不再翻转状态
+            if i == 1 and s == "---":
+                in_fm = True
+                continue
+            if in_fm and s == "---":
+                in_fm = False
                 continue
             if in_fm:
                 continue

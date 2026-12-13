@@ -21,7 +21,8 @@ NEED = ["【答案】", "【考点】", "【解析】", "【易错点】"]
 
 
 def check(path):
-    lines = open(path, encoding="utf-8").read().split("\n")
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
     bad = []
     hdr = [i for i, ln in enumerate(lines) if ln.startswith("> [!question]")]
     if not hdr:
@@ -52,7 +53,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
     a = ap.parse_args()
-    files = sorted(glob.glob(os.path.join(a.dir, "*-Q[0-9][0-9].md")))
+    files = sorted(glob.glob(os.path.join(a.dir, "*-Q[0-9]*.md")))
+    files = [p for p in files if re.search(r"-Q\d+\.md$", os.path.basename(p))]
     n = 0
     for p in files:
         bad = check(p)

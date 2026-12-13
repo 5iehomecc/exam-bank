@@ -5,7 +5,7 @@
 只删红色/粉色像素，不动黑色印刷内容；可选区域限定，避免误伤图内的红角标。
 擦除后再用 --purge 做一次浅色二值净化，清掉抗锯齿留下的淡粉残影。
 
-用法：
+用法（默认 dry-run 只统计、不修改图片；确认后加 --apply 写回，写前首次备份到 backup_dered/<父目录名>/）：
   # 擦除左侧 0-60 像素内的红色
   python pdf2md_dered.py --file 卷夹\\前缀-Q24-P01.png --region 0,0,60,-1
 
@@ -19,13 +19,18 @@ region 用 x0,y0,x1,y1 像素坐标，-1 表示到边界。
 """
 import argparse
 import glob as globmod
+import os
+import shutil
 import sys
 
 import numpy as np
 from PIL import Image
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+BAK = os.path.join(HERE, "backup_dered")
 
-def apply(path, region, purge=None, dilate=True, thr_red=(12, 6, 90)):
+
+def apply(path, region, purge=None, dilate=True, thr_red=(12, 6, 90), write=True):
     a = np.array(Image.open(path).convert("RGB"), dtype=int)
     h, w = a.shape[:2]
     x0, y0, x1, y1 = region
@@ -55,7 +60,8 @@ def apply(path, region, purge=None, dilate=True, thr_red=(12, 6, 90)):
         pm = sub > purge
         n2 = int(pm.sum())
         a[y0:y1, x0:x1][pm] = [255, 255, 255]
-    Image.fromarray(a.astype(np.uint8)).save(path)
+    if write:
+        Image.fromarray(a.astype(np.uint8)).save(path)
     return n1, n2
 
 
@@ -67,6 +73,8 @@ def main():
     ap.add_argument("--region", required=True, help="x0,y0,x1,y1（像素，-1 表示到边界）")
     ap.add_argument("--purge", type=int, default=None, help="净化阈值，如 205")
     ap.add_argument("--no-dilate", action="store_true")
+    ap.add_argument("--apply", action="store_true",
+                    help="实际写回图片（默认仅 dry-run 统计，不修改文件；写前首次备份到 backup_dered/<父目录名>/）")
     a = ap.parse_args()
 
     region = tuple(int(v) for v in a.region.split(","))
@@ -78,8 +86,17 @@ def main():
         print("未找到文件")
         return 0
     for f in files:
-        n1, n2 = apply(f, region, a.purge, not a.no_dilate)
-        print("%-46s red=%d purge=%d" % (f.split("\\")[-1], n1, n2))
+        if a.apply:
+            bdir = os.path.join(BAK, os.path.basename(os.path.dirname(os.path.abspath(f))))
+            os.makedirs(bdir, exist_ok=True)
+            bpath = os.path.join(bdir, os.path.basename(f))
+            if not os.path.exists(bpath):
+                shutil.copy2(f, bpath)
+        n1, n2 = apply(f, region, a.purge, not a.no_dilate, write=a.apply)
+        tag = "" if a.apply else "[DRY-RUN] "
+        print("%s%-46s red=%d purge=%d" % (tag, f.split("\\")[-1], n1, n2))
+    if not a.apply:
+        print("（dry-run，未写回；确认无误后加 --apply，写前会备份到 backup_dered/）")
     return 0
 
 

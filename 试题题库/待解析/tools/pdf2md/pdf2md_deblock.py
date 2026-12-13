@@ -5,7 +5,7 @@
 
 用法:
   python pdf2md_deblock.py --dir 卷夹            # 预览
-  python pdf2md_deblock.py --dir 卷夹 --apply    # 写入
+  python pdf2md_deblock.py --dir 卷夹 --apply    # 写入（写前首次备份到 backup_deblock/<卷名>/）
 
 只处理"整行形如 > $$X$$"的行；体内还含 $ 的会跳过并打印，交人工处理。
 """
@@ -13,7 +13,11 @@ import argparse
 import glob
 import io
 import os
+import shutil
 import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BAK = os.path.join(HERE, "backup_deblock")
 
 
 def main():
@@ -46,6 +50,12 @@ def main():
             print("%s  %d 处  行号 %s" % (os.path.basename(path), len(changed),
                                           ",".join(str(n) for n in changed)))
             if a.apply:
+                vol = os.path.basename(os.path.dirname(os.path.abspath(path)))
+                bdir = os.path.join(BAK, vol)
+                os.makedirs(bdir, exist_ok=True)
+                bpath = os.path.join(bdir, os.path.basename(path))
+                if not os.path.exists(bpath):
+                    shutil.copy2(path, bpath)
                 with io.open(path, "w", encoding="utf-8", newline="") as fh:
                     fh.write("\n".join(lines))
     print("\n合计 %d 处，跳过 %d 处%s"
