@@ -1,0 +1,20 @@
+{
+  "_说明": "PaddleOCR 云 API（AI Studio 免费通道）本机配置模板。复制为 config.ocr.json 后填写；config.ocr.json 已被 .gitignore 忽略、不会入库。token 也可用环境变量 PADDLEOCR_ACCESS_TOKEN，api_url 用 PADDLEOCR_API_URL 覆盖（环境变量优先于本文件）。",
+  "provider": "aistudio-rest",
+  "token": "",
+  "api_url": "",
+  "mode": "ocr",
+  "request_timeout": 120,
+  "concurrency": 2,
+  "render_dpi": 220,
+  "cache": true,
+  "cache_dir": "cache",
+  "out_json": true,
+  "out_md": true,
+  "use_doc_orientation_classify": true,
+  "use_doc_unwarping": false,
+  "use_textline_orientation": true,
+  "visualize": false,
+  "_获取步骤": "1) token：https://aistudio.baidu.com/account/accessToken ；2) API_URL：https://aistudio.baidu.com/paddleocr/task 选模型（PP-OCRv6 / PP-StructureV3 / PaddleOCR-VL）后在『API 调用示例』里复制；API_URL 与 token 必须匹配，否则返回 403。",
+  "_配额": "每用户每模型每日 20000 页，超额返回 429；云端 PDF 默认仅处理前 10 页，故本工具一律把 PDF 渲染成页图逐张提交；单文件建议不超过 1000 页。"
+}
