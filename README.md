@@ -342,7 +342,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 ### 2.7 工具集总览（`试题题库/解析规则/tools/`）
 
-> 盘点基线 2026-12-12，2026-12-13 v1.0 固化＋三次清理后更新。脚本目前**均未内置 `__version__`**，"版本 / 最近更新"以文件修改日期与 git 提交为基线。git HEAD 为 `e2599f1`（`main` 与 `origin/main` 同步），但 `tools/ocr/`、通州 / 清华卷夹、Rules、本 README 等新工作**尚未 commit**，首次"同步"前没有远端 / 提交级回滚点。
+> 盘点基线 2026-12-12，2026-12-13 v1.0 固化＋三次清理后更新。脚本目前**均未内置 `__version__`**，"版本 / 最近更新"以文件修改日期与 git 提交为基线。2026-12-13 目录改名同步提交 `7cc4935`（`main` 与 `origin/main` 同步），`tools/ocr/`、通州 / 清华卷夹、Rules、本 README 等均已入库，最新提交以 `git log --oneline -1` 为准。
 
 #### 2.7.1 流水线总览
 
@@ -409,7 +409,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 #### 2.7.6 版本管理与回滚规范
 
-**当前基线（2026-12-13）**：git HEAD `e2599f1`（`main` 与 `origin/main` 同步，无 ahead/behind）；已跟踪但有未提交修改：`.gitignore`、`【Rules-数理化试卷】.md`、本 README 等；未跟踪顶层项：通州 / 清华卷夹（含源 PDF）、`tools/ocr/`（`cache/` 与 `config.ocr.json` 被忽略）、解析规则目录根的清华源 PDF。**首次"同步"前，上述新文件没有 git 历史，删除即不可恢复。**
+**当前基线（2026-12-13 改名同步后）**：目录改名提交 `7cc4935` 已推送 `origin/main`（`main` 与远端同步，无 ahead/behind）；`试题题库/待解析` 已更名为 `试题题库/解析规则`，46 个跟踪文件以 rename 提交，路径引用与 C 盘生效 Skill 副本同步更新；通州 / 清华卷夹（含源 PDF）、`tools/ocr/`（`cache/` 与 `config.ocr.json` 被忽略）等均已入库，工作区干净。最新提交以 `git log --oneline -1` 为准。
 
 **更新脚本标准流程**：
 
@@ -421,7 +421,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 **回滚层级（从快到慢）**：
 
-1. **已跟踪文件误改**：`git checkout -- <文件路径>` 回到 HEAD `e2599f1`（会丢弃未提交修改，先确认）。
+1. **已跟踪文件误改**：`git checkout -- <文件路径>` 回到当前 HEAD（会丢弃未提交修改，先确认）；需回到指定历史提交时用 `git checkout <commit> -- <文件路径>`。
 2. **批修误改 Q MD**：若 `backup_spacing/<卷名>/` 或 `backup_wrap/<卷名>/` 存在，从其中拷回；存量已清理，未 commit 前若无备份只能依据卷夹现状或重跑脚本处理。
 3. **OCR 凭证丢失**：`config.ocr.json` 不入库，到 AI Studio 重新生成 Token 并复制 `config.ocr.example.json` 重建。
 4. **cache 误删**：git 无法恢复，需用源 PDF 经 `ocr_paddle.py` 重跑（耗 API 额度）；正式产物不在 cache。
