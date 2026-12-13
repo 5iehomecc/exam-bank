@@ -686,7 +686,7 @@ function New-QBIndex {
     $sw = [Diagnostics.Stopwatch]::StartNew()
 
     $files = Get-ChildItem -LiteralPath $rootFull -Recurse -File -Force |
-             Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' } |
+             Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' -and $_.FullName -notmatch '\\backup(?:_deblock)?\\' } |
              Sort-Object FullName
 
     foreach ($f in $files) {
@@ -772,7 +772,7 @@ function New-QBIndex {
     $pdfIndex = New-Object System.Collections.Generic.List[object]
     $pdfByDir = @{}
     $pdfFiles = Get-ChildItem -LiteralPath $rootFull -Recurse -File -Force -Filter '*.pdf' -ErrorAction SilentlyContinue |
-                Where-Object { $_.FullName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' } |
+                Where-Object { $_.FullName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' -and $_.FullName -notmatch '\\backup(?:_deblock)?\\' } |
                 Sort-Object FullName
     foreach ($p in $pdfFiles) {
         $relPdf = $p.FullName.Substring($vaultFull.Length).TrimStart('\').Replace('\', '/')
@@ -901,7 +901,7 @@ function Get-QBNewestMd {
     $newest = [datetime]::MinValue
     if (-not (Test-Path -LiteralPath $root)) { return $newest }
     Get-ChildItem -LiteralPath $root -Recurse -File -Force -Filter '*-Q*.md' -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' } |
+        Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' -and $_.FullName -notmatch '\\backup(?:_deblock)?\\' } |
         ForEach-Object { if ($_.LastWriteTime -gt $newest) { $newest = $_.LastWriteTime } }
     return $newest
 }
@@ -919,6 +919,7 @@ function Get-QBSourceSig {
             ($_.Extension -eq '.md' -or $_.Extension -eq '.pdf') -and
             $_.DirectoryName -notmatch '\\\.' -and
             $_.FullName -notmatch '\\【待处理】\\' -and
+            $_.FullName -notmatch '\\backup(?:_deblock)?\\' -and
             $_.Name -notmatch '^【' -and
             $_.Name -ne 'README.md' -and
             $_.Name -ne '试卷网站.md'
@@ -1031,7 +1032,7 @@ function Test-QBQuestionFolder {
     param([string]$Dir)
     if (-not $Dir -or -not (Test-Path -LiteralPath $Dir -PathType Container)) { return $false }
     $hit = Get-ChildItem -LiteralPath $Dir -Recurse -File -Force -Filter '*-Q*.md' -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' } |
+        Where-Object { $_.Name -match '-Q\d+\.md$' -and $_.DirectoryName -notmatch '\\\.' -and $_.FullName -notmatch '\\【待处理】\\' -and $_.FullName -notmatch '\\backup(?:_deblock)?\\' } |
         Select-Object -First 1
     return [bool]$hit
 }
