@@ -56,7 +56,7 @@ node <skill目录>/scripts/chujuan_html_to_md.js <page.html> <out.json>
 
 ### 步骤 6：落盘与交付报告
 
-- 源试卷 MD 写入 `解析规则/` 根目录（路径与命名见 output-format.md 第 1 节）。
+- 源试卷 MD 写入 `试题题库/【待处理】/` 临时投放区（gitignore 不入库；拆题归档时再移到学科目录，路径与命名见 output-format.md 第 1 节）。
 - 报告中说明：题量题型、解析门禁状态、年级依据、备选 PDF 对照结论、缺失出处题号；提示用户审核通过后再走拆题解析流程。
 
 ## 边界（本技能不做）

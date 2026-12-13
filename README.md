@@ -200,7 +200,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 ## 二、试卷解析工作流与工具链（`试题题库/解析规则/`）
 
-> 本目录是 Obsidian 知识库 `12-试卷解析` 的**规则与待处理区**：存放格式化 / 解析规则、知识点标准库、技能摘要、提取技能与工具脚本，以及尚未处理的试卷源文件。已完成解析的试卷按学科归档到上级 `初中数学/初中物理/…` 文件夹。
+> 本目录是 Obsidian 知识库 `12-试卷解析` 的**规则与工具区**：存放格式化 / 解析规则、知识点标准库、技能摘要、提取技能与工具脚本，**不放试卷源文件**。待处理试卷统一投放于 `试题题库/【待处理】/`（本地临时区，已 gitignore、不入库）；解析完成后按学科归档到 `试题题库/初中数学/初中物理/初中化学/初中小四门/初中英语/初中语文/`（数理化拆题建卷夹，语英不拆题、MD/PDF 平铺在对应学科目录根）。
 
 ### 2.1 目录总览与文件清单
 
@@ -208,15 +208,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 12-试卷解析\                        ← git 仓库根 / 本地题库检索网页应用（PowerShell，见第一部分）
 ├── index.html / serve.ps1 / lib.ps1 / build-index.ps1 / questions.json …
 └── 试题题库\
-    ├── 初中几何\  初中数学\  初中物理\  初中小四门\  初中英语\  初中语文\
-    └── 解析规则\                     ← 本目录：规则 + 知识点库 + 待处理试卷 + tools\
+    ├── 【待处理】\                   ← 临时投放区（gitignore 不入库）：待处理试卷源文件，处理后清空
+    ├── 初中数学\  初中物理\  初中化学\  初中小四门\  初中英语\  初中语文\
+    │                                 ← 已归档：数理化卷夹（Q 文件+配图+源 PDF）；语英整卷 MD/PDF 平铺在学科根
+    └── 解析规则\                     ← 本目录：规则 + 知识点库 + 提取技能 + tools（不含试卷）
         ├── 【Rules-数理化试卷】.md   ← 数理化唯一依据（含 4.8.3 全卷解析 SOP v1.0）
         ├── 【Rules-语英试卷】.md     ← 语文 / 英语
         ├── 【Rules-微信收藏笔记】.md ← 收藏汇总类文章
         ├── 【初中*知识点体系-*.md】  ← 5 个学科考点锚点库（不可改写）
         ├── 【Skill-试卷格式化解析】.md ← 格式化+解析合并技能摘要（C 盘生效 skill 同源副本）
-        ├── {年级}-{学科}-*.md/.pdf   ← 待处理源卷
-        ├── {卷名}\                   ← 已拆题卷夹（Q 文件 + 配图 + 源 PDF）
         ├── 菁优网/组卷网/出卷网试卷提取格式化\  ← 三站提取技能副本（SKILL.md + references + scripts）
         └── tools\
             ├── check_callout.py / verify_imgs.py / check_label_clearance.py …（10 个根脚本，见 2.7）
@@ -255,19 +255,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 1. **获取题干**
    - 菁优网 / 组卷网 / 出卷网分享链接：走对应 `*试卷提取格式化` 技能——浏览器打开页面 → 判定答案 / 解析门禁 → DOM 结构化提取 → 转换器生成中间稿 → 人工按规则复核。
    - PDF / 图片：扫描件走 `tools/ocr/` 云 OCR 出底稿（见 2.8）；**纯扫描 PDF 也可走 `tools/pdf2md/` 直读拆卷**（不经整卷 OCR，见 2.9）；有文本层 PDF 直接取文本层并跑 `fidelity_text.py`。
-2. **落盘**：源 MD 放 `解析规则/` 根目录，文件名 `{年级}-{学科}-{试卷名}-{YYYYMMDD}.md`；frontmatter 含创建时间、来源、类型、`tags: [年级+学科]`。
+2. **落盘**：阶段 A 源 MD 放 `试题题库/【待处理】/`（临时投放区，gitignore 不入库），文件名 `{年级}-{学科}-{试卷名}-{YYYYMMDD}.md`；frontmatter 含创建时间、来源、类型、`tags: [年级+学科]`。
 3. **六项格式化**（Rules 第二章 / 技能摘要阶段 A）：题号 `数字、`→`数字. `；公式 `$...$`（内侧无空格、外侧留空格，连续表达式整体包裹）；圈数 ①②③ 逐个 `$①$` 包裹；选择题选项每项独占一行、空行隔开；填空线 `___` 两侧各一空格（后接标点留一空格，如 `___ ．`）；独立数字前后空格、独立字母 / 变量 `$` 包裹（理工类带符号单位整体包入 `$40m$`，中文量词数字单独包并留空格 `$40$ 个`）。
 4. **机械校验**：题数=配图数、0 HTML 残留、0 裸圈数、0 非法填空线、无 callout、无本地图引用；忠实度 `fidelity_check.py`（扫描件 `cov_md≥0.95`）/ `fidelity_text.py`（文本层 `--th 0.98`）。
 5. **交用户审核**，通过后才进入阶段 B。
 
 #### 阶段 B：拆题解析（审核通过后执行）
 
-1. **建卷夹、移源文件**：在 `解析规则/` 下建同名试卷文件夹；把源 PDF 和源 MD **一并移入**；根目录不得残留该卷源文件。源 MD 全程不得修改。
+1. **归档建卷夹、移源文件**：数理化在 `试题题库/<学科>/` 下建同名试卷文件夹，把源 PDF 和源 MD 从 `【待处理】/` **一并移入**该卷夹；语文 / 英语不建卷夹，把源 MD、PDF 移入 `试题题库/<学科>/` 根目录平铺。`【待处理】/` 处理后不得残留该卷源文件。源 MD 全程不得修改。
 2. **逐题拆成独立 Q 文件**：文件名 `{ID}.md`；frontmatter 含 `id`（与文件名一致）、`source`（双链指向源卷对应题号锚点）、`knowledge`（纯文本知识点数组，锚点与体系文件逐字一致）、`tags`（年级+学科）。正文原题干原样保留；解析写在 `> [!question]-` callout 内，四段：**【答案】【考点】【解析】【易错点】**。
 3. **图片本地化**：题干网络图片下载到卷夹（与 Q 文件同目录，**禁止子文件夹**），命名 `{题目ID}-P{序号}.扩展名`，每题从 P01 重新编号；Q 文件内引用换本地路径；源 MD 图片保持网络链接不动。
 4. **几何配图**（涉及辅助线的几何题走 geo-figure 流程，见 2.4）：`{题目ID}-FIG01.svg` 同目录，callout 内【解析】末尾、【易错点】前引用 `![解题配图|600]({题目ID}-FIG01.svg)`。
 5. **终检四闸门**：`check_callout.py`（callout 结构）→ `verify_imgs.py`（图片对账）→ `check_label_clearance.py`（SVG 标签避让）→ `pdf2md/pdf2md_verify.py`（`$`/填空线/圈号/`$$`）；忠实度用 `fidelity_*`；最后 `python tools\verify_imgs.py --vol <卷夹>`，`待修` 必须为 0。
-6. **归档**：整卷移入上级对应学科文件夹；重建 `questions.json` 索引（`build-index.ps1`）。
+6. **索引重建**：确认整卷已在 `试题题库/<学科>/`（数理化卷夹 / 语英学科根），重建 `questions.json` 索引（`build-index.ps1`）；`【待处理】/` 为 gitignore 临时区，不进索引。
 
 > **题干图清晰度闸门（2026-12-13 固化）**：题干配图清晰的扫描卷，直接裁剪原图（四边留白、去水印）保留 JPG/PNG；**模糊失真卷由 AI 判断并给出 SVG 重绘建议，经用户确认后才重绘**，重绘 SVG 须几何同构并交人工目检。
 
@@ -409,7 +409,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 #### 2.7.6 版本管理与回滚规范
 
-**当前基线（2026-12-13 改名同步后）**：目录改名提交 `7cc4935` 已推送 `origin/main`（`main` 与远端同步，无 ahead/behind）；`试题题库/待解析` 已更名为 `试题题库/解析规则`，46 个跟踪文件以 rename 提交，路径引用与 C 盘生效 Skill 副本同步更新；通州 / 清华卷夹（含源 PDF）、`tools/ocr/`（`cache/` 与 `config.ocr.json` 被忽略）等均已入库，工作区干净。最新提交以 `git log --oneline -1` 为准。
+**当前基线（2026-12-13 改名同步后）**：目录改名提交 `7cc4935` 已推送 `origin/main`（`main` 与远端同步，无 ahead/behind）；`试题题库/待解析` 已更名为 `试题题库/解析规则`，46 个跟踪文件以 rename 提交，路径引用与 C 盘生效 Skill 副本同步更新；同日新增 `试题题库/【待处理】/` 临时投放区（全角【】、gitignore 不入库）：待处理卷与格式化阶段产物先落此区，解析后数理化归档到 `试题题库/<学科>/` 卷夹、语英平铺到对应学科目录根，`解析规则/` 仅保留规则 / 知识点 / 技能 / 工具；通州 / 清华卷夹（含源 PDF）、`tools/ocr/`（`cache/` 与 `config.ocr.json` 被忽略）等均已入库，工作区干净。最新提交以 `git log --oneline -1` 为准。
 
 **更新脚本标准流程**：
 
@@ -492,24 +492,24 @@ python "试题题库\解析规则\tools\ocr\ocr_paddle.py" --check-live
 
 ```powershell
 python "试题题库\解析规则\tools\ocr\ocr_paddle.py" `
-  -InDir "试题题库\解析规则\某卷\pages" `
-  -OutDir "试题题库\解析规则\某卷\ocr"
+  -InDir "试题题库\【待处理】\某卷\pages" `
+  -OutDir "试题题库\【待处理】\某卷\ocr"
 ```
 
 或用 PowerShell 包装（参数风格对齐 `ocr_win.ps1`）：
 
 ```powershell
 powershell -File "试题题库\解析规则\tools\ocr\ocr_paddle.ps1" `
-  -InDir "试题题库\解析规则\某卷\pages" `
-  -OutDir "试题题库\解析规则\某卷\ocr"
+  -InDir "试题题库\【待处理】\某卷\pages" `
+  -OutDir "试题题库\【待处理】\某卷\ocr"
 ```
 
 **3.2 直接传 PDF（本地渲染成页图后逐张提交）**
 
 ```powershell
 python "试题题库\解析规则\tools\ocr\ocr_paddle.py" `
-  --pdf "试题题库\解析规则\某卷\某卷.pdf" `
-  -OutDir "试题题库\解析规则\某卷\ocr" --dpi 220
+  --pdf "试题题库\【待处理】\某卷\某卷.pdf" `
+  -OutDir "试题题库\【待处理】\某卷\ocr" --dpi 220
 ```
 
 PDF 会先用 PyMuPDF 按 `--dpi`（默认 220）渲染成 PNG 并缓存到 `tools/ocr/cache/render/`，再逐页提交；这样不受云端「PDF 默认仅前 10 页」限制。
@@ -541,9 +541,9 @@ PDF 会先用 PyMuPDF 按 `--dpi`（默认 220）渲染成 PNG 并缓存到 `too
 
 ```powershell
 python "试题题库\解析规则\tools\fidelity_check.py" `
-  --md "试题题库\解析规则\某卷\某卷.md" `
-  --ocr "试题题库\解析规则\某卷\ocr" `
-  --th 0.95 --json "试题题库\解析规则\某卷\fidelity.json"
+  --md "试题题库\【待处理】\某卷\某卷.md" `
+  --ocr "试题题库\【待处理】\某卷\ocr" `
+  --th 0.95 --json "试题题库\【待处理】\某卷\fidelity.json"
 ```
 
 `cov_md < 0.95` 的题逐句回原图复核；`fidelity_check` 只比汉字序列，字母/数字/符号误识需人工对照（OCR 常把 `0/O`、`1/l` 混淆）。
@@ -552,7 +552,7 @@ python "试题题库\解析规则\tools\fidelity_check.py" `
 
 ```powershell
 python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
-  --input "试题题库\解析规则\某卷\ocr" --pattern "PP-OCRv6_p*.txt" --total-pages 32
+  --input "试题题库\【待处理】\某卷\ocr" --pattern "PP-OCRv6_p*.txt" --total-pages 32
 ```
 
 - **自动处理（逐条进 `clean_report.md`，可回滚）**：页脚 `n/N`（`--total-pages` 精确，或分母 ≥20 保守判定，保护 `1/2`、`54/11`）、中文页脚 `第 n 页[/共 m 页]`、手机号 / 8–12 位长编号 / URL、平行符号受控映射（强变体 `//`、`II`、`ll`、`||`、`‖`、`|/`、`1/` 可在任意字母两侧；单斜杠仅左侧大写 `A/B`、右侧可大写点名或小写直线名，**保护 `m/min` 单位斜杠**；迭代处理链式 `a//b//c`）、填空线统一 `___` 且填空后标点补空格、空白与中文间空格。
@@ -645,11 +645,11 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 
 ##### 2.8.8 二期：接入题库 Web 程序（可选，暂未实现）
 
-当前题库 Web（`serve.ps1` + `index.html`）是**本地只读**服务，没有上传 / 写接口。若以后要在网页里「上传试卷 → OCR → 预览 → 写入解析规则」，建议：
+当前题库 Web（`serve.ps1` + `index.html`）是**本地只读**服务，没有上传 / 写接口。若以后要在网页里「上传试卷 → OCR → 预览 → 写入【待处理】」，建议：
 
 1. 新增独立 Python FastAPI 微服务 `ocr_server.py`（仅监听 `127.0.0.1:8080`），复用本目录的 `ocr_paddle.py` 客户端；
 2. `serve.ps1` 只加 `/api/ocr` **反向代理**转发（不在 PowerShell 里解析 multipart）；
-3. `index.html` 增加上传入口，写入仅限 `试题题库/解析规则/`，做类型 / 大小白名单，密钥不落前端。
+3. `index.html` 增加上传入口，写入仅限 `试题题库/【待处理】/`（临时区，gitignore），做类型 / 大小白名单，密钥不落前端。
 
 一期命令行流水线已可独立满足试卷解析入库，无需改动只读 Web 程序。
 
