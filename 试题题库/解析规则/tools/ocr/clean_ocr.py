@@ -15,7 +15,7 @@
 4. 所有自动删除 / 替换都进 clean_report.md，可回滚、可复核。
 
 用法（仓库根 D:\\【Knowledge Notes】\\12-试卷解析 下）：
-  python 试题题库\\待解析\\tools\\ocr\\clean_ocr.py --input <file.txt 或 目录>
+  python 试题题库\\解析规则\\tools\\ocr\\clean_ocr.py --input <file.txt 或 目录>
       [--out-dir DIR] [--pattern "PP-OCRv6_p*.txt"] [--total-pages 32]
 
 目录输入默认处理 *.txt，自动排除 *.clean.txt 与 doubao_* 对照稿；

@@ -11,8 +11,8 @@ description: 从出卷网（chujuan.cn，21cnjy 后端）试卷详情页识别�
 
 ## 前置依赖
 
-- 规则全文：`D:\【Knowledge Notes】\12-试卷解析\待解析\【Rules-数理化试卷】.md`（第一、二章为格式化依据，落盘前逐条对照）。
-- 耦合技能：`C:\Users\LSSTUDIO\.agents\skills\试卷格式化\SKILL.md`、`C:\Users\LSSTUDIO\.agents\skills\试卷解析\SKILL.md`。
+- 规则全文：`D:\【Knowledge Notes】\12-试卷解析\试题题库\解析规则\【Rules-数理化试卷】.md`（第一、二章为格式化依据，落盘前逐条对照）。
+- 耦合技能：`C:\Users\LSSTUDIO\.agents\skills\试卷格式化解析\SKILL.md`（2026-12-13 由「试卷格式化」「试卷解析」合并为「试卷格式化解析」）。
 - 环境：Node v22（`node` 可用）；页面无需浏览器过 JS 挑战，匿名 HTTP 直抓即可拿到正文 HTML（见 `references/dom-and-gating.md` 第 1 节）。
 
 ## 与组卷网/菁优网先例的关键差异
@@ -56,7 +56,7 @@ node <skill目录>/scripts/chujuan_html_to_md.js <page.html> <out.json>
 
 ### 步骤 6：落盘与交付报告
 
-- 源试卷 MD 写入 `待解析/` 根目录（路径与命名见 output-format.md 第 1 节）。
+- 源试卷 MD 写入 `解析规则/` 根目录（路径与命名见 output-format.md 第 1 节）。
 - 报告中说明：题量题型、解析门禁状态、年级依据、备选 PDF 对照结论、缺失出处题号；提示用户审核通过后再走拆题解析流程。
 
 ## 边界（本技能不做）

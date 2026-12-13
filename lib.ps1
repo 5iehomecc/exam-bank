@@ -305,7 +305,7 @@ function Get-QBPaperFromSource {
 
 function Get-QBKnowledgeTree {
     param([string]$Vault, [string]$Sub)
-    $base = Join-Path $Vault (Join-Path $Sub '试题题库\待解析')
+    $base = Join-Path $Vault (Join-Path $Sub '试题题库\解析规则')
     $tree = @{}
     if (-not (Test-Path -LiteralPath $base)) { return $tree }
     $enc = New-Object Text.UTF8Encoding($false)

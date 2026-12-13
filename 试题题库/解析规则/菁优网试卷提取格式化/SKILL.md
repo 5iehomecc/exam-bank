@@ -11,8 +11,8 @@ description: 从菁优网（jyeoo.com）分享的试卷/组卷页面识别并提
 
 ## 前置依赖
 
-- 规则全文：`D:\【Knowledge Notes】\12-试卷解析\待解析\【Rules-数理化试卷】.md`（第一、二章为格式化依据，落盘前逐条对照）。
-- 耦合技能：`C:\Users\LSSTUDIO\.agents\skills\试卷格式化\SKILL.md`、`C:\Users\LSSTUDIO\.agents\skills\试卷解析\SKILL.md`。
+- 规则全文：`D:\【Knowledge Notes】\12-试卷解析\试题题库\解析规则\【Rules-数理化试卷】.md`（第一、二章为格式化依据，落盘前逐条对照）。
+- 耦合技能：`C:\Users\LSSTUDIO\.agents\skills\试卷格式化解析\SKILL.md`（2026-12-13 由「试卷格式化」「试卷解析」合并为「试卷格式化解析」）。
 - 浏览器：Browser Use（`computer_use_tool`，`plane="bu"`）；不得用匿名 HTTP 直抓代替（只返回首页外壳，见 `references/dom-and-gating.md` 第 1 节）。
 
 ## 工作流程
@@ -56,7 +56,7 @@ node <skill目录>/scripts/jyeoo_html_to_md.js <输入.json> <输出.json>
 
 ### 步骤 7：落盘与交付报告
 
-- 源试卷 MD 写入 `待解析/` 根目录（路径与命名见 output-format.md 第 1 节）。
+- 源试卷 MD 写入 `解析规则/` 根目录（路径与命名见 output-format.md 第 1 节）。
 - 报告中说明：题量题型、难度/知识点对照（来自组卷分析）、解析门禁状态、缺 PDF、年级推断依据、缺失出处题号；提示用户审核通过后再走拆题解析流程。
 
 ## 边界（本技能不做）

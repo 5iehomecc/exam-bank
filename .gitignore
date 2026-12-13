@@ -22,5 +22,5 @@ config.json
 # 原始试卷 PDF 已全量入库（2026-12 起），不再忽略
 
 # PaddleOCR 云 API 本机凭证与识别缓存（不入库）
-试题题库/待解析/tools/ocr/config.ocr.json
-试题题库/待解析/tools/ocr/cache/
+试题题库/解析规则/tools/ocr/config.ocr.json
+试题题库/解析规则/tools/ocr/cache/

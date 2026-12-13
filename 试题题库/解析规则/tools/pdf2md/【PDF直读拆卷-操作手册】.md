@@ -292,7 +292,7 @@ python tools\pdf2md\pdf2md_deblock.py --dir 卷夹 --apply    # 确认后写入
 
 ## 十、脚本清单
 
-全部在 `待解析\tools\pdf2md\`，纯标准库 + pymupdf + numpy + PIL，无外部依赖。下文命令均在 `待解析\` 目录下执行，示例清单见同目录 `example_crops.json`（本卷 16 张配图，可直接复现卷夹里那批 PNG）。
+全部在 `解析规则\tools\pdf2md\`，纯标准库 + pymupdf + numpy + PIL，无外部依赖。下文命令均在 `解析规则\` 目录下执行，示例清单见同目录 `example_crops.json`（本卷 16 张配图，可直接复现卷夹里那批 PNG）。
 
 | 脚本 | 作用 | 一句话用法 |
 |---|---|---|

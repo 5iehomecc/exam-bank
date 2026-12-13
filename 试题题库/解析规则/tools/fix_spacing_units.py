@@ -17,7 +17,7 @@
 import os, re, glob, shutil, argparse, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# 本脚本位于 试题题库\待解析\tools\，上两级到 试题题库，再进 初中数学
+# 本脚本位于 试题题库\解析规则\tools\，上两级到 试题题库，再进 初中数学
 BASE = os.path.join(os.path.dirname(os.path.dirname(HERE)), "初中数学")
 # 不再内置默认卷；无 --dir 时安全退出，避免误扫历史批次
 DEFAULT_VOLS = []

@@ -2,7 +2,7 @@
 """配图完整性对账（Rules-数理化试卷 4.5 强制验证 / 4.7 第 22 条）
 
 用法：
-    python tools/verify_imgs.py                      # 默认扫描整个试题题库（待解析 + 各学科归档）
+    python tools/verify_imgs.py                      # 默认扫描整个试题题库（解析规则 + 各学科归档）
     python tools/verify_imgs.py --root <目录>         # 只扫某个目录（其下每个子文件夹视为一个卷夹）
     python tools/verify_imgs.py --root <目录> --csv out.csv
     python tools/verify_imgs.py --vol <卷夹路径>       # 只扫单个卷夹
@@ -272,7 +272,7 @@ def main():
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.abspath(__file__))
-    # 本脚本位于 试题题库\待解析\tools\，默认扫描上两级的题库根
+    # 本脚本位于 试题题库\解析规则\tools\，默认扫描上两级的题库根
     default_root = os.path.dirname(os.path.dirname(here))
     root = args.root or default_root
     if args.vol:
