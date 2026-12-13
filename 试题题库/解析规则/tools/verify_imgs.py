@@ -2,7 +2,7 @@
 """配图完整性对账（Rules-数理化试卷 4.5 强制验证 / 4.7 第 22 条）
 
 用法：
-    python tools/verify_imgs.py                      # 默认扫描整个试题题库（解析规则 + 各学科归档）
+    python tools/verify_imgs.py                      # 默认扫描整个试题题库（各学科归档；跳过【待处理】临时区与 tools）
     python tools/verify_imgs.py --root <目录>         # 只扫某个目录（其下每个子文件夹视为一个卷夹）
     python tools/verify_imgs.py --root <目录> --csv out.csv
     python tools/verify_imgs.py --vol <卷夹路径>       # 只扫单个卷夹
@@ -40,7 +40,7 @@ def list_volumes(root):
     vols = []
     root = os.path.abspath(root)
     skip_exact = {"temp", "__pycache__", ".git", ".obsidian", "tools", "cache",
-                  "node_modules", "旧版-python"}
+                  "node_modules", "旧版-python", "【待处理】"}
 
     def _skipped(name):
         n = name.lower()
