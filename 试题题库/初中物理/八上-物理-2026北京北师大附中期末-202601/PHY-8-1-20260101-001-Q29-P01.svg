@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1232" width="2200" height="1232" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2200" height="1232" fill="white"/>
+<polygon points="221.329,225.250 552.123,225.250 552.123,84.663 221.329,84.663" fill="none" stroke="none" stroke-width="1.596"/>
+<polygon points="1627.203,390.647 1957.996,390.647 1957.996,250.059 1627.203,250.059" fill="none" stroke="none" stroke-width="1.596"/>
+<polygon points="1068.988,928.187 1399.782,928.187 1399.782,787.599 1068.988,787.599" fill="none" stroke="none" stroke-width="1.596"/>
+<polygon points="262.678,1072.909 593.472,1072.909 593.472,932.322 262.678,932.322" fill="none" stroke="none" stroke-width="1.596"/>
+<polygon points="1585.853,1072.909 1916.647,1072.909 1916.647,932.322 1585.853,932.322" fill="none" stroke="none" stroke-width="1.596"/>
+<polygon points="159.305,1105.988 1255.060,1147.337 2040.695,465.075 944.940,423.726" fill="#ffffff" stroke="#2b2b2b" stroke-width="3.192"/>
+<polygon points="955.278,671.821 1534.167,671.821 1534.167,175.631 955.278,175.631" fill="#e9f3fb" stroke="#1f4e79" stroke-width="4.256"/>
+<line x1="1068.988" y1="299.678" x2="1106.202" y2="245.924" stroke="#a9c6dd" stroke-width="2.527" stroke-linecap="butt"/>
+<line x1="1379.107" y1="279.004" x2="1416.322" y2="225.250" stroke="#a9c6dd" stroke-width="2.527" stroke-linecap="butt"/>
+<line x1="1234.385" y1="444.401" x2="1271.599" y2="390.647" stroke="#a9c6dd" stroke-width="2.527" stroke-linecap="butt"/>
+<line x1="1089.663" y1="589.123" x2="1126.877" y2="535.369" stroke="#a9c6dd" stroke-width="2.527" stroke-linecap="butt"/>
+<line x1="1399.782" y1="568.448" x2="1436.996" y2="514.694" stroke="#a9c6dd" stroke-width="2.527" stroke-linecap="butt"/>
+<polygon points="903.591,704.901 1068.988,704.901 1068.988,659.417 903.591,659.417" fill="#ffffff" stroke="#222222" stroke-width="2.394"/>
+<polygon points="1420.456,704.901 1585.853,704.901 1585.853,659.417 1420.456,659.417" fill="#ffffff" stroke="#222222" stroke-width="2.394"/>
+<polygon points="986.290,940.591 1035.909,940.591 1035.909,775.194 986.290,775.194" fill="#fff3dd" stroke="#222222" stroke-width="2.660"/>
+<line x1="1011.099" y1="775.194" x2="1011.099" y2="748.318" stroke="#222222" stroke-width="2.527" stroke-linecap="butt"/>
+<polygon points="1585.853,403.052 1635.472,403.052 1635.472,237.655 1585.853,237.655" fill="#fff3dd" stroke="#222222" stroke-width="2.660"/>
+<line x1="1610.663" y1="237.655" x2="1610.663" y2="210.778" stroke="#222222" stroke-width="2.527" stroke-linecap="butt"/>
+<line x1="552.123" y1="237.655" x2="955.278" y2="320.353" stroke="#444444" stroke-width="2.527" stroke-dasharray="7 5" stroke-linecap="butt"/>
+<line x1="1668.552" y1="961.266" x2="1503.155" y2="692.496" stroke="#444444" stroke-width="2.527" stroke-linecap="butt"/>
+<text x="386.726" y="154.956" font-size="79.800" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="33.516">薄玻璃板</text>
+<text x="1792.599" y="320.353" font-size="79.800" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="33.516">蜡烛 B</text>
+<text x="1234.385" y="857.893" font-size="79.800" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="33.516">蜡烛 A</text>
+<text x="428.075" y="1002.615" font-size="79.800" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="33.516">白纸</text>
+<text x="1751.250" y="1002.615" font-size="79.800" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="33.516">支架</text>
+</svg>
