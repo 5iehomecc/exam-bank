@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="1200" fill="white"/>
+<polygon points="227.116,472.693 736.346,472.693 736.346,981.922 227.116,981.922" fill="#d7e6f8" stroke="#5b7fb0" stroke-width="2.128"/>
+<line x1="74.348" y1="727.307" x2="1525.652" y2="727.307" stroke="black" stroke-width="1.862" stroke-linecap="butt"/>
+<line x1="354.424" y1="1134.691" x2="354.424" y2="65.309" stroke="black" stroke-width="1.862" stroke-linecap="butt"/>
+<line x1="990.961" y1="345.385" x2="736.346" y2="854.615" stroke="#e74c3c" stroke-width="3.458" stroke-linecap="butt"/>
+<line x1="1372.884" y1="218.078" x2="354.424" y2="981.922" stroke="#e74c3c" stroke-width="3.458" stroke-linecap="butt"/>
+<line x1="1118.269" y1="854.615" x2="609.039" y2="345.385" stroke="gray" stroke-width="2.128" stroke-dasharray="6 5" stroke-linecap="butt"/>
+<circle cx="863.654" cy="600.000" r="12.731" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="199.109" y="457.416" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="751.623" y="447.231" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="754.169" y="1007.384" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="199.109" y="1004.838" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="866.200" y="541.439" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">M(4,1)</text>
+<text x="1013.877" y="330.108" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">P₁(5,3)</text>
+<text x="756.715" y="880.076" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">Q₁(3,-1)</text>
+<text x="1395.799" y="202.801" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">P₃(8,4)</text>
+<text x="463.908" y="1015.022" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">Q₃(0,-2)</text>
+<text x="1141.184" y="872.438" font-size="17.290" font-weight="bold" fill="gray" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">P₂(6,-1)</text>
+<text x="583.577" y="327.562" font-size="17.290" font-weight="bold" fill="gray" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">Q₂(2,3)</text>
+<text x="940.038" y="1090.134" font-size="15.960" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">Q=2M−P；P₁、P₃ 为映射点，P₂ 不是</text>
+</svg>

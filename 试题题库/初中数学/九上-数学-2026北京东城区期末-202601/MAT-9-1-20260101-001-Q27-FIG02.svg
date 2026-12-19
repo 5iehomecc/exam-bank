@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1056" width="1600" height="1056" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="1056" fill="white"/>
+<line x1="704.268" y1="268.726" x2="105.943" y2="867.051" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="704.268" y1="268.726" x2="1302.593" y2="867.051" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="105.943" y1="867.051" x2="1302.593" y2="867.051" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="704.268" y1="268.726" x2="704.268" y2="867.051" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1302.593" y1="867.051" x2="704.268" y2="667.609" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1302.593" y1="867.051" x2="1502.034" y2="268.726" stroke="#2e86de" stroke-width="2.926" stroke-linecap="butt"/>
+<line x1="1502.034" y1="268.726" x2="1502.034" y2="867.051" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1302.593" y1="867.051" x2="1502.034" y2="867.051" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="105.943" y1="867.051" x2="1502.034" y2="268.726" stroke="#9b59b6" stroke-width="2.394" stroke-dasharray="8 5" stroke-linecap="butt"/>
+<path d="M 744.156 867.051 L 744.156 827.162 L 704.268 827.162" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<path d="M 1502.034 827.162 L 1462.146 827.162 L 1462.146 867.051" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<path d="M 1257.183 851.914 L 1272.320 806.504 L 1317.729 821.641" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
+<line x1="704.268" y1="268.726" x2="803.989" y2="567.888" stroke="#e74c3c" stroke-width="5.054" stroke-linecap="round"/>
+<line x1="704.268" y1="867.051" x2="803.989" y2="567.888" stroke="#e74c3c" stroke-width="5.054" stroke-linecap="round"/>
+<circle cx="803.989" cy="567.888" r="19.944" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="704.268" y="228.838" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="66.055" y="894.972" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="1302.593" y="910.928" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="690.307" y="910.928" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="640.447" y="699.520" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
+<text x="1533.945" y="240.804" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">F</text>
+<text x="1533.945" y="898.961" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">G</text>
+<text x="871.799" y="627.721" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">H</text>
+<text x="796.011" y="400.357" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AH</text>
+<text x="803.989" y="727.442" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">DH</text>
+<text x="1162.984" y="324.570" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AH = DH</text>
+<text x="827.922" y="145.072" font-size="16.625" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.982">第（2）问  H 为 BF 中点，连接 AH、DH，坐标法证 AH = DH</text>
+</svg>

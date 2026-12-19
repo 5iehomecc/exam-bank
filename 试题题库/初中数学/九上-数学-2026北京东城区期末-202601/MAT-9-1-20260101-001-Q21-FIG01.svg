@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1280" width="1520" height="1280" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1520" height="1280" fill="white"/>
+<path d="M 62.752 1147.089 L 62.752 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 189.525 1147.089 L 189.525 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 316.297 1147.089 L 316.297 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 443.069 1147.089 L 443.069 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 569.842 1147.089 L 569.842 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 696.614 1147.089 L 696.614 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 823.386 1147.089 L 823.386 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 950.158 1147.089 L 950.158 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 1076.931 1147.089 L 1076.931 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 1203.703 1147.089 L 1203.703 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 1330.475 1147.089 L 1330.475 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 1457.248 1147.089 L 1457.248 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 1147.089 L 1457.248 1147.089" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 1020.317 L 1457.248 1020.317" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 893.545 L 1457.248 893.545" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 766.772 L 1457.248 766.772" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 640.000 L 1457.248 640.000" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 513.228 L 1457.248 513.228" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 386.455 L 1457.248 386.455" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 259.683 L 1457.248 259.683" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<path d="M 62.752 132.911 L 1457.248 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
+<line x1="443.069" y1="386.455" x2="189.525" y2="893.545" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="189.525" y1="893.545" x2="1076.931" y2="893.545" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1076.931" y1="893.545" x2="443.069" y2="386.455" stroke="black" stroke-width="2.527" stroke-linecap="butt"/>
+<line x1="1076.931" y1="893.545" x2="1330.475" y2="386.455" stroke="#e74c3c" stroke-width="3.059" stroke-linecap="butt"/>
+<line x1="1330.475" y1="386.455" x2="443.069" y2="386.455" stroke="#e74c3c" stroke-width="3.059" stroke-linecap="butt"/>
+<line x1="443.069" y1="386.455" x2="1076.931" y2="893.545" stroke="#e74c3c" stroke-width="3.059" stroke-linecap="butt"/>
+<circle cx="760.000" cy="640.000" r="11.410" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="407.573" y="361.101" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A=C₁</text>
+<text x="1107.356" y="918.899" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C=A₁</text>
+<text x="161.635" y="913.828" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="1355.830" y="368.707" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B₁</text>
+<text x="782.819" y="622.252" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="760.000" y="189.958" font-size="15.960" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">旋转 180°：A₁=C，C₁=A，B₁ 为 B 关于 O 的对称点</text>
+</svg>

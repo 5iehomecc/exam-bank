@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1056" width="1600" height="1056" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="1056" fill="white"/>
+<polygon points="1302.593,857.079 704.268,857.079 704.268,657.637" fill="#fdebd0" stroke="none" stroke-width="1.596"/>
+<polygon points="1502.034,258.754 1502.034,857.079 1302.593,857.079" fill="#d6eaf8" stroke="none" stroke-width="1.596"/>
+<line x1="704.268" y1="258.754" x2="105.943" y2="857.079" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="704.268" y1="258.754" x2="1302.593" y2="857.079" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="105.943" y1="857.079" x2="1302.593" y2="857.079" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="704.268" y1="258.754" x2="704.268" y2="857.079" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1302.593" y1="857.079" x2="704.268" y2="657.637" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1502.034" y1="258.754" x2="1502.034" y2="857.079" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1302.593" y1="857.079" x2="1502.034" y2="857.079" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<path d="M 748.145 857.079 L 748.145 813.201 L 704.268 813.201" fill="none" stroke="#e74c3c" stroke-width="2.128" stroke-linejoin="round"/>
+<path d="M 1502.034 813.201 L 1458.157 813.201 L 1458.157 857.079" fill="none" stroke="#e74c3c" stroke-width="2.128" stroke-linejoin="round"/>
+<path d="M 1251.507 840.050 L 1268.536 788.964 L 1319.621 805.993" fill="none" stroke="#2e86de" stroke-width="2.394" stroke-linejoin="round"/>
+<line x1="1302.593" y1="857.079" x2="704.268" y2="857.079" stroke="#e74c3c" stroke-width="5.054" stroke-linecap="round"/>
+<line x1="1502.034" y1="258.754" x2="1502.034" y2="857.079" stroke="#e74c3c" stroke-width="5.054" stroke-linecap="round"/>
+<line x1="1302.593" y1="857.079" x2="704.268" y2="657.637" stroke="#2e86de" stroke-width="4.256" stroke-linecap="round"/>
+<line x1="1302.593" y1="857.079" x2="1502.034" y2="258.754" stroke="#2e86de" stroke-width="4.256" stroke-linecap="round"/>
+<line x1="704.268" y1="857.079" x2="704.268" y2="657.637" stroke="#27ae60" stroke-width="4.256" stroke-linecap="round"/>
+<line x1="1502.034" y1="857.079" x2="1302.593" y2="857.079" stroke="#27ae60" stroke-width="4.256" stroke-linecap="round"/>
+<text x="704.268" y="218.866" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="66.055" y="885.000" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="1302.593" y="900.956" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="690.307" y="900.956" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="640.447" y="689.548" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
+<text x="1533.945" y="230.832" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">F</text>
+<text x="1533.945" y="888.989" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">G</text>
+<text x="1003.430" y="920.900" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">CD = FG</text>
+<text x="847.866" y="573.872" font-size="15.960" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">CE = CF</text>
+<text x="827.922" y="135.100" font-size="16.625" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.982">第（1）问  △CDE ≌ △FGC（AAS），故 CD = FG = AD</text>
+</svg>
