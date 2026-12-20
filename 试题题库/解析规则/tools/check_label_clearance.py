@@ -5,8 +5,9 @@
 对每个 <text> 计算到所有 <line> 的最小距离，小于阈值（默认 0.8*font-size 像素）
 即告警，提示把端点标签移到图形外侧空白处（优先移位，白描边仅兜底）。
 
-坐标轴刻度数字（纯整数且位于长坐标轴两侧刻度带内）属于参照标签，
-不参与几何贴线检测，自动豁免；角度/边长/点名字母等仍正常检测。
+坐标轴刻度数字（纯整数且位于长坐标轴两侧刻度带内）与坐标轴名（x/y/z，
+位于长轴端部）属于参照标签，不参与几何贴线检测，自动豁免；
+角度/边长/点名字母等仍正常检测。
 
 用法:
   python check_label_clearance.py --vol <卷夹> [--factor 0.8] [--all]
@@ -36,10 +37,11 @@ def _dist_point_seg(px, py, ax, ay, bx, by):
 
 
 _TICK_RE = re.compile(r"^-?\d{1,3}$")
+_AXIS_NAME_RE = re.compile(r"^[xyzXYZ]$")
 
 
 def _find_axes(lines, vw, vh):
-    """识别近水平/竖直且足够长的坐标轴（用于豁免轴旁刻度数字）。"""
+    """识别近水平/竖直且足够长的坐标轴（用于豁免轴旁刻度数字与轴名）。"""
     x_axis = y_axis = None
     span = 0.5 * max(vw, vh)
     for x1, y1, x2, y2 in lines:
@@ -74,6 +76,37 @@ def _is_axis_tick(txt, x, y, fs, x_axis, y_axis):
     return False
 
 
+def _is_axis_name(txt, x, y, fs, lines):
+    """坐标轴名（x/y/z 单字母、位于某条坐标轴端部附近）豁免几何贴线检测。
+
+    轴名按惯例标注在轴端外侧，锚点天然贴近轴线，机械距离阈值会误报；
+    仅当字母为 x/y/z 且落在某条近水平/竖直轴线的端部区域（沿轴 ≤3.2fs、
+    垂直 ≤2.6fs，轴线长度 ≥1.5fs）时豁免。不依赖长轴识别，以兼容横长竖短的
+    函数坐标系；几何点名字母（A/B/C/O/Q 等）与直线名（m、l 等）不受影响。
+    """
+    if not _AXIS_NAME_RE.match((txt or "").strip()):
+        return False
+    band = 2.6 * fs
+    endband = 3.2 * fs
+    min_len = 1.5 * fs
+    for x1, y1, x2, y2 in lines:
+        dx, dy = x2 - x1, y2 - y1
+        length = (dx * dx + dy * dy) ** 0.5
+        if length < min_len:
+            continue
+        if abs(dy) <= 0.05 * abs(dx):  # 近水平轴
+            ay = y1
+            if abs(y - ay) <= band and \
+                    (abs(x - min(x1, x2)) <= endband or abs(x - max(x1, x2)) <= endband):
+                return True
+        elif abs(dx) <= 0.05 * abs(dy):  # 近竖直轴
+            ax = x1
+            if abs(x - ax) <= band and \
+                    (abs(y - min(y1, y2)) <= endband or abs(y - max(y1, y2)) <= endband):
+                return True
+    return False
+
+
 def check_svg(path, factor):
     root = ET.parse(path).getroot()
     lines, texts = [], []
@@ -104,7 +137,8 @@ def check_svg(path, factor):
     for x, y, fs, txt in texts:
         if not lines:
             continue
-        if _is_axis_tick(txt, x, y, fs, x_axis, y_axis):
+        if _is_axis_tick(txt, x, y, fs, x_axis, y_axis) or \
+                _is_axis_name(txt, x, y, fs, lines):
             n_skip += 1
             continue
         best = min(_dist_point_seg(x, y, *ln) for ln in lines)
@@ -134,7 +168,7 @@ def main():
             print(os.path.basename(p))
             for txt, d, thr, fs in w:
                 print("   [近] %-6r 距主线 %5.1fpx < 阈值 %5.1fpx (fs=%.1f)" % (txt, d, thr, fs))
-    print("\n扫描 %d 张 SVG，告警 %d 处，轴刻度豁免 %d 处" % (len(svgs), total, skipped))
+    print("\n扫描 %d 张 SVG，告警 %d 处，坐标轴参照豁免 %d 处（刻度/轴名）" % (len(svgs), total, skipped))
     return 1 if total else 0
 
 
