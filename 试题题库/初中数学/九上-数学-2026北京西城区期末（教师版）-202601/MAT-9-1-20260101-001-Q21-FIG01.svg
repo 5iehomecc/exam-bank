@@ -1,17 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1440" width="1440" height="1440" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1440" height="1440" fill="white"/>
-<circle cx="720.000" cy="717.722" r="626.384" stroke="black" stroke-width="2.394" fill="none"/>
-<line x1="93.616" y1="717.722" x2="1346.384" y2="717.722" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
-<line x1="549.168" y1="115.084" x2="549.168" y2="1320.361" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
-<path d="M 549.168 683.556 L 583.334 683.556 L 583.334 717.722" fill="none" stroke="#4c4c4c" stroke-width="1.596" stroke-linejoin="round"/>
-<line x1="720.000" y1="717.722" x2="549.168" y2="115.084" stroke="#2e86de" stroke-width="4.256" stroke-linecap="round"/>
-<text x="480.835" y="416.403" font-size="17.290" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">CE=2√7</text>
-<text x="634.584" y="756.444" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">OE=7-r</text>
-<text x="674.029" y="405.221" font-size="17.290" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">OC=r</text>
-<text x="59.450" y="710.889" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
-<text x="1380.550" y="710.889" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
-<text x="747.333" y="688.111" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
-<text x="526.390" y="758.722" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
-<text x="549.168" y="78.639" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
-<text x="549.168" y="1361.361" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1476.00 1476.00" width="1440" height="1440" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1440" height="1440" fill="white" />
+<circle cx="720.000" cy="717.722" r="626.384" stroke="#1A1A1A" stroke-width="4.08" fill="none" />
+<line x1="93.616" y1="717.722" x2="1346.384" y2="717.722" stroke="#1A1A1A" stroke-width="4.80" stroke-linecap="butt" />
+<line x1="549.168" y1="115.084" x2="549.168" y2="1320.361" stroke="#1A1A1A" stroke-width="4.80" stroke-linecap="butt" />
+<path d="M 549.168 694.922 L 571.968 694.922 L 571.968 717.722" fill="none" stroke="#1A1A1A" stroke-width="2.64" stroke-linejoin="round" />
+<line x1="720.000" y1="717.722" x2="549.168" y2="115.084" stroke="#3882BB" stroke-width="9.36" stroke-linecap="round" />
+<text x="480.835" y="416.403" font-size="30.72" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.37">CE=2√7</text>
+<text x="634.584" y="756.444" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">OE=7-r</text>
+<text x="674.029" y="405.221" font-size="30.72" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.37">OC=r</text>
+<text x="59.450" y="710.889" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">A</text>
+<text x="1380.550" y="710.889" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">B</text>
+<text x="747.333" y="688.111" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">O</text>
+<text x="520.25" y="758.72" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">E</text>
+<text x="549.168" y="78.639" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">C</text>
+<text x="549.168" y="1361.361" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">D</text>
 </svg>

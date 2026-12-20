@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1600" height="1600" fill="white"/>
-<circle cx="778.471" cy="1001.590" r="391.437" stroke="#5b7fb0" stroke-width="2.394" fill="#d7e6f8"/>
-<circle cx="778.471" cy="1001.590" r="338.995" stroke="#5b7fb0" stroke-width="2.394" fill="white"/>
-<line x1="132.599" y1="1001.590" x2="1453.700" y2="1001.590" stroke="black" stroke-width="2.128" stroke-linecap="butt"/>
-<line x1="778.471" y1="1422.385" x2="778.471" y2="71.927" stroke="black" stroke-width="2.128" stroke-linecap="butt"/>
-<path d="M 1453.700 1001.590 L 1414.557 982.018 L 1414.557 1021.162 Z" fill="none" stroke="black" stroke-width="2.128" stroke-linejoin="round"/>
-<path d="M 778.471 71.927 L 758.899 111.070 L 798.043 111.070 Z" fill="none" stroke="black" stroke-width="2.128" stroke-linejoin="round"/>
-<line x1="191.315" y1="1109.335" x2="1042.691" y2="257.959" stroke="#27ae60" stroke-width="3.458" stroke-linecap="butt"/>
-<line x1="191.315" y1="1052.749" x2="1042.691" y2="201.372" stroke="#e67e22" stroke-width="3.192" stroke-dasharray="8 6" stroke-linecap="butt"/>
-<line x1="400.372" y1="900.279" x2="677.160" y2="623.491" stroke="#1e8449" stroke-width="6.118" stroke-linecap="round"/>
-<line x1="441.275" y1="802.788" x2="579.669" y2="664.394" stroke="#d35400" stroke-width="6.118" stroke-linecap="round"/>
-<circle cx="538.766" cy="761.885" r="15.657" stroke="#1e8449" stroke-width="1.862" fill="#1e8449"/>
-<circle cx="441.275" cy="802.788" r="13.700" stroke="#d35400" stroke-width="1.862" fill="#d35400"/>
-<circle cx="579.669" cy="664.394" r="13.700" stroke="#d35400" stroke-width="1.862" fill="#d35400"/>
-<text x="1467.401" y="1032.905" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">x</text>
-<text x="813.700" y="66.055" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">y</text>
-<text x="739.327" y="1044.648" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
-<text x="1072.049" y="222.630" font-size="17.290" font-weight="bold" fill="#1e8449" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">m=√6</text>
-<text x="1072.049" y="163.914" font-size="17.290" font-weight="bold" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">m=√30/2</text>
-<text x="382.560" y="798.874" font-size="17.290" font-weight="bold" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
-<text x="583.584" y="601.764" font-size="17.290" font-weight="bold" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">F</text>
-<text x="637.554" y="841.101" font-size="15.960" font-weight="bold" fill="#1e8449" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">弦长 2</text>
-<text x="432.185" y="655.304" font-size="14.630" font-weight="bold" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.145">EF=1</text>
-<text x="958.532" y="1165.994" font-size="18.620" font-weight="bold" fill="#34495e" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">√3 ≤ OT &lt; 2</text>
-<text x="778.471" y="1471.315" font-size="15.960" font-weight="bold" fill="#2c3e50" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">绿实线 m=√6 下界（可取）；橙虚线 m=√30/2 上界（不取）</text>
-<text x="778.471" y="1533.945" font-size="15.960" font-weight="bold" fill="#2c3e50" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">可行域：√6 ≤ m &lt; √30/2</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1636.00 1636.00" width="1600" height="1600" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="1600" fill="white" />
+<circle cx="778.471" cy="1001.590" r="391.437" stroke="#5B7FB0" stroke-width="4.53" fill="#D7E8F88C" />
+<circle cx="778.471" cy="1001.590" r="338.995" stroke="#5B7FB0" stroke-width="4.53" fill="white" />
+<line x1="132.599" y1="1001.590" x2="1453.700" y2="1001.590" stroke="#1A1A1A" stroke-width="5.33" stroke-linecap="butt" />
+<line x1="778.471" y1="1422.385" x2="778.471" y2="71.927" stroke="#1A1A1A" stroke-width="5.33" stroke-linecap="butt" />
+<path d="M 1453.700 1015.401 L 1431.041 1004.071 L 1431.041 1029.404" fill="none" stroke="#1A1A1A" stroke-width="2.93" stroke-linejoin="round" />
+<path d="M 792.282 71.927 L 780.952 94.586 L 806.285 94.586" fill="none" stroke="#1A1A1A" stroke-width="2.93" stroke-linejoin="round" />
+<line x1="191.315" y1="1109.335" x2="1042.691" y2="257.959" stroke="#358B5B" stroke-width="6.93" stroke-linecap="butt" />
+<line x1="191.315" y1="1052.749" x2="1042.691" y2="201.372" stroke="#e67e22" stroke-width="6.93" stroke-dasharray="8 6" stroke-linecap="butt" />
+<line x1="400.372" y1="900.279" x2="677.160" y2="623.491" stroke="#1e8449" stroke-width="10.40" stroke-linecap="round" />
+<line x1="441.275" y1="802.788" x2="579.669" y2="664.394" stroke="#d35400" stroke-width="10.40" stroke-linecap="round" />
+<circle cx="538.766" cy="761.885" r="15.657" stroke="#1e8449" stroke-width="4.53" fill="#1e8449" />
+<circle cx="441.275" cy="802.788" r="13.700" stroke="#d35400" stroke-width="4.53" fill="#d35400" />
+<circle cx="579.669" cy="664.394" r="13.700" stroke="#d35400" stroke-width="4.53" fill="#d35400" />
+<text x="1467.401" y="1032.905" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">x</text>
+<text x="813.700" y="66.055" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">y</text>
+<text x="739.327" y="1044.648" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">O</text>
+<text x="1072.049" y="222.630" font-size="32.00" font-weight="normal" fill="#1e8449" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">m=√6</text>
+<text x="1072.049" y="163.914" font-size="32.00" font-weight="normal" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">m=√30/2</text>
+<text x="382.560" y="798.874" font-size="32.00" font-weight="normal" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">E</text>
+<text x="583.584" y="601.764" font-size="32.00" font-weight="normal" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">F</text>
+<text x="637.554" y="841.101" font-size="32.00" font-weight="normal" fill="#1e8449" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">弦长 2</text>
+<text x="432.185" y="655.304" font-size="32.00" font-weight="normal" fill="#d35400" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">EF=1</text>
+<text x="958.532" y="1165.994" font-size="32.00" font-weight="normal" fill="#34495e" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">√3 ≤ OT &lt; 2</text>
+<text x="778.471" y="1471.315" font-size="32.00" font-weight="normal" fill="#2c3e50" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">绿实线 m=√6 下界（可取）；橙虚线 m=√30/2 上界（不取）</text>
+<text x="778.471" y="1533.945" font-size="32.00" font-weight="normal" fill="#2c3e50" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">可行域：√6 ≤ m &lt; √30/2</text>
 </svg>

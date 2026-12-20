@@ -1,22 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1376" width="1600" height="1376" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1600" height="1376" fill="white"/>
-<circle cx="652.328" cy="568.335" r="509.215" stroke="black" stroke-width="2.394" fill="none"/>
-<line x1="397.720" y1="127.342" x2="906.935" y2="127.342" stroke="black" stroke-width="2.527" stroke-linecap="butt"/>
-<path d="M 652.328 183.355 L 596.314 183.355 L 596.314 127.342" fill="none" stroke="dimgray" stroke-width="1.596" stroke-linejoin="round"/>
-<line x1="652.328" y1="568.335" x2="652.328" y2="127.342" stroke="#2e86de" stroke-width="5.586" stroke-linecap="round"/>
-<line x1="652.328" y1="568.335" x2="1416.150" y2="568.335" stroke="#e74c3c" stroke-width="5.586" stroke-linecap="round"/>
-<line x1="1416.150" y1="568.335" x2="652.328" y2="127.342" stroke="#27ae60" stroke-width="5.586" stroke-linecap="round"/>
-<circle cx="652.328" cy="127.342" r="15.276" stroke="#2e86de" stroke-width="1.596" fill="#2e86de"/>
-<circle cx="1416.150" cy="568.335" r="15.276" stroke="#e74c3c" stroke-width="1.596" fill="#e74c3c"/>
-<text x="341.707" y="101.881" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">A</text>
-<text x="952.764" y="101.881" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">B</text>
-<text x="687.973" y="91.697" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">M</text>
-<text x="606.498" y="624.348" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">O</text>
-<text x="1456.887" y="614.164" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">P</text>
-<text x="698.157" y="349.372" font-size="15.960" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">√3</text>
-<text x="504.655" y="186.424" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">1</text>
-<text x="1034.239" y="639.625" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">3</text>
-<text x="1115.713" y="288.266" font-size="15.960" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">PM</text>
-<text x="766.901" y="1235.406" font-size="14.630" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.145">AB=2 时 OM=√3，3−√3 ≤ PM ≤ 3+√3（A、B 错）</text>
-<text x="766.901" y="1316.880" font-size="14.630" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.145">PM=2 时 OM≥1；OM=1 时 ABmax=2√3（D 对），OM→2 时 AB→0（C 错）</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1636.00 1412.00" width="1600" height="1376" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="1376" fill="white" />
+<circle cx="652.328" cy="568.335" r="509.215" stroke="#1A1A1A" stroke-width="4.53" fill="none" />
+<line x1="397.720" y1="127.342" x2="906.935" y2="127.342" stroke="#1A1A1A" stroke-width="5.33" stroke-linecap="butt" />
+<path d="M 652.328 152.675 L 626.995 152.675 L 626.995 127.342" fill="none" stroke="#1A1A1A" stroke-width="2.93" stroke-linejoin="round" />
+<line x1="652.328" y1="568.335" x2="652.328" y2="127.342" stroke="#3882BB" stroke-width="10.40" stroke-linecap="round" />
+<line x1="652.328" y1="568.335" x2="1416.150" y2="568.335" stroke="#CF4D5D" stroke-width="10.40" stroke-linecap="round" />
+<line x1="1416.150" y1="568.335" x2="652.328" y2="127.342" stroke="#358B5B" stroke-width="10.40" stroke-linecap="round" />
+<circle cx="652.328" cy="127.342" r="15.276" stroke="#3882BB" stroke-width="4.53" fill="#3882BB" />
+<circle cx="1416.150" cy="568.335" r="15.276" stroke="#CF4D5D" stroke-width="4.53" fill="#CF4D5D" />
+<text x="341.707" y="101.881" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">A</text>
+<text x="952.764" y="101.881" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">B</text>
+<text x="687.973" y="91.697" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">M</text>
+<text x="606.498" y="624.348" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">O</text>
+<text x="1456.887" y="614.164" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">P</text>
+<text x="698.157" y="349.372" font-size="34.13" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.19">√3</text>
+<text x="504.655" y="186.424" font-size="36.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.64">1</text>
+<text x="1034.239" y="639.625" font-size="34.13" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.19">3</text>
+<text x="1115.713" y="288.266" font-size="34.13" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.19">PM</text>
+<text x="766.901" y="1235.406" font-size="32.00" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">AB=2 时 OM=√3，3−√3 ≤ PM ≤ 3+√3（A、B 错）</text>
+<text x="766.901" y="1316.880" font-size="32.00" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.68">PM=2 时 OM≥1；OM=1 时 ABmax=2√3（D 对），OM→2 时 AB→0（C 错）</text>
 </svg>
