@@ -1,37 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1280" width="1520" height="1280" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1520" height="1280" fill="white"/>
-<path d="M 62.752 1147.089 L 62.752 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 189.525 1147.089 L 189.525 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 316.297 1147.089 L 316.297 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 443.069 1147.089 L 443.069 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 569.842 1147.089 L 569.842 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 696.614 1147.089 L 696.614 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 823.386 1147.089 L 823.386 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 950.158 1147.089 L 950.158 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 1076.931 1147.089 L 1076.931 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 1203.703 1147.089 L 1203.703 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 1330.475 1147.089 L 1330.475 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 1457.248 1147.089 L 1457.248 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 1147.089 L 1457.248 1147.089" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 1020.317 L 1457.248 1020.317" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 893.545 L 1457.248 893.545" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 766.772 L 1457.248 766.772" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 640.000 L 1457.248 640.000" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 513.228 L 1457.248 513.228" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 386.455 L 1457.248 386.455" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 259.683 L 1457.248 259.683" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<path d="M 62.752 132.911 L 1457.248 132.911" fill="none" stroke="#dcdcdc" stroke-width="1.064" stroke-dasharray="2 3" stroke-linejoin="round"/>
-<line x1="443.069" y1="386.455" x2="189.525" y2="893.545" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
-<line x1="189.525" y1="893.545" x2="1076.931" y2="893.545" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
-<line x1="1076.931" y1="893.545" x2="443.069" y2="386.455" stroke="black" stroke-width="2.527" stroke-linecap="butt"/>
-<line x1="1076.931" y1="893.545" x2="1330.475" y2="386.455" stroke="#e74c3c" stroke-width="3.059" stroke-linecap="butt"/>
-<line x1="1330.475" y1="386.455" x2="443.069" y2="386.455" stroke="#e74c3c" stroke-width="3.059" stroke-linecap="butt"/>
-<line x1="443.069" y1="386.455" x2="1076.931" y2="893.545" stroke="#e74c3c" stroke-width="3.059" stroke-linecap="butt"/>
-<circle cx="760.000" cy="640.000" r="11.410" stroke="black" stroke-width="1.995" fill="black"/>
-<text x="407.573" y="361.101" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A=C₁</text>
-<text x="1107.356" y="918.899" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C=A₁</text>
-<text x="161.635" y="913.828" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
-<text x="1355.830" y="368.707" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B₁</text>
-<text x="782.819" y="622.252" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
-<text x="760.000" y="189.958" font-size="15.960" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">旋转 180°：A₁=C，C₁=A，B₁ 为 B 关于 O 的对称点</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" width="600" height="350" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="600" height="350" fill="white" />
+<line x1="42.303" y1="304.317" x2="42.303" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="89.157" y1="304.317" x2="89.157" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="136.011" y1="304.317" x2="136.011" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="182.865" y1="304.317" x2="182.865" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="229.719" y1="304.317" x2="229.719" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="276.573" y1="304.317" x2="276.573" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="323.427" y1="304.317" x2="323.427" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="370.281" y1="304.317" x2="370.281" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="417.135" y1="304.317" x2="417.135" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="463.989" y1="304.317" x2="463.989" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="510.843" y1="304.317" x2="510.843" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="557.697" y1="304.317" x2="557.697" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="304.317" x2="557.697" y2="304.317" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="257.463" x2="557.697" y2="257.463" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="210.609" x2="557.697" y2="210.609" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="163.755" x2="557.697" y2="163.755" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="116.901" x2="557.697" y2="116.901" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="70.047" x2="557.697" y2="70.047" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="42.303" y1="23.193" x2="557.697" y2="23.193" stroke="#E8E8E8" stroke-width="0.700" stroke-linecap="butt" />
+<line x1="89.157" y1="257.463" x2="510.843" y2="70.047" stroke="#3882BB" stroke-width="1.700" stroke-dasharray="6 4" stroke-linecap="butt" />
+<line x1="196.481" y1="214.891" x2="192.675" y2="206.328" stroke="#3882BB" stroke-width="1.700" stroke-linecap="butt" />
+<line x1="407.325" y1="121.183" x2="403.519" y2="112.619" stroke="#3882BB" stroke-width="1.700" stroke-linecap="butt" />
+<line x1="182.865" y1="70.047" x2="89.157" y2="257.463" stroke="#1A1A1A" stroke-width="2.000" stroke-linecap="butt" />
+<line x1="89.157" y1="257.463" x2="417.135" y2="257.463" stroke="#1A1A1A" stroke-width="2.000" stroke-linecap="butt" />
+<line x1="417.135" y1="257.463" x2="182.865" y2="70.047" stroke="#1A1A1A" stroke-width="2.000" stroke-linecap="butt" />
+<line x1="417.135" y1="257.463" x2="510.843" y2="70.047" stroke="#CF4D5D" stroke-width="2.800" stroke-linecap="butt" />
+<line x1="510.843" y1="70.047" x2="182.865" y2="70.047" stroke="#CF4D5D" stroke-width="2.800" stroke-linecap="butt" />
+<line x1="182.865" y1="70.047" x2="417.135" y2="257.463" stroke="#CF4D5D" stroke-width="2.800" stroke-linecap="butt" />
+<text x="155.689" y="54.116" font-size="13.500" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.43">A=C₁</text>
+<text x="444.311" y="273.394" font-size="13.500" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.43">C=A₁</text>
+<text x="75.100" y="271.519" font-size="13.500" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.43">B</text>
+<text x="527.711" y="55.991" font-size="13.500" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.43">B₁</text>
+<text x="300.000" y="139.391" font-size="13.500" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.43">O</text>
+<text x="396.668" y="97.206" font-size="12.400" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.23">OB=OB₁</text>
+<text x="300.000" y="326.807" font-size="11.800" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="2.12">旋转 180°：A₁=C，C₁=A，B₁ 为 B 关于 O 的对称点</text>
+<circle cx="300.000" cy="163.755" r="2.577" stroke="#1A1A1A" stroke-width="1.995" fill="#1A1A1A" />
 </svg>
