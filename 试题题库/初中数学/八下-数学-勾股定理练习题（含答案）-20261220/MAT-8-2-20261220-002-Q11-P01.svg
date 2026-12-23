@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 1248" width="1216" height="1248" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1216" height="1248" fill="white"/>
+<path d="M 200.265 70.743 L 200.265 1169.020" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 200.265 1169.020 L 1023.973 1169.020" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 200.265 70.743 L 1023.973 1169.020" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 200.265 928.772 L 612.119 619.881" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1023.973 1169.020 L 200.265 928.772" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 200.265 1150.795 L 218.490 1150.795 L 218.490 1169.020" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 599.073 629.666 L 608.857 642.711 L 621.903 632.927" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="172.808" y="51.523" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="170.062" y="1196.477" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1048.684" y="1196.477" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="167.316" y="926.026" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="639.575" y="603.407" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1568" width="1520" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1520" height="1568" fill="white"/>
+<polygon points="603.449,607.445 603.449,85.607 777.395,607.445" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
+<polygon points="603.449,85.607 951.340,259.553 777.395,607.445" fill="#d5f5e3" stroke="none" stroke-width="1.596"/>
+<path d="M 603.449 85.607 L 951.340 259.553" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 951.340 259.553 L 777.395 607.445" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 777.395 607.445 L 603.449 607.445" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 603.449 607.445 L 603.449 85.607" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 603.449 85.607 L 777.395 607.445" fill="none" stroke="#8e44ad" stroke-width="3.192" stroke-dasharray="6 3" stroke-linejoin="round"/>
+<path d="M 603.449 601.641 L 609.253 601.641 L 609.253 607.445" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 946.149 256.958 L 943.553 262.149 L 948.745 264.745" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<circle cx="603.449" cy="85.607" r="14.785" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="951.340" cy="259.553" r="14.785" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="777.395" cy="607.445" r="14.785" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="603.449" cy="607.445" r="14.785" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="561.702" y="64.734" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="975.693" y="238.680" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="801.747" y="649.192" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="561.702" y="649.192" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="544.307" y="346.526" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AD = 3</text>
+<text x="690.422" y="670.065" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">CD = 1</text>
+<text x="803.486" y="151.707" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AB = √5</text>
+<text x="902.636" y="442.196" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BC = √5</text>
+<text x="711.295" y="325.653" font-size="17.290" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AC = √10</text>
+<text x="812.184" y="877.061" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AC = √(3² + 1²) = √10</text>
+<text x="812.184" y="1085.796" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AB² + BC² = 5 + 5 = 10 = AC²</text>
+<text x="812.184" y="1294.531" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">→ ∠B = 90°（逆定理）</text>
+<text x="812.184" y="1503.266" font-size="18.620" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">S = ½·3·1 + ½·√5·√5 = 3/2 + 5/2 = 4</text>
+</svg>

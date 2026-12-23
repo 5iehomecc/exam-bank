@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1472 864" width="1472" height="864" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1472" height="864" fill="white"/>
+<path d="M 60.771 664.052 L 1411.229 664.052" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<polygon points="1411.229,664.052 1395.229,659.572 1395.229,668.532" fill="black" stroke="black" stroke-width="0.532"/>
+<path d="M 741.872 680.492 L 741.872 647.611" fill="none" stroke="black" stroke-width="1.995" stroke-linejoin="round"/>
+<path d="M 976.734 680.492 L 976.734 647.611" fill="none" stroke="black" stroke-width="1.995" stroke-linejoin="round"/>
+<path d="M 1211.596 680.492 L 1211.596 647.611" fill="none" stroke="black" stroke-width="1.995" stroke-linejoin="round"/>
+<path d="M 741.872 664.052 L 1211.596 664.052" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1211.596 664.052 L 1211.596 429.189" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 741.872 664.052 L 1211.596 429.189" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1211.596 429.189 L 1201.192 409.441 L 1189.957 390.152 L 1177.913 371.359 L 1165.082 353.094 L 1151.486 335.391 L 1137.149 318.281 L 1122.099 301.796 L 1106.362 285.966 L 1089.966 270.819 L 1072.942 256.382 L 1055.319 242.682 L 1037.130 229.743 L 1018.408 217.588 L 999.186 206.240 L 979.499 195.719 L 959.383 186.045 L 938.874 177.233 L 918.009 169.302 L 896.826 162.264 L 875.363 156.132 L 853.658 150.919 L 831.752 146.632 L 809.684 143.280 L 787.493 140.869 L 765.219 139.402 L 742.904 138.884 L 720.586 139.315 L 698.307 140.693 L 676.107 143.017 L 654.025 146.283 L 632.102 150.483 L 610.378 155.612 L 588.891 161.659 L 567.680 168.613 L 546.784 176.463 L 526.241 185.194 L 506.087 194.789 L 486.359 205.233 L 467.092 216.505 L 448.322 228.586 L 430.083 241.453 L 412.406 255.084 L 395.325 269.454 L 378.870 284.537 L 363.071 300.305 L 347.956 316.730 L 333.552 333.783 L 319.887 351.433 L 306.983 369.647 L 294.866 388.393 L 283.556 407.637 L 273.073 427.345 L 263.438 447.480 L 254.667 468.006 L 246.777 488.887 L 239.780 510.084 L 233.691 531.559 L 228.520 553.273 L 224.276 575.188 L 220.968 597.263 L 218.600 619.459 L 217.178 641.735 L 216.703 664.052" fill="none" stroke="black" stroke-width="1.995" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M 1193.596 664.052 L 1193.596 646.052 L 1211.596 646.052" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<circle cx="216.703" cy="664.052" r="12.917" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="741.872" y="715.721" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">1</text>
+<text x="976.734" y="715.721" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">2</text>
+<text x="1211.596" y="715.721" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">3</text>
+<text x="207.309" y="725.116" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="1263.266" y="546.620" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">1</text>
+</svg>

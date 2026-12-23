@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1408 1536" width="1408" height="1536" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1408" height="1536" fill="white"/>
+<polygon points="432.308,1331.307 1337.947,1331.307 1337.947,425.668 432.308,425.668" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<polygon points="432.308,63.413 432.308,969.052 70.053,969.052" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<polygon points="794.564,208.315 794.564,425.668 1337.947,425.668" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<polygon points="432.308,425.668 432.308,63.413 794.564,63.413 794.564,425.668" fill="white" stroke="none" stroke-width="1.596"/>
+<polygon points="432.308,969.052 70.053,969.052 432.308,1113.954" fill="white" stroke="none" stroke-width="1.596"/>
+<polygon points="432.308,63.413 794.564,63.413 794.564,208.315" fill="white" stroke="none" stroke-width="1.596"/>
+<path d="M 432.308 1331.307 L 1337.947 1331.307" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1337.947 1331.307 L 1337.947 425.668" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1337.947 425.668 L 432.308 425.668" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 425.668 L 432.308 1331.307" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 425.668 L 432.308 63.413" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 63.413 L 794.564 63.413" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 794.564 63.413 L 794.564 425.668" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 794.564 425.668 L 432.308 425.668" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 63.413 L 70.053 969.052" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 63.413 L 432.308 969.052" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 969.052 L 70.053 969.052" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 70.053 969.052 L 975.692 1331.307" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1337.947 425.668 L 975.692 1331.307" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 432.308 63.413 L 1337.947 425.668" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1051.765 320.614 L 924.976 364.085" fill="none" stroke="black" stroke-width="1.596" stroke-linejoin="round"/>
+<path d="M 200.465 1240.744 L 508.382 1276.969" fill="none" stroke="black" stroke-width="1.596" stroke-linejoin="round"/>
+<text x="640.605" y="77.903" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">朱出</text>
+<text x="622.492" y="277.144" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">朱方</text>
+<text x="646.039" y="552.458" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">青方</text>
+<text x="224.011" y="507.176" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">青入</text>
+<text x="233.068" y="1014.334" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">朱入</text>
+<text x="1129.650" y="306.124" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">青入</text>
+<text x="1147.763" y="1117.577" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">青出</text>
+<text x="79.109" y="1237.121" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">青出</text>
+<text x="885.128" y="1472.587" font-size="19.950" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">图1</text>
+</svg>

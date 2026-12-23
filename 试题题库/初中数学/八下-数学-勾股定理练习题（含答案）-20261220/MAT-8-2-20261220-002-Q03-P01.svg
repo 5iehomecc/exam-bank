@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1568 864" width="1568" height="864" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1568" height="864" fill="white"/>
+<polygon points="778.873,296.422 778.873,598.253 477.042,598.253 477.042,296.422" fill="white" stroke="black" stroke-width="2.660"/>
+<path d="M 778.873 598.253 L 1503.266 598.253" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 778.873 296.422 L 1503.266 598.253" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<polygon points="477.042,296.422 215.649,145.507 64.734,406.900 326.127,557.815" fill="#d5dbdb" stroke="black" stroke-width="2.660"/>
+<polygon points="477.042,598.253 356.801,528.832 287.380,649.072 407.621,718.493" fill="#d5dbdb" stroke="black" stroke-width="2.660"/>
+<path d="M 778.873 581.253 L 795.873 581.253 L 795.873 598.253" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="1168.234" y="396.026" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">13</text>
+<text x="1141.069" y="646.545" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">12</text>
+</svg>

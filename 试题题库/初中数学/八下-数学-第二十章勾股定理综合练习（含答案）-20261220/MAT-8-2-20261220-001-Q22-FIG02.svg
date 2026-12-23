@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1408 1376" width="1408" height="1376" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1408" height="1376" fill="white"/>
+<path d="M 206.456 1067.774 L 1172.432 1067.774" fill="none" stroke="#34495e" stroke-width="2.128" stroke-linejoin="round"/>
+<polygon points="1172.432,1067.774 1130.088,1055.918 1130.088,1079.631" fill="#34495e" stroke="#34495e" stroke-width="0.532"/>
+<path d="M 656.363 1213.332 L 656.363 75.333" fill="none" stroke="#34495e" stroke-width="2.128" stroke-linejoin="round"/>
+<polygon points="656.363,75.333 644.506,117.677 668.219,117.677" fill="#34495e" stroke="#34495e" stroke-width="0.532"/>
+<polygon points="656.363,273.821 391.712,1067.774 921.014,1067.774" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
+<path d="M 656.363 273.821 L 391.712 1067.774" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 656.363 273.821 L 921.014 1067.774" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 391.712 1067.774 L 921.014 1067.774" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 391.712 1067.774 L 656.363 803.123" fill="none" stroke="#e74c3c" stroke-width="5.320" stroke-linejoin="round"/>
+<path d="M 656.363 803.123 L 788.688 670.798" fill="none" stroke="#2e86de" stroke-width="5.320" stroke-linejoin="round"/>
+<path d="M 656.363 273.821 L 788.688 670.798" fill="none" stroke="#27ae60" stroke-width="5.320" stroke-linejoin="round"/>
+<path d="M 921.014 1067.774 L 656.363 803.123" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<text x="782.409" y="796.844" font-size="15.960" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">EF²=b²/2</text>
+<text x="603.433" y="242.063" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="344.075" y="1115.411" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="968.651" y="1115.411" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="698.707" y="1131.290" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="592.847" y="797.830" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">F</text>
+<text x="841.619" y="644.333" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+<text x="1201.544" y="1030.723" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">x</text>
+<text x="693.414" y="56.807" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">y</text>
+<text x="696.060" y="445.844" font-size="15.960" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">BF²=2b²</text>
+<text x="820.446" y="392.914" font-size="15.960" font-weight="normal" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AE²=5b²/2</text>
+<text x="656.363" y="1319.193" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">BF²+EF²=AE²</text>
+</svg>

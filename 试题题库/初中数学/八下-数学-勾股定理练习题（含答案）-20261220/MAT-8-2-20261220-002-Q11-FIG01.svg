@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1632" width="1840" height="1632" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1840" height="1632" fill="white"/>
+<path d="M 602.949 80.916 L 602.949 983.552" fill="none" stroke="black" stroke-width="2.926" stroke-linejoin="round"/>
+<path d="M 602.949 983.552 L 1279.926 983.552" fill="none" stroke="black" stroke-width="2.926" stroke-linejoin="round"/>
+<path d="M 602.949 80.916 L 1279.926 983.552" fill="none" stroke="black" stroke-width="2.926" stroke-linejoin="round"/>
+<path d="M 602.949 983.552 L 602.949 786.100" fill="none" stroke="#27ae60" stroke-width="5.586" stroke-linejoin="round"/>
+<path d="M 602.949 786.100 L 602.949 80.916" fill="none" stroke="#e74c3c" stroke-width="5.586" stroke-linejoin="round"/>
+<path d="M 602.949 786.100 L 1279.926 983.552" fill="none" stroke="#e74c3c" stroke-width="4.522" stroke-linejoin="round"/>
+<path d="M 602.949 786.100 L 941.438 532.234" fill="none" stroke="#8e44ad" stroke-width="3.458" stroke-dasharray="6 3" stroke-linejoin="round"/>
+<path d="M 602.949 972.700 L 613.801 972.700 L 613.801 983.552" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 934.203 537.660 L 939.629 544.894 L 946.863 539.468" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<circle cx="602.949" cy="786.100" r="10.155" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="941.438" cy="532.234" r="10.155" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="573.613" y="67.376" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="573.613" y="1012.888" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1295.722" y="1012.888" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="569.100" y="791.742" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="959.490" y="520.951" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+<text x="557.817" y="532.234" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">8</text>
+<text x="555.561" y="884.262" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x</text>
+<text x="544.278" y="425.046" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">8−x</text>
+<text x="941.438" y="1026.427" font-size="18.620" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">6</text>
+<text x="1003.494" y="481.460" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">10</text>
+<text x="958.362" y="876.364" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">DC = 8−x</text>
+<text x="755.269" y="628.139" font-size="15.960" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">DE 中垂线</text>
+<text x="941.438" y="1158.438" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">BC = √(10² − 8²) = 6</text>
+<text x="941.438" y="1293.833" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">DA = DC = 8 − x</text>
+<text x="941.438" y="1429.228" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">Rt△DBC：x² + 6² = (8 − x)²</text>
+<text x="941.438" y="1564.624" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">16x = 28  →  x = 7/4</text>
+</svg>

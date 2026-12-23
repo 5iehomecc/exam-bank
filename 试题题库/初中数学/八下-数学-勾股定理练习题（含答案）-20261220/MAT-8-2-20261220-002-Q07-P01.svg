@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4050 1500" width="4050" height="1500" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="4050" height="1500" fill="white"/>
+<path d="M 420.502 908.861 L 774.155 908.861" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 774.155 908.861 L 547.817 739.107" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 547.817 739.107 L 420.502 908.861" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1481.461 908.861 L 1835.114 908.861" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1835.114 908.861 L 1608.776 739.107" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1608.776 739.107 L 1481.461 908.861" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1311.708 781.546 L 1311.708 611.792" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1439.023 611.792 L 1311.708 611.792" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2004.867 682.523 L 1941.493 465.239" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1778.529 512.770 L 1941.493 465.239" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2825.342 908.861 L 3178.995 908.861" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 3178.995 908.861 L 2952.657 739.107" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 2952.657 739.107 L 2825.342 908.861" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 2655.589 781.546 L 2655.589 611.792" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2782.904 611.792 L 2655.589 611.792" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2485.835 781.546 L 2404.354 672.904" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2485.835 611.792 L 2404.354 672.904" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2782.904 484.477 L 2701.422 423.366" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 2655.589 484.477 L 2701.422 423.366" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 3348.748 682.523 L 3285.374 465.239" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 3122.410 512.770 L 3285.374 465.239" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 3566.033 619.148 L 3629.769 449.667" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 3502.658 401.864 L 3629.769 449.667" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 3074.879 349.806 L 3156.361 241.164" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 3237.843 302.275 L 3156.361 241.164" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<polygon points="420.502,908.861 774.155,908.861 774.155,1262.514 420.502,1262.514" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="420.502,908.861 547.817,739.107 378.064,611.792 250.749,781.546" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="774.155,908.861 547.817,739.107 717.571,512.770 943.909,682.523" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="1481.461,908.861 1835.114,908.861 1835.114,1262.514 1481.461,1262.514" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="1481.461,908.861 1608.776,739.107 1439.023,611.792 1311.708,781.546" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="1835.114,908.861 1608.776,739.107 1778.529,512.770 2004.867,682.523" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="1311.708,781.546 1311.708,611.792 1141.954,611.792 1141.954,781.546" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="1439.023,611.792 1311.708,611.792 1311.708,484.477 1439.023,484.477" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2004.867,682.523 1941.493,465.239 2158.777,401.864 2222.152,619.148" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="1778.529,512.770 1941.493,465.239 1893.962,302.275 1730.998,349.806" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2825.342,908.861 3178.995,908.861 3178.995,1262.514 2825.342,1262.514" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2825.342,908.861 2952.657,739.107 2782.904,611.792 2655.589,781.546" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3178.995,908.861 2952.657,739.107 3122.410,512.770 3348.748,682.523" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2655.589,781.546 2655.589,611.792 2485.835,611.792 2485.835,781.546" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2782.904,611.792 2655.589,611.792 2655.589,484.477 2782.904,484.477" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2485.835,781.546 2404.354,672.904 2295.711,754.385 2377.193,863.027" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2485.835,611.792 2404.354,672.904 2343.242,591.422 2424.724,530.311" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2782.904,484.477 2701.422,423.366 2762.533,341.885 2844.015,402.996" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="2655.589,484.477 2701.422,423.366 2640.311,377.533 2594.477,438.644" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3348.748,682.523 3285.374,465.239 3502.658,401.864 3566.033,619.148" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3122.410,512.770 3285.374,465.239 3237.843,302.275 3074.879,349.806" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3566.033,619.148 3629.769,449.667 3799.251,513.403 3735.514,682.885" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3502.658,401.864 3629.769,449.667 3677.572,322.555 3550.461,274.753" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3074.879,349.806 3156.361,241.164 3047.719,159.683 2966.237,268.325" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="3237.843,302.275 3156.361,241.164 3217.472,159.683 3298.954,220.794" fill="white" stroke="black" stroke-width="2.660"/>
+<path d="M 554.355 744.011 L 549.452 750.549 L 542.914 745.645" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 1616.659 745.020 L 1610.747 752.903 L 1602.864 746.991" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 2963.192 747.009 L 2955.291 757.544 L 2944.756 749.642" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="409.185" y="928.665" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="782.643" y="928.665" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="532.257" y="729.205" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="597.329" y="1085.687" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">S3</text>
+<text x="399.283" y="760.327" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">S1</text>
+<text x="745.863" y="710.815" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">S2</text>
+<text x="597.329" y="1340.317" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">图①</text>
+<text x="1470.144" y="928.665" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1843.602" y="928.665" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="1593.215" y="729.205" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="1658.287" y="1340.317" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">图②</text>
+<text x="2814.025" y="928.665" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="3187.483" y="928.665" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="2937.096" y="729.205" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="3002.168" y="1340.317" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">图③</text>
+</svg>

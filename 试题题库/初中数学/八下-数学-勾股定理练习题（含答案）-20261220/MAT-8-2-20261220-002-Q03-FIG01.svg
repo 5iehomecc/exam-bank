@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1856" width="1600" height="1856" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1600" height="1856" fill="white"/>
+<path d="M 475.666 995.570 L 475.666 725.291" fill="none" stroke="#e74c3c" stroke-width="3.724" stroke-linejoin="round"/>
+<path d="M 475.666 995.570 L 1124.334 995.570" fill="none" stroke="#27ae60" stroke-width="3.724" stroke-linejoin="round"/>
+<path d="M 475.666 725.291 L 1124.334 995.570" fill="none" stroke="#2e86de" stroke-width="3.724" stroke-linejoin="round"/>
+<polygon points="475.666,995.570 475.666,725.291 205.388,725.291 205.388,995.570" fill="#fadbd8" stroke="#e74c3c" stroke-width="2.660"/>
+<polygon points="475.666,995.570 1124.334,995.570 1124.334,1644.237 475.666,1644.237" fill="#d5f5e3" stroke="#27ae60" stroke-width="2.660"/>
+<polygon points="475.666,725.291 1124.334,995.570 1394.612,346.902 745.944,76.624" fill="#d7e6f8" stroke="#2e86de" stroke-width="2.660"/>
+<path d="M 475.666 978.998 L 492.238 978.998 L 492.238 995.570" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="457.287" y="860.430" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">5</text>
+<text x="800.000" y="1015.030" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">12</text>
+<text x="818.919" y="814.483" font-size="19.950" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">13</text>
+<text x="340.527" y="860.430" font-size="22.610" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">25</text>
+<text x="800.000" y="1319.903" font-size="22.610" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">144</text>
+<text x="935.139" y="536.097" font-size="22.610" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">169</text>
+<text x="800.000" y="1714.509" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">13² = 12² + 5²</text>
+<text x="800.000" y="1779.376" font-size="21.280" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">169 − 144 = 25</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 1152" width="1184" height="1152" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1184" height="1152" fill="white"/>
+<path d="M 593.660 81.180 L 95.520 1077.462" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 95.520 1077.462 L 1091.801 1077.462" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1091.801 1077.462 L 593.660 81.180" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 95.520 1077.462 L 932.396 758.652" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<text x="593.660" y="47.971" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="58.990" y="1104.029" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1125.010" y="1104.029" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="968.926" y="748.689" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+</svg>

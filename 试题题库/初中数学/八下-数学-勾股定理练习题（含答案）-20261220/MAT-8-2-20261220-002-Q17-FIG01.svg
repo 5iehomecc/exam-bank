@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1696" width="1680" height="1696" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1680" height="1696" fill="white"/>
+<path d="M 848.374 86.767 L 499.448 886.258" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 848.374 86.767 L 1197.301 886.258" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 499.448 886.258 L 1197.301 886.258" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 499.448 886.258 L 1085.644 630.421" fill="none" stroke="#e74c3c" stroke-width="4.522" stroke-linejoin="round"/>
+<path d="M 1197.301 886.258 L 1085.644 630.421" fill="none" stroke="#2e86de" stroke-width="4.522" stroke-linejoin="round"/>
+<path d="M 1085.644 630.421 L 848.374 86.767" fill="none" stroke="#27ae60" stroke-width="4.522" stroke-linejoin="round"/>
+<path d="M 1078.109 633.709 L 1081.398 641.244 L 1088.933 637.955" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<circle cx="848.374" cy="86.767" r="11.863" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="499.448" cy="886.258" r="11.863" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="1197.301" cy="886.258" r="11.863" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="1085.644" cy="630.421" r="11.863" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="814.877" y="70.018" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="463.159" y="919.755" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1216.841" y="919.755" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="1107.975" y="619.255" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+<text x="848.374" y="939.294" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">BC = 5</text>
+<text x="1166.595" y="753.666" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">CE = 2</text>
+<text x="1013.067" y="390.782" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AE = x − 2</text>
+<text x="632.040" y="460.567" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AB = x</text>
+<text x="1064.709" y="530.353" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AC = x</text>
+<text x="771.610" y="739.709" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BE = √21</text>
+<text x="848.374" y="1123.528" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">CE² + BE² = 4 + 21 = 25 = BC²</text>
+<text x="848.374" y="1291.012" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">→ ∠BEC = 90°，∠AEB = 90°</text>
+<text x="848.374" y="1458.497" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">Rt△AEB：x² = (x − 2)² + (√21)²</text>
+<text x="848.374" y="1625.982" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">4x = 25  →  x = 25/4</text>
+</svg>

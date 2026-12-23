@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 1152" width="1152" height="1152" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1152" height="1152" fill="white"/>
+<path d="M 64.528 1065.656 L 64.528 96.040" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 64.528 1065.656 L 1034.143 1065.656" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 306.932 1065.656 L 306.932 96.040" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 64.528 823.252 L 1034.143 823.252" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 549.336 1065.656 L 549.336 96.040" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 64.528 580.848 L 1034.143 580.848" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 791.739 1065.656 L 791.739 96.040" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 64.528 338.444 L 1034.143 338.444" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 1034.143 1065.656 L 1034.143 96.040" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 64.528 96.040 L 1034.143 96.040" fill="none" stroke="#9aa0a6" stroke-width="1.330" stroke-linejoin="round"/>
+<path d="M 306.932 96.040 L 1034.143 823.252" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 306.932 96.040 L 1034.143 1065.656" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1034.143 823.252 L 1034.143 1065.656" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<text x="297.236" y="47.560" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="1077.776" y="1104.440" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1087.472" y="818.404" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+</svg>

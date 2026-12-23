@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1568 928" width="1568" height="928" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1568" height="928" fill="white"/>
+<path d="M 161.267 267.921 L 161.267 812.586" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 161.267 812.586 L 887.486 812.586" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 887.486 812.586 L 1432.151 86.366" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1432.151 86.366 L 161.267 267.921" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 161.267 267.921 L 887.486 812.586" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 161.267 812.586 L 1432.151 86.366" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 161.267 797.187 L 176.665 797.187 L 176.665 812.586" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="128.587" y="242.503" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="128.587" y="852.528" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="891.117" y="859.790" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="1461.200" y="60.948" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="106.800" y="540.253" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">3</text>
+<text x="524.376" y="867.052" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">4</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1888 768" width="1888" height="768" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1888" height="768" fill="white"/>
+<polygon points="153.377,645.767 285.325,645.767 285.325,513.820 153.377,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="285.325,645.767 417.273,645.767 417.273,513.820 285.325,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="417.273,645.767 549.221,645.767 549.221,513.820 417.273,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="549.221,645.767 681.169,645.767 681.169,513.820 549.221,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="285.325,513.820 417.273,513.820 417.273,381.872 285.325,381.872" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="417.273,513.820 549.221,513.820 549.221,381.872 417.273,381.872" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="549.221,513.820 681.169,513.820 681.169,381.872 549.221,381.872" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="285.325,381.872 417.273,381.872 417.273,249.924 285.325,249.924" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="417.273,381.872 549.221,381.872 549.221,249.924 417.273,249.924" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="549.221,381.872 681.169,381.872 681.169,249.924 549.221,249.924" fill="white" stroke="black" stroke-width="1.995"/>
+<path d="M 759.912 447.846 L 930.167 447.846" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<polygon points="962.090,447.846 951.780,444.959 951.780,450.732" fill="black" stroke="black" stroke-width="0.532"/>
+<polygon points="1164.268,645.767 1296.215,645.767 1296.215,513.820 1164.268,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1296.215,645.767 1428.163,645.767 1428.163,513.820 1296.215,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1428.163,645.767 1560.111,645.767 1560.111,513.820 1428.163,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1560.111,645.767 1692.059,645.767 1692.059,513.820 1560.111,513.820" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1296.215,513.820 1428.163,513.820 1428.163,381.872 1296.215,381.872" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1428.163,513.820 1560.111,513.820 1560.111,381.872 1428.163,381.872" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1560.111,513.820 1692.059,513.820 1692.059,381.872 1560.111,381.872" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1296.215,381.872 1428.163,381.872 1428.163,249.924 1296.215,249.924" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1428.163,381.872 1560.111,381.872 1560.111,249.924 1428.163,249.924" fill="white" stroke="black" stroke-width="1.995"/>
+<polygon points="1560.111,381.872 1692.059,381.872 1692.059,249.924 1560.111,249.924" fill="white" stroke="black" stroke-width="1.995"/>
+<path d="M 1296.215 117.976 L 1296.215 249.924" fill="none" stroke="black" stroke-width="2.261" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M 1164.268 513.820 L 1560.111 645.767 L 1692.059 249.924 L 1296.215 117.976 Z" fill="none" stroke="black" stroke-width="2.261" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="1121.704" y="509.563" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="1564.367" y="696.844" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="1734.623" y="237.155" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="1287.703" y="71.156" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+</svg>

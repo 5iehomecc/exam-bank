@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1824" width="1680" height="1824" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1680" height="1824" fill="white"/>
+<polygon points="363.831,1027.641 1316.169,1027.641 1028.434,590.343" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
+<polygon points="1316.169,1027.641 1316.169,75.303 878.871,363.038" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
+<polygon points="1316.169,75.303 363.831,75.303 651.566,512.601" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
+<polygon points="363.831,75.303 363.831,1027.641 801.129,739.906" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
+<path d="M 363.831 1027.641 L 1316.169 1027.641" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 1316.169 1027.641 L 1316.169 75.303" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 1316.169 75.303 L 363.831 75.303" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 363.831 75.303 L 363.831 1027.641" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
+<path d="M 363.831 1027.641 L 1028.434 590.343" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 1316.169 1027.641 L 1028.434 590.343" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 1316.169 1027.641 L 878.871 363.038" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 1316.169 75.303 L 878.871 363.038" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 1316.169 75.303 L 651.566 512.601" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 363.831 75.303 L 651.566 512.601" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 363.831 75.303 L 801.129 739.906" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 363.831 1027.641 L 801.129 739.906" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 1028.434 590.343 L 878.871 363.038" fill="none" stroke="#8e44ad" stroke-width="2.926" stroke-linejoin="round"/>
+<path d="M 878.871 363.038 L 651.566 512.601" fill="none" stroke="#8e44ad" stroke-width="2.926" stroke-linejoin="round"/>
+<path d="M 651.566 512.601 L 801.129 739.906" fill="none" stroke="#8e44ad" stroke-width="2.926" stroke-linejoin="round"/>
+<path d="M 801.129 739.906 L 1028.434 590.343" fill="none" stroke="#8e44ad" stroke-width="2.926" stroke-linejoin="round"/>
+<polygon points="1028.434,590.343 878.871,363.038 651.566,512.601 801.129,739.906" fill="#fef9e7" stroke="#8e44ad" stroke-width="2.660"/>
+<path d="M 1020.691 595.437 L 1025.786 603.180 L 1033.528 598.085" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="648.515" y="770.898" font-size="21.280" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">x</text>
+<text x="1210.395" y="833.481" font-size="21.280" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">y</text>
+<text x="840.000" y="1084.781" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">c = 7（面积 49）</text>
+<text x="840.000" y="551.472" font-size="23.940" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">4</text>
+<text x="982.851" y="422.226" font-size="17.290" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x−y = 2</text>
+<text x="840.000" y="1258.923" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x² + y² = 49</text>
+<text x="840.000" y="1422.181" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">(x−y)² = 4  →  x−y = 2</text>
+<text x="840.000" y="1585.439" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">2xy + 4 = 49</text>
+<text x="840.000" y="1748.697" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">(x+y)² = 94 ≠ 81，故 ① 错误</text>
+</svg>

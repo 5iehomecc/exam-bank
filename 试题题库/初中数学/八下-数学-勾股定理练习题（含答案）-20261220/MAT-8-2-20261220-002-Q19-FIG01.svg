@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2208 1888" width="2208" height="1888" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2208" height="1888" fill="white"/>
+<path d="M 155.653 1470.728 L 2052.347 1470.728" fill="none" stroke="#7f8c8d" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 293.954 1470.728 L 293.954 87.722" fill="none" stroke="#27ae60" stroke-width="4.256" stroke-linejoin="round"/>
+<path d="M 1874.532 1470.728 L 1874.532 1273.155" fill="none" stroke="#2e86de" stroke-width="4.256" stroke-linejoin="round"/>
+<path d="M 293.954 87.722 L 491.526 1470.728" fill="none" stroke="#e74c3c" stroke-width="4.256" stroke-linejoin="round"/>
+<path d="M 1874.532 1273.155 L 491.526 1470.728" fill="none" stroke="#e74c3c" stroke-width="4.256" stroke-linejoin="round"/>
+<path d="M 293.954 1470.728 L 491.526 1470.728" fill="none" stroke="#f1c40f" stroke-width="5.852" stroke-linejoin="round"/>
+<path d="M 491.526 1470.728 L 1874.532 1470.728" fill="none" stroke="#7f8c8d" stroke-width="3.458" stroke-linejoin="round"/>
+<path d="M 293.954 1454.810 L 309.871 1454.810 L 309.871 1470.728" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 1874.532 1454.810 L 1858.614 1454.810 L 1858.614 1470.728" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<circle cx="293.954" cy="87.722" r="1.976" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="1874.532" cy="1273.155" r="1.976" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="293.954" cy="1470.728" r="1.976" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="1874.532" cy="1470.728" r="1.976" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="491.526" cy="1470.728" r="1.976" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="1973.318" y="1423.310" font-size="17.290" font-weight="bold" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">马路 EF</text>
+<text x="288.027" y="85.351" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="1877.693" y="1271.180" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="289.212" y="1476.655" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="1877.298" y="1476.655" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="490.341" y="1477.050" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">G</text>
+<text x="282.100" y="779.225" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AC = 70 m</text>
+<text x="1888.362" y="1371.941" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BD = 10 m</text>
+<text x="392.740" y="1514.193" font-size="17.290" font-weight="bold" fill="#b7950b" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">CG = x</text>
+<text x="1183.029" y="1514.193" font-size="17.290" font-weight="bold" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">GD = 80 − x</text>
+<text x="408.546" y="729.832" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AG</text>
+<text x="1192.907" y="1340.330" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">BG</text>
+<text x="1084.243" y="1699.911" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AG² = 70² + x²，  BG² = 10² + (80 − x)²</text>
+<text x="1084.243" y="1751.280" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AG = BG  →  4900 + x² = 100 + (80 − x)²</text>
+<text x="1084.243" y="1802.649" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">160x = 1600  →  x = 10 m</text>
+</svg>

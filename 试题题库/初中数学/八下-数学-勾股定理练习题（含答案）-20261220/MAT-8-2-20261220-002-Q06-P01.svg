@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1472 1312" width="1472" height="1312" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1472" height="1312" fill="white"/>
+<polygon points="544.406,872.584 927.594,872.584 927.594,1255.771 544.406,1255.771" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="544.406,872.584 544.406,439.416 111.238,439.416 111.238,872.584" fill="white" stroke="black" stroke-width="2.660"/>
+<polygon points="544.406,439.416 927.594,872.584 1360.762,489.397 977.575,56.229" fill="white" stroke="black" stroke-width="2.660"/>
+<path d="M 544.406 872.584 L 544.406 439.416" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 544.406 872.584 L 927.594 872.584" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<polygon points="111.238,439.416 544.406,439.416 927.594,872.584" fill="#d5dbdb" stroke="black" stroke-width="2.660"/>
+<path d="M 544.406 855.584 L 561.406 855.584 L 561.406 872.584" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="507.754" y="905.905" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="544.406" y="399.431" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="964.246" y="895.909" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="736.000" y="1064.178" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">S1</text>
+<text x="327.822" y="656.000" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">S2</text>
+<text x="952.584" y="464.406" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">S3</text>
+</svg>

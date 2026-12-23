@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 1408" width="1184" height="1408" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1184" height="1408" fill="white"/>
+<polygon points="262.316,520.842 262.316,1176.354 686.471,1176.354" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<path d="M 262.316 520.842 L 917.828 520.842" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 262.316 520.842 L 262.316 1176.354" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 262.316 1176.354 L 686.471 1176.354" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 262.316 520.842 L 686.471 1176.354" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 262.316 520.842 L 917.828 96.688" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 917.828 96.688 L 917.828 520.842" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 917.828 520.842 L 686.471 1176.354" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<text x="219.901" y="509.275" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="223.757" y="1211.057" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="713.462" y="1214.913" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="952.531" y="513.130" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+<text x="929.396" y="58.128" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="590.072" y="582.538" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">b</text>
+<text x="200.621" y="848.598" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">b</text>
+<text x="474.394" y="1241.905" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">a</text>
+<text x="983.379" y="308.765" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">a</text>
+<text x="543.801" y="802.327" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">c</text>
+<text x="543.801" y="239.358" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">c</text>
+<text x="590.072" y="1349.872" font-size="19.950" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">图2</text>
+</svg>

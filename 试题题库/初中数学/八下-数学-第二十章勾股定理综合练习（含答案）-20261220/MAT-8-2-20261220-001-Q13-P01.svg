@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 1568" width="1216" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1216" height="1568" fill="white"/>
+<line x1="242.188" y1="99.879" x2="242.188" y2="1296.810" stroke="black" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="242.188" y1="1296.810" x2="1139.886" y2="1296.810" stroke="black" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="242.188" y1="99.879" x2="1139.886" y2="1296.810" stroke="black" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="62.648" y1="1169.636" x2="975.308" y2="485.141" stroke="black" stroke-width="2.261" stroke-linecap="butt"/>
+<path d="M 242.188 1279.270 L 259.728 1279.270 L 259.728 1296.810" fill="none" stroke="black" stroke-width="1.862" stroke-linejoin="round"/>
+<path d="M 701.561 712.377 L 715.594 701.853 L 705.070 687.820" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="228.722" y="87.910" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="1153.352" y="1308.780" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="225.730" y="1310.276" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="694.778" y="659.444" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="203.288" y="1034.982" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
+<text x="691.037" y="1480.090" font-size="19.950" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">第 13 题图</text>
+</svg>

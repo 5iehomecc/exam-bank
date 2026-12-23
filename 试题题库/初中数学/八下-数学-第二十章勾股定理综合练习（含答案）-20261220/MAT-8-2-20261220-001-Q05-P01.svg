@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1984" width="1120" height="1984" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1120" height="1984" fill="white"/>
+<line x1="80.407" y1="1773.051" x2="1039.593" y2="1773.051" stroke="black" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="203.731" y1="1773.051" x2="203.731" y2="128.733" stroke="black" stroke-width="4.522" stroke-linecap="butt"/>
+<line x1="203.731" y1="128.733" x2="888.864" y2="1773.051" stroke="black" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="203.731" y1="1773.051" x2="203.731" y2="1848.416" stroke="black" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="888.864" y1="1773.051" x2="888.864" y2="1848.416" stroke="black" stroke-width="1.596" stroke-linecap="butt"/>
+<line x1="203.731" y1="1836.083" x2="888.864" y2="1836.083" stroke="black" stroke-width="1.596" stroke-linecap="butt"/>
+<polygon points="203.731,1836.083 219.683,1840.550 219.683,1831.617" fill="black" stroke="black" stroke-width="0.532"/>
+<polygon points="888.864,1836.083 872.911,1831.617 872.911,1840.550" fill="black" stroke="black" stroke-width="0.532"/>
+<line x1="836.161" y1="1646.565" x2="879.166" y2="1628.646" stroke="black" stroke-width="1.330" stroke-linecap="butt"/>
+<line x1="888.864" y1="1773.051" x2="931.869" y2="1755.132" stroke="black" stroke-width="1.330" stroke-linecap="butt"/>
+<line x1="879.166" y1="1628.646" x2="931.869" y2="1755.132" stroke="black" stroke-width="1.596" stroke-linecap="butt"/>
+<polygon points="879.166,1628.646 881.185,1645.139 889.456,1641.692" fill="black" stroke="black" stroke-width="0.532"/>
+<polygon points="931.869,1755.132 929.850,1738.640 921.580,1742.086" fill="black" stroke="black" stroke-width="0.532"/>
+<circle cx="203.731" cy="128.733" r="30.146" stroke="black" stroke-width="2.394" fill="white"/>
+<circle cx="836.161" cy="1646.565" r="13.703" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="546.297" y="1885.413" font-size="18.620" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">5 m</text>
+<text x="978.880" y="1661.322" font-size="18.620" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">1 m</text>
+</svg>

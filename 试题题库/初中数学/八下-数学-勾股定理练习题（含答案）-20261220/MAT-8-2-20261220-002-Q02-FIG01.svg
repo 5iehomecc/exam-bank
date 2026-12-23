@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1568 960" width="1568" height="960" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1568" height="960" fill="white"/>
+<path d="M 64.734 672.129 L 1503.266 672.129" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<polygon points="1503.266,672.129 1487.266,667.649 1487.266,676.609" fill="black" stroke="black" stroke-width="0.532"/>
+<path d="M 789.944 688.773 L 789.944 655.485" fill="none" stroke="black" stroke-width="1.995" stroke-linejoin="round"/>
+<path d="M 1027.718 688.773 L 1027.718 655.485" fill="none" stroke="black" stroke-width="1.995" stroke-linejoin="round"/>
+<path d="M 1265.492 688.773 L 1265.492 655.485" fill="none" stroke="black" stroke-width="1.995" stroke-linejoin="round"/>
+<path d="M 1265.492 434.355 L 1254.959 414.362 L 1243.585 394.834 L 1231.392 375.807 L 1218.401 357.316 L 1204.636 339.394 L 1190.122 322.072 L 1174.885 305.383 L 1158.953 289.357 L 1142.354 274.022 L 1125.119 259.406 L 1107.277 245.536 L 1088.863 232.436 L 1069.909 220.131 L 1050.448 208.642 L 1030.518 197.991 L 1010.152 188.196 L 989.389 179.276 L 968.265 171.246 L 946.819 164.121 L 925.090 157.913 L 903.117 152.635 L 880.939 148.295 L 858.597 144.901 L 836.131 142.460 L 813.581 140.976 L 790.989 140.451 L 768.395 140.887 L 745.840 142.283 L 723.364 144.636 L 701.009 147.941 L 678.814 152.194 L 656.820 157.386 L 635.067 163.508 L 613.593 170.549 L 592.438 178.496 L 571.640 187.335 L 551.236 197.049 L 531.264 207.622 L 511.759 219.034 L 492.756 231.265 L 474.290 244.292 L 456.395 258.092 L 439.102 272.640 L 422.443 287.909 L 406.448 303.873 L 391.145 320.502 L 376.563 337.766 L 362.728 355.635 L 349.665 374.075 L 337.397 393.053 L 325.947 412.536 L 315.335 432.488 L 305.580 452.873 L 296.700 473.653 L 288.712 494.793 L 281.629 516.252 L 275.464 537.994 L 270.229 559.977 L 265.933 582.163 L 262.583 604.512 L 260.186 626.983 L 258.746 649.536 L 258.266 672.129" fill="none" stroke="#8e44ad" stroke-width="2.394" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M 1249.492 672.129 L 1249.492 656.129 L 1265.492 656.129" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 789.944 672.129 L 1265.492 672.129" fill="none" stroke="#2e86de" stroke-width="4.788" stroke-linejoin="round"/>
+<path d="M 1265.492 672.129 L 1265.492 434.355" fill="none" stroke="#27ae60" stroke-width="4.788" stroke-linejoin="round"/>
+<path d="M 789.944 672.129 L 1265.492 434.355" fill="none" stroke="#e74c3c" stroke-width="5.054" stroke-linejoin="round"/>
+<path d="M 789.944 672.129 L 258.266 672.129" fill="none" stroke="#8e44ad" stroke-width="3.724" stroke-linejoin="round"/>
+<text x="1027.718" y="619.819" font-size="17.290" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">2</text>
+<text x="1317.802" y="553.242" font-size="17.290" font-weight="normal" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">1</text>
+<text x="1002.198" y="502.201" font-size="17.290" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">√5</text>
+<text x="524.105" y="724.439" font-size="17.290" font-weight="normal" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">OA=√5</text>
+<circle cx="789.944" cy="672.129" r="16.644" stroke="black" stroke-width="0.798" fill="black"/>
+<circle cx="258.266" cy="672.129" r="20.211" stroke="#e74c3c" stroke-width="0.798" fill="#e74c3c"/>
+<circle cx="1265.492" cy="434.355" r="11.889" stroke="black" stroke-width="0.798" fill="black"/>
+<text x="789.944" y="733.950" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">1</text>
+<text x="1027.718" y="733.950" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">2</text>
+<text x="1265.492" y="733.950" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">3</text>
+<text x="747.145" y="634.085" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">O</text>
+<text x="1313.047" y="643.596" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">P</text>
+<text x="1313.047" y="420.089" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">Q</text>
+<text x="246.377" y="738.706" font-size="21.280" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="258.266" y="819.549" font-size="17.290" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A = 1−√5</text>
+</svg>

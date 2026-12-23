@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 1632" width="1184" height="1632" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1184" height="1632" fill="white"/>
+<path d="M 265.560 1291.071 L 812.666 1291.071" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 812.666 1291.071 L 812.666 196.858" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 812.666 196.858 L 265.560 196.858" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 265.560 196.858 L 265.560 1291.071" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 812.666 1291.071 L 967.680 1190.768" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 967.680 1190.768 L 967.680 96.555" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 967.680 96.555 L 812.666 196.858" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 265.560 196.858 L 812.666 196.858" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 812.666 196.858 L 967.680 96.555" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 967.680 96.555 L 420.573 96.555" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 420.573 96.555 L 265.560 196.858" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 265.560 1291.071 L 420.573 1190.768" fill="none" stroke="dimgray" stroke-width="1.995" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<path d="M 420.573 1190.768 L 420.573 96.555" fill="none" stroke="dimgray" stroke-width="1.995" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<path d="M 420.573 1190.768 L 967.680 1190.768" fill="none" stroke="dimgray" stroke-width="1.995" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<path d="M 265.560 1291.071 L 812.666 816.912" fill="none" stroke="black" stroke-width="2.128" stroke-linejoin="round"/>
+<path d="M 420.573 96.555 L 967.680 452.174" fill="none" stroke="dimgray" stroke-width="2.128" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<path d="M 812.666 816.912 L 967.680 452.174" fill="none" stroke="black" stroke-width="2.128" stroke-linejoin="round"/>
+<text x="210.849" y="1327.544" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="365.863" y="67.376" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="152.491" y="743.964" font-size="18.620" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">6 cm</text>
+<text x="539.113" y="1385.902" font-size="18.620" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">3 cm</text>
+<text x="1031.509" y="1232.713" font-size="18.620" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">1 cm</text>
+<text x="612.061" y="1564.624" font-size="19.950" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">第 15 题图</text>
+</svg>

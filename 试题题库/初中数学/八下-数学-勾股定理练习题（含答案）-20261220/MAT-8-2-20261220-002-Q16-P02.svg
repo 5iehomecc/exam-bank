@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 1440" width="1344" height="1440" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1344" height="1440" fill="white"/>
+<polygon points="429.052,127.607 429.052,460.412 761.857,460.412 761.857,260.729" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<polygon points="928.260,1292.425 1261.065,1292.425 1261.065,460.412" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<polygon points="429.052,1292.425 429.052,1092.742 928.260,1292.425" fill="#d5dbdb" stroke="none" stroke-width="1.596"/>
+<path d="M 429.052 1292.425 L 1261.065 1292.425" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1261.065 1292.425 L 1261.065 460.412" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1261.065 460.412 L 429.052 460.412" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 429.052 460.412 L 429.052 1292.425" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 429.052 127.607 L 429.052 460.412" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 761.857 460.412 L 761.857 127.607" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 761.857 127.607 L 429.052 127.607" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 429.052 127.607 L 1261.065 460.412" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 96.247 959.620 L 429.052 127.607" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 96.247 959.620 L 429.052 959.620" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 96.247 959.620 L 928.260 1292.425" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 928.260 1292.425 L 1261.065 460.412" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<text x="395.772" y="100.983" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">G</text>
+<text x="758.529" y="94.326" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">H</text>
+<text x="389.116" y="457.084" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
+<text x="1287.689" y="457.084" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
+<text x="56.311" y="959.620" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">F</text>
+<text x="459.005" y="1079.429" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">K</text>
+<text x="405.756" y="1342.345" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
+<text x="924.932" y="1345.674" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">M</text>
+<text x="1281.033" y="1342.345" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
+<text x="788.482" y="234.105" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">I</text>
+</svg>

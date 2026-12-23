@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1472 1024" width="1472" height="1024" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1472" height="1024" fill="white"/>
+<path d="M 123.160 812.849 L 1348.840 812.849" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1181.702 812.849 L 1181.702 55.156" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1181.702 55.156 L 245.728 812.849" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
+<path d="M 1159.417 556.570 L 1203.987 556.570" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 1159.417 300.292 L 1203.987 300.292" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<polygon points="905.367,278.007 872.198,218.231 882.922,150.717 916.091,210.492" fill="white" stroke="black" stroke-width="1.729"/>
+<polygon points="905.367,278.007 837.941,239.758 806.950,168.704 874.375,206.952" fill="white" stroke="black" stroke-width="1.729"/>
+<polygon points="905.367,278.007 844.142,281.315 793.973,246.065 855.198,242.756" fill="white" stroke="black" stroke-width="1.729"/>
+<polygon points="700.344,445.145 750.842,488.041 762.742,553.222 712.244,510.326" fill="white" stroke="black" stroke-width="1.729"/>
+<polygon points="700.344,445.145 776.785,458.026 830.209,514.195 753.768,501.314" fill="white" stroke="black" stroke-width="1.729"/>
+<polygon points="700.344,445.145 749.251,408.165 810.555,409.335 761.647,446.315" fill="white" stroke="black" stroke-width="1.729"/>
+<path d="M 281.384 915.360 L 1146.046 915.360" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 245.728 879.704 L 245.728 946.559" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1181.702 879.704 L 1181.702 946.559" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<polygon points="245.728,915.360 259.423,919.195 259.423,911.525" fill="black" stroke="black" stroke-width="0.532"/>
+<polygon points="1181.702,915.360 1168.007,911.525 1168.007,919.195" fill="black" stroke="black" stroke-width="0.532"/>
+<path d="M 1297.584 777.193 L 1297.584 90.812" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1270.842 812.849 L 1324.326 812.849" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<path d="M 1270.842 55.156 L 1324.326 55.156" fill="none" stroke="black" stroke-width="2.261" stroke-linejoin="round"/>
+<polygon points="1297.584,812.849 1301.504,798.849 1293.664,798.849" fill="black" stroke="black" stroke-width="0.532"/>
+<polygon points="1297.584,55.156 1293.664,69.156 1301.504,69.156" fill="black" stroke="black" stroke-width="0.532"/>
+<path d="M 1181.702 797.420 L 1166.273 797.420 L 1166.273 812.849" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="713.715" y="968.844" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">4</text>
+<text x="1342.155" y="434.002" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x</text>
+</svg>

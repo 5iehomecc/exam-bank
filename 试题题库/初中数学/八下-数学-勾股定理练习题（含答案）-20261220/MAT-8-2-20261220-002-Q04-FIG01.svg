@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1376" width="1840" height="1376" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1840" height="1376" fill="white"/>
+<path d="M 317.288 865.042 L 317.288 326.219" fill="none" stroke="#27ae60" stroke-width="3.458" stroke-linejoin="round"/>
+<path d="M 317.288 865.042 L 702.162 865.042" fill="none" stroke="#2e86de" stroke-width="3.458" stroke-linejoin="round"/>
+<path d="M 317.288 326.219 L 702.162 865.042" fill="none" stroke="#e74c3c" stroke-width="3.990" stroke-linejoin="round"/>
+<path d="M 1164.010 865.042 L 1164.010 56.807" fill="none" stroke="#27ae60" stroke-width="3.458" stroke-linejoin="round"/>
+<path d="M 1164.010 865.042 L 1548.883 865.042" fill="none" stroke="#2e86de" stroke-width="3.458" stroke-linejoin="round"/>
+<path d="M 1164.010 56.807 L 1548.883 865.042" fill="none" stroke="#e74c3c" stroke-width="3.990" stroke-linejoin="round"/>
+<path d="M 317.288 857.786 L 324.544 857.786 L 324.544 865.042" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<path d="M 1164.010 852.639 L 1176.413 852.639 L 1176.413 865.042" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
+<text x="291.117" y="595.630" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">8</text>
+<text x="509.725" y="892.753" font-size="19.950" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">d</text>
+<text x="544.363" y="560.992" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x−3</text>
+<text x="1134.759" y="460.925" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">12</text>
+<text x="1356.447" y="892.753" font-size="19.950" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">d</text>
+<text x="1406.480" y="422.437" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x−1</text>
+<text x="933.086" y="1042.084" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">(x−3)² = 8² + d²</text>
+<text x="933.086" y="1134.453" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">(x−1)² = 12² + d²</text>
+<text x="933.086" y="1226.823" font-size="19.950" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">两式相减：4x − 8 = 80</text>
+<text x="933.086" y="1319.193" font-size="21.280" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">x = 22 (cm)</text>
+</svg>
