@@ -1,26 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1568" width="1520" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1520" height="1568" fill="white"/>
-<path d="M 481.443 1086.448 L 1050.756 1086.448" fill="none" stroke="#7f8c8d" stroke-width="2.394" stroke-linejoin="round"/>
-<path d="M 501.776 1086.448 L 469.244 1121.013" fill="none" stroke="#7f8c8d" stroke-width="1.463" stroke-linejoin="round"/>
-<path d="M 588.189 1086.448 L 555.657 1121.013" fill="none" stroke="#7f8c8d" stroke-width="1.463" stroke-linejoin="round"/>
-<path d="M 674.603 1086.448 L 642.071 1121.013" fill="none" stroke="#7f8c8d" stroke-width="1.463" stroke-linejoin="round"/>
-<path d="M 761.017 1086.448 L 728.484 1121.013" fill="none" stroke="#7f8c8d" stroke-width="1.463" stroke-linejoin="round"/>
-<path d="M 847.430 1086.448 L 814.898 1121.013" fill="none" stroke="#7f8c8d" stroke-width="1.463" stroke-linejoin="round"/>
-<path d="M 933.844 1086.448 L 901.312 1121.013" fill="none" stroke="#7f8c8d" stroke-width="1.463" stroke-linejoin="round"/>
-<path d="M 552.607 1086.448 L 552.607 69.817" fill="none" stroke="#7f8c8d" stroke-width="1.862" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<path d="M 552.607 1086.448 L 552.607 659.463" fill="none" stroke="#27ae60" stroke-width="5.320" stroke-linejoin="round"/>
-<path d="M 552.607 1086.448 L 959.260 1086.448" fill="none" stroke="#2e86de" stroke-width="4.788" stroke-linejoin="round"/>
-<path d="M 552.607 659.463 L 959.260 1086.448" fill="none" stroke="#e74c3c" stroke-width="5.054" stroke-linejoin="round"/>
-<path d="M 552.607 1074.025 L 565.030 1074.025 L 565.030 1086.448" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<circle cx="552.607" cy="659.463" r="9.150" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="528.208" y="1112.880" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">O</text>
-<text x="522.108" y="647.263" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">P（折断处）</text>
-<text x="973.492" y="1112.880" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">T</text>
-<text x="513.975" y="872.955" font-size="21.280" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">x</text>
-<text x="755.933" y="1127.113" font-size="18.620" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">4 尺</text>
-<text x="798.632" y="832.290" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">10 − x</text>
-<text x="570.907" y="64.734" font-size="17.290" font-weight="bold" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">原高 10 尺</text>
-<text x="755.933" y="1259.275" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x² + 4² = (10 − x)²</text>
-<text x="755.933" y="1381.270" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x² + 16 = 100 − 20x + x²  →  20x = 84</text>
-<text x="755.933" y="1503.266" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">x = 21/5 = 4.2（尺）</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1556.00 1604.00" width="1520" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1520" height="1568" fill="white" />
+<path d="M 481.443 1086.448 L 1050.756 1086.448" fill="none" stroke="#7f8c8d" stroke-width="3.55" stroke-linejoin="round" />
+<path d="M 501.776 1086.448 L 469.244 1121.013" fill="none" stroke="#7f8c8d" stroke-width="2.79" stroke-linejoin="round" />
+<path d="M 588.189 1086.448 L 555.657 1121.013" fill="none" stroke="#7f8c8d" stroke-width="2.79" stroke-linejoin="round" />
+<path d="M 674.603 1086.448 L 642.071 1121.013" fill="none" stroke="#7f8c8d" stroke-width="2.79" stroke-linejoin="round" />
+<path d="M 761.017 1086.448 L 728.484 1121.013" fill="none" stroke="#7f8c8d" stroke-width="2.79" stroke-linejoin="round" />
+<path d="M 847.430 1086.448 L 814.898 1121.013" fill="none" stroke="#7f8c8d" stroke-width="2.79" stroke-linejoin="round" />
+<path d="M 933.844 1086.448 L 901.312 1121.013" fill="none" stroke="#7f8c8d" stroke-width="2.79" stroke-linejoin="round" />
+<path d="M 552.607 1086.448 L 552.607 69.817" fill="none" stroke="#7f8c8d" stroke-width="4.31" stroke-dasharray="15.20 10.13" stroke-linejoin="round" />
+<path d="M 552.607 1086.448 L 552.607 659.463" fill="none" stroke="#358B5B" stroke-width="3.55" stroke-linejoin="round" />
+<path d="M 552.607 1086.448 L 959.260 1086.448" fill="none" stroke="#3882BB" stroke-width="3.55" stroke-linejoin="round" />
+<path d="M 552.607 659.463 L 959.260 1086.448" fill="none" stroke="#CF4D5D" stroke-width="3.55" stroke-linejoin="round" />
+<path d="M 552.607 1062.381 L 576.674 1062.381 L 576.674 1086.448" fill="none" stroke="#1A1A1A" stroke-width="2.79" stroke-linejoin="round" />
+<circle cx="552.607" cy="659.463" r="9.150" stroke="#1A1A1A" stroke-width="4.31" fill="#1A1A1A" />
+<text x="528.208" y="1112.880" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">O</text>
+<text x="522.108" y="647.263" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">P（折断处）</text>
+<text x="973.492" y="1112.880" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">T</text>
+<text x="513.975" y="872.955" font-size="32.43" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">x</text>
+<text x="755.933" y="1127.113" font-size="32.43" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">4 尺</text>
+<text x="798.632" y="832.290" font-size="32.43" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">10 − x</text>
+<text x="570.907" y="64.734" font-size="30.40" font-weight="normal" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">原高 10 尺</text>
+<text x="755.933" y="1259.275" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">x² + 4² = (10 − x)²</text>
+<text x="755.933" y="1381.270" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">x² + 16 = 100 − 20x + x²  →  20x = 84</text>
+<text x="755.933" y="1503.266" font-size="32.43" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">x = 21/5 = 4.2（尺）</text>
 </svg>

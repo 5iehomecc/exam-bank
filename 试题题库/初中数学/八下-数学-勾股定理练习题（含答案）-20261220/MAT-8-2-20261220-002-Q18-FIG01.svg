@@ -1,32 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1568" width="1840" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1840" height="1568" fill="white"/>
-<polygon points="930.481,86.995 231.729,785.747 1629.234,785.747" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
-<path d="M 930.481 86.995 L 231.729 785.747" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 930.481 86.995 L 1629.234 785.747" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 231.729 785.747 L 1629.234 785.747" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 231.729 785.747 L 1192.513 785.747" fill="none" stroke="#2e86de" stroke-width="4.788" stroke-linejoin="round"/>
-<path d="M 1192.513 785.747 L 1629.234 785.747" fill="none" stroke="#27ae60" stroke-width="4.788" stroke-linejoin="round"/>
-<path d="M 930.481 86.995 L 930.481 785.747" fill="none" stroke="#27ae60" stroke-width="3.458" stroke-dasharray="6 3" stroke-linejoin="round"/>
-<path d="M 930.481 86.995 L 1192.513 785.747" fill="none" stroke="#e74c3c" stroke-width="4.256" stroke-linejoin="round"/>
-<path d="M 920.530 96.946 L 930.481 106.898 L 940.433 96.946" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 930.481 773.329 L 942.899 773.329 L 942.899 785.747" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<circle cx="930.481" cy="86.995" r="14.848" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="231.729" cy="785.747" r="14.848" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1629.234" cy="785.747" r="14.848" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1192.513" cy="785.747" r="14.848" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="930.481" cy="785.747" r="14.848" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="888.556" y="66.032" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="186.310" y="827.672" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="1653.690" y="827.672" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="1213.476" y="761.291" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
-<text x="881.569" y="834.660" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
-<text x="871.087" y="436.371" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AE = h</text>
-<text x="581.105" y="855.622" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">BE = h</text>
-<text x="1416.114" y="859.116" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">CE = h</text>
-<text x="1061.497" y="701.897" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">DE = d</text>
-<text x="694.652" y="733.340" font-size="15.960" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">BD = h + d</text>
-<text x="1410.873" y="733.340" font-size="15.960" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">CD = h − d</text>
-<text x="930.481" y="1082.717" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">BD² + CD² = (h+d)² + (h−d)² = 2h² + 2d²</text>
-<text x="930.481" y="1292.342" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AD² = AE² + DE² = h² + d²</text>
-<text x="930.481" y="1501.968" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">∴ BD² + CD² = 2AD²</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1876.00 1604.00" width="1840" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1840" height="1568" fill="white" />
+<polygon points="930.481,86.995 231.729,785.747 1629.234,785.747" fill="#D7E8F88C" stroke="none" stroke-width="3.68" />
+<path d="M 930.481 86.995 L 231.729 785.747" fill="none" stroke="#1A1A1A" stroke-width="4.29" stroke-linejoin="round" />
+<path d="M 930.481 86.995 L 1629.234 785.747" fill="none" stroke="#1A1A1A" stroke-width="4.29" stroke-linejoin="round" />
+<path d="M 231.729 785.747 L 1629.234 785.747" fill="none" stroke="#1A1A1A" stroke-width="4.29" stroke-linejoin="round" />
+<path d="M 231.729 785.747 L 1192.513 785.747" fill="none" stroke="#3882BB" stroke-width="4.29" stroke-linejoin="round" />
+<path d="M 1192.513 785.747 L 1629.234 785.747" fill="none" stroke="#358B5B" stroke-width="4.29" stroke-linejoin="round" />
+<path d="M 930.481 86.995 L 930.481 785.747" fill="none" stroke="#358B5B" stroke-width="5.21" stroke-dasharray="18.40 12.27" stroke-linejoin="round" />
+<path d="M 930.481 86.995 L 1192.513 785.747" fill="none" stroke="#CF4D5D" stroke-width="4.29" stroke-linejoin="round" />
+<path d="M 909.882 107.594 L 930.481 128.196 L 951.081 107.595" fill="none" stroke="#1A1A1A" stroke-width="3.37" stroke-linejoin="round" />
+<path d="M 930.481 756.614 L 959.614 756.614 L 959.614 785.747" fill="none" stroke="#1A1A1A" stroke-width="3.37" stroke-linejoin="round" />
+<circle cx="930.481" cy="86.995" r="14.848" stroke="#1A1A1A" stroke-width="5.21" fill="#1A1A1A" />
+<circle cx="231.729" cy="785.747" r="14.848" stroke="#1A1A1A" stroke-width="5.21" fill="#1A1A1A" />
+<circle cx="1629.234" cy="785.747" r="14.848" stroke="#1A1A1A" stroke-width="5.21" fill="#1A1A1A" />
+<circle cx="1192.513" cy="785.747" r="14.848" stroke="#1A1A1A" stroke-width="5.21" fill="#1A1A1A" />
+<circle cx="930.481" cy="785.747" r="14.848" stroke="#1A1A1A" stroke-width="5.21" fill="#1A1A1A" />
+<text x="888.556" y="66.032" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">A</text>
+<text x="186.310" y="827.672" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">B</text>
+<text x="1653.690" y="827.672" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">C</text>
+<text x="1213.476" y="761.291" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">D</text>
+<text x="881.569" y="834.660" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">E</text>
+<text x="871.087" y="436.371" font-size="39.25" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.42">AE = h</text>
+<text x="581.105" y="855.622" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">BE = h</text>
+<text x="1416.114" y="859.116" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">CE = h</text>
+<text x="1061.497" y="701.897" font-size="39.25" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.42">DE = d</text>
+<text x="694.652" y="733.340" font-size="39.25" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.42">BD = h + d</text>
+<text x="1410.873" y="733.340" font-size="39.25" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.42">CD = h − d</text>
+<text x="930.481" y="1082.717" font-size="41.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.94">BD² + CD² = (h+d)² + (h−d)² = 2h² + 2d²</text>
+<text x="930.481" y="1292.342" font-size="39.25" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.42">AD² = AE² + DE² = h² + d²</text>
+<text x="930.481" y="1501.968" font-size="39.25" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.42">∴ BD² + CD² = 2AD²</text>
 </svg>

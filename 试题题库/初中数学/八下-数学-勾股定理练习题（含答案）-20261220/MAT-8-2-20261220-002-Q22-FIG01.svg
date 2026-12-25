@@ -1,42 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2320 1536" width="2320" height="1536" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="2320" height="1536" fill="white"/>
-<polygon points="1082.130,180.083 199.606,751.128 1653.175,1062.607" fill="#fadbd8" stroke="none" stroke-width="1.596"/>
-<polygon points="199.606,751.128 1082.130,1062.607 1653.175,1062.607" fill="#fef9e7" stroke="none" stroke-width="1.596"/>
-<path d="M 1082.130 180.083 L 199.606 751.128" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 199.606 751.128 L 1082.130 1062.607" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 1082.130 1062.607 L 1653.175 1062.607" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 1653.175 1062.607 L 1082.130 180.083" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 1082.130 180.083 L 1082.130 1062.607" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 199.606 751.128 L 1082.130 751.128" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 199.606 751.128 L 1653.175 1062.607" fill="none" stroke="#8e44ad" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 199.606 751.128 L 199.606 1062.607" fill="none" stroke="#7f8c8d" stroke-width="2.394" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<path d="M 1082.130 1062.607 L 199.606 1062.607" fill="none" stroke="#7f8c8d" stroke-width="2.128" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<path d="M 1072.956 186.019 L 1078.892 195.193 L 1088.066 189.257" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 1082.130 1052.363 L 1092.374 1052.363 L 1092.374 1062.607" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 199.606 1053.046 L 209.167 1053.046 L 209.167 1062.607" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<circle cx="1082.130" cy="180.083" r="22.063" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1653.175" cy="1062.607" r="22.063" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1082.130" cy="1062.607" r="22.063" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="199.606" cy="751.128" r="22.063" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1082.130" cy="751.128" r="22.063" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="199.606" cy="1062.607" r="22.063" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="1019.834" y="148.935" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="1689.514" y="1124.903" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="1019.834" y="1124.903" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="121.736" y="730.363" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
-<text x="1118.469" y="735.554" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
-<text x="137.310" y="1124.903" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">F</text>
-<text x="1367.653" y="1166.434" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">a</text>
-<text x="921.199" y="621.345" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">b</text>
-<text x="1450.714" y="556.454" font-size="18.620" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">c</text>
-<text x="575.977" y="400.714" font-size="18.620" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">c</text>
-<text x="95.780" y="906.868" font-size="15.960" font-weight="bold" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">b−a</text>
-<text x="757.673" y="548.667" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">½c²</text>
-<text x="965.326" y="953.590" font-size="15.960" font-weight="bold" fill="#9a7d0a" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">½a(b−a)</text>
-<text x="2224.220" y="206.040" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">分割一（沿 AC）：</text>
-<text x="2224.220" y="387.736" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">S = ½b² + ½ab</text>
-<text x="2224.220" y="660.280" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">分割二（沿 DB）：</text>
-<text x="2224.220" y="841.976" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">S = ½c² + ½a(b−a)</text>
-<text x="2224.220" y="1127.499" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">½b² + ½ab = ½c² + ½a(b−a)</text>
-<text x="2224.220" y="1387.065" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">消去 ½ab：a² + b² = c²</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 2638.67 1572.00" width="2320" height="1536" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2320" height="1536" fill="white" />
+<polygon points="1082.130,180.083 199.606,751.128 1653.175,1062.607" fill="#fadbd8" stroke="none" stroke-width="4.64" />
+<polygon points="199.606,751.128 1082.130,1062.607 1653.175,1062.607" fill="#fef9e7" stroke="none" stroke-width="4.64" />
+<path d="M 1082.130 180.083 L 199.606 751.128" fill="none" stroke="#1A1A1A" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 199.606 751.128 L 1082.130 1062.607" fill="none" stroke="#1A1A1A" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 1082.130 1062.607 L 1653.175 1062.607" fill="none" stroke="#1A1A1A" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 1653.175 1062.607 L 1082.130 180.083" fill="none" stroke="#1A1A1A" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 1082.130 180.083 L 1082.130 1062.607" fill="none" stroke="#1A1A1A" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 199.606 751.128 L 1082.130 751.128" fill="none" stroke="#1A1A1A" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 199.606 751.128 L 1653.175 1062.607" fill="none" stroke="#A488C9" stroke-width="5.41" stroke-linejoin="round" />
+<path d="M 199.606 751.128 L 199.606 1062.607" fill="none" stroke="#7f8c8d" stroke-width="6.57" stroke-dasharray="23.20 15.47" stroke-linejoin="round" />
+<path d="M 1082.130 1062.607 L 199.606 1062.607" fill="none" stroke="#7f8c8d" stroke-width="6.57" stroke-dasharray="23.20 15.47" stroke-linejoin="round" />
+<path d="M 1051.290 200.038 L 1071.245 230.879 L 1102.085 210.923" fill="none" stroke="#1A1A1A" stroke-width="4.25" stroke-linejoin="round" />
+<path d="M 1082.130 1025.874 L 1118.863 1025.874 L 1118.863 1062.607" fill="none" stroke="#1A1A1A" stroke-width="4.25" stroke-linejoin="round" />
+<path d="M 199.606 1025.874 L 236.339 1025.874 L 236.339 1062.607" fill="none" stroke="#1A1A1A" stroke-width="4.25" stroke-linejoin="round" />
+<circle cx="1082.130" cy="180.083" r="22.063" stroke="#1A1A1A" stroke-width="6.57" fill="#1A1A1A" />
+<circle cx="1653.175" cy="1062.607" r="22.063" stroke="#1A1A1A" stroke-width="6.57" fill="#1A1A1A" />
+<circle cx="1082.130" cy="1062.607" r="22.063" stroke="#1A1A1A" stroke-width="6.57" fill="#1A1A1A" />
+<circle cx="199.606" cy="751.128" r="22.063" stroke="#1A1A1A" stroke-width="6.57" fill="#1A1A1A" />
+<circle cx="1082.130" cy="751.128" r="22.063" stroke="#1A1A1A" stroke-width="6.57" fill="#1A1A1A" />
+<circle cx="199.606" cy="1062.607" r="22.063" stroke="#1A1A1A" stroke-width="6.57" fill="#1A1A1A" />
+<text x="1019.834" y="148.935" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">A</text>
+<text x="1689.514" y="1124.903" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">B</text>
+<text x="1019.834" y="1124.903" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">C</text>
+<text x="121.736" y="730.363" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">D</text>
+<text x="1118.469" y="735.554" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">E</text>
+<text x="137.310" y="1124.903" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">F</text>
+<text x="1367.653" y="1166.434" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">a</text>
+<text x="921.199" y="621.345" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">b</text>
+<text x="1450.714" y="556.454" font-size="46.40" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.14">c</text>
+<text x="575.977" y="400.714" font-size="46.40" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.14">c</text>
+<text x="95.780" y="906.868" font-size="46.40" font-weight="normal" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.14">b−a</text>
+<text x="757.673" y="548.667" font-size="49.49" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.88">½c²</text>
+<text x="965.326" y="953.590" font-size="46.40" font-weight="normal" fill="#9a7d0a" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.14">½a(b−a)</text>
+<text x="2224.220" y="206.040" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">分割一（沿 AC）：</text>
+<text x="2224.220" y="387.736" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">S = ½b² + ½ab</text>
+<text x="2224.220" y="660.280" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">分割二（沿 DB）：</text>
+<text x="2224.220" y="841.976" font-size="49.49" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.88">S = ½c² + ½a(b−a)</text>
+<text x="2224.220" y="1127.499" font-size="52.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.53">½b² + ½ab = ½c² + ½a(b−a)</text>
+<text x="2224.220" y="1387.065" font-size="49.49" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.88">消去 ½ab：a² + b² = c²</text>
 </svg>

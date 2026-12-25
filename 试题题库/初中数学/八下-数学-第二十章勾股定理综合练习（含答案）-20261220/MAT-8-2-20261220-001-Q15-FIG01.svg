@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1696 1056" width="1696" height="1056" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1696" height="1056" fill="white"/>
-<polygon points="342.980,851.630 1386.949,851.630 1386.949,68.654 342.980,68.654" fill="#d7e6f8" stroke="#5b7fb0" stroke-width="1.862"/>
-<path d="M 473.476 851.630 L 473.476 68.654" fill="none" stroke="#9bb4d0" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 864.964 851.630 L 864.964 68.654" fill="none" stroke="#9bb4d0" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 995.461 851.630 L 995.461 68.654" fill="none" stroke="#9bb4d0" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 357.928 851.630 L 357.928 836.682 L 342.980 836.682" fill="none" stroke="#595959" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 342.980 851.630 L 1386.949 68.654" fill="none" stroke="#e74c3c" stroke-width="5.852" stroke-linejoin="round"/>
-<text x="847.739" y="437.175" font-size="18.620" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AB=10</text>
-<text x="319.491" y="875.119" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="1407.828" y="50.385" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="864.964" y="916.878" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">8 = 2(1+3)</text>
-<text x="288.172" y="460.142" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">6</text>
-<text x="864.964" y="1005.615" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">n 圈：水平 8n，AB=√((8n)²+6²)=2√(9+16n²)</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1732.00 1092.00" width="1696" height="1056" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1696" height="1056" fill="white" />
+<polygon points="342.980,851.630 1386.949,851.630 1386.949,68.654 342.980,68.654" fill="#D7E8F88C" stroke="#5B7FB0" stroke-width="3.39" />
+<path d="M 473.476 851.630 L 473.476 68.654" fill="none" stroke="#9bb4d0" stroke-width="3.11" stroke-linejoin="round" />
+<path d="M 864.964 851.630 L 864.964 68.654" fill="none" stroke="#9bb4d0" stroke-width="3.11" stroke-linejoin="round" />
+<path d="M 995.461 851.630 L 995.461 68.654" fill="none" stroke="#9bb4d0" stroke-width="3.11" stroke-linejoin="round" />
+<path d="M 369.833 851.630 L 369.833 824.777 L 342.980 824.777" fill="none" stroke="#1A1A1A" stroke-width="3.11" stroke-linejoin="round" />
+<path d="M 342.980 851.630 L 1386.949 68.654" fill="none" stroke="#CF4D5D" stroke-width="3.96" stroke-linejoin="round" />
+<text x="847.739" y="437.175" font-size="36.18" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.68">AB=10</text>
+<text x="319.491" y="875.119" font-size="38.16" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.16">A</text>
+<text x="1407.828" y="50.385" font-size="38.16" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.16">B</text>
+<text x="864.964" y="916.878" font-size="38.16" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.16">8 = 2(1+3)</text>
+<text x="288.172" y="460.142" font-size="38.16" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.16">6</text>
+<text x="864.964" y="1005.615" font-size="38.16" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.16">n 圈：水平 8n，AB=√((8n)²+6²)=2√(9+16n²)</text>
 </svg>

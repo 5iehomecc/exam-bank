@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2528 1408" width="2528" height="1408" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="2528" height="1408" fill="white"/>
-<path d="M 835.678 952.303 L 835.678 455.697" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 835.678 952.303 L 1208.132 952.303" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 835.678 455.697 L 1208.132 952.303" fill="none" stroke="black" stroke-width="3.192" stroke-linejoin="round"/>
-<polygon points="835.678,952.303 835.678,455.697 339.073,455.697 339.073,952.303" fill="#d7e6f8" stroke="#2e86de" stroke-width="2.660"/>
-<polygon points="835.678,952.303 1208.132,952.303 1208.132,1324.757 835.678,1324.757" fill="#d5f5e3" stroke="#27ae60" stroke-width="2.660"/>
-<polygon points="835.678,455.697 1208.132,952.303 1704.737,579.849 1332.283,83.243" fill="#fef9e7" stroke="#8e44ad" stroke-width="2.660"/>
-<path d="M 835.678 935.829 L 852.152 935.829 L 852.152 952.303" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<text x="587.375" y="704.000" font-size="19.950" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">S1 = 16</text>
-<text x="1021.905" y="1138.530" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">S2 = 9</text>
-<text x="1369.529" y="505.358" font-size="19.950" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">S3 = 25</text>
-<text x="798.433" y="424.660" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">A</text>
-<text x="1220.547" y="987.065" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">B</text>
-<text x="798.433" y="989.548" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">C</text>
-<text x="2188.927" y="170.149" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">图①（0 次操作）：</text>
-<text x="2188.927" y="281.886" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">S1 + S2 + S3 = 16 + 9 + 25 = 50 = 2S3</text>
-<text x="2188.927" y="418.452" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">每操作 1 次，新增 S1 + S2 = S3 = 25</text>
-<text x="2188.927" y="555.018" font-size="19.950" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">n 次操作后总面积 = (2 + n) S3</text>
-<text x="2188.927" y="691.585" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">50 → 75 → 100 → … → 300</text>
-<text x="2188.927" y="840.566" font-size="21.280" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">n = 10：(2 + 10) × 25 = 12 × 25 = 300</text>
-<text x="2188.927" y="989.548" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">故选 D</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 2835.25 1444.00" width="2528" height="1408" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2528" height="1408" fill="white" />
+<path d="M 835.678 952.303 L 835.678 455.697" fill="none" stroke="#1A1A1A" stroke-width="5.90" stroke-linejoin="round" />
+<path d="M 835.678 952.303 L 1208.132 952.303" fill="none" stroke="#1A1A1A" stroke-width="5.90" stroke-linejoin="round" />
+<path d="M 835.678 455.697 L 1208.132 952.303" fill="none" stroke="#1A1A1A" stroke-width="5.90" stroke-linejoin="round" />
+<polygon points="835.678,952.303 835.678,455.697 339.073,455.697 339.073,952.303" fill="#D7E8F88C" stroke="#3882BB" stroke-width="5.06" />
+<polygon points="835.678,952.303 1208.132,952.303 1208.132,1324.757 835.678,1324.757" fill="#d5f5e3" stroke="#358B5B" stroke-width="5.06" />
+<polygon points="835.678,455.697 1208.132,952.303 1704.737,579.849 1332.283,83.243" fill="#fef9e7" stroke="#A488C9" stroke-width="5.06" />
+<path d="M 835.678 912.276 L 875.705 912.276 L 875.705 952.303" fill="none" stroke="#1A1A1A" stroke-width="4.63" stroke-linejoin="round" />
+<text x="587.375" y="704.000" font-size="53.93" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.94">S1 = 16</text>
+<text x="1021.905" y="1138.530" font-size="53.93" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.94">S2 = 9</text>
+<text x="1369.529" y="505.358" font-size="50.56" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.13">S3 = 25</text>
+<text x="798.433" y="424.660" font-size="56.88" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="13.65">A</text>
+<text x="1220.547" y="987.065" font-size="56.88" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="13.65">B</text>
+<text x="798.433" y="989.548" font-size="56.88" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="13.65">C</text>
+<text x="2188.927" y="170.149" font-size="56.88" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="13.65">图①（0 次操作）：</text>
+<text x="2188.927" y="281.886" font-size="56.88" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="13.65">S1 + S2 + S3 = 16 + 9 + 25 = 50 = 2S3</text>
+<text x="2188.927" y="418.452" font-size="53.93" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.94">每操作 1 次，新增 S1 + S2 = S3 = 25</text>
+<text x="2188.927" y="555.018" font-size="50.56" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.13">n 次操作后总面积 = (2 + n) S3</text>
+<text x="2188.927" y="691.585" font-size="53.93" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.94">50 → 75 → 100 → … → 300</text>
+<text x="2188.927" y="840.566" font-size="53.93" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.94">n = 10：(2 + 10) × 25 = 12 × 25 = 300</text>
+<text x="2188.927" y="989.548" font-size="53.93" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.94">故选 D</text>
 </svg>

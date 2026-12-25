@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1088" width="1440" height="1088" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1440" height="1088" fill="white"/>
-<polygon points="207.800,94.798 207.800,916.509 1303.415,916.509" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
-<path d="M 207.800 94.798 L 207.800 916.509" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 207.800 916.509 L 1303.415 916.509" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 207.800 94.798 L 1303.415 916.509" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 207.800 94.798 L 618.656 916.509" fill="none" stroke="#8e44ad" stroke-width="2.261" stroke-dasharray="9 6" stroke-linejoin="round"/>
-<path d="M 207.800 901.283 L 223.026 901.283 L 223.026 916.509" fill="none" stroke="#595959" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 856.033 600.005 L 843.853 590.870 L 852.988 578.689" fill="none" stroke="#595959" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 618.656 916.509 L 865.169 587.825" fill="none" stroke="#27ae60" stroke-width="5.054" stroke-linejoin="round"/>
-<path d="M 207.800 94.798 L 865.169 587.825" fill="none" stroke="#e74c3c" stroke-width="5.054" stroke-linejoin="round"/>
-<path d="M 865.169 587.825 L 1303.415 916.509" fill="none" stroke="#2e86de" stroke-width="5.054" stroke-linejoin="round"/>
-<text x="791.763" y="457.446" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AC=5</text>
-<text x="790.119" y="788.322" font-size="15.960" font-weight="normal" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">BE=B′E=3/2</text>
-<text x="158.498" y="56.452" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="153.019" y="960.334" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="1347.239" y="960.334" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="618.656" y="993.202" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
-<text x="919.950" y="549.478" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B′</text>
-<text x="92.761" y="505.653" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AB=3</text>
-<text x="755.607" y="1031.548" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">BC=4</text>
-<text x="522.789" y="409.787" font-size="15.960" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AB′=3</text>
-<text x="1097.987" y="719.298" font-size="15.960" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">B′C=2</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1476.00 1124.00" width="1440" height="1088" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1440" height="1088" fill="white" />
+<polygon points="207.800,94.798 207.800,916.509 1303.415,916.509" fill="#D7E8F88C" stroke="none" stroke-width="2.88" />
+<path d="M 207.800 94.798 L 207.800 916.509" fill="none" stroke="#1A1A1A" stroke-width="3.36" stroke-linejoin="round" />
+<path d="M 207.800 916.509 L 1303.415 916.509" fill="none" stroke="#1A1A1A" stroke-width="3.36" stroke-linejoin="round" />
+<path d="M 207.800 94.798 L 1303.415 916.509" fill="none" stroke="#1A1A1A" stroke-width="3.36" stroke-linejoin="round" />
+<path d="M 207.800 94.798 L 618.656 916.509" fill="none" stroke="#A488C9" stroke-width="4.08" stroke-dasharray="14.40 9.60" stroke-linejoin="round" />
+<path d="M 207.800 893.709 L 230.600 893.709 L 230.600 916.509" fill="none" stroke="#1A1A1A" stroke-width="2.64" stroke-linejoin="round" />
+<path d="M 851.489 606.065 L 833.249 592.385 L 846.928 574.144" fill="none" stroke="#1A1A1A" stroke-width="2.64" stroke-linejoin="round" />
+<path d="M 618.656 916.509 L 865.169 587.825" fill="none" stroke="#358B5B" stroke-width="3.36" stroke-linejoin="round" />
+<path d="M 207.800 94.798 L 865.169 587.825" fill="none" stroke="#CF4D5D" stroke-width="3.36" stroke-linejoin="round" />
+<path d="M 865.169 587.825 L 1303.415 916.509" fill="none" stroke="#3882BB" stroke-width="3.36" stroke-linejoin="round" />
+<text x="791.763" y="457.446" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">AC=5</text>
+<text x="790.119" y="788.322" font-size="30.72" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.37">BE=B′E=3/2</text>
+<text x="158.498" y="56.452" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">A</text>
+<text x="153.019" y="960.334" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">B</text>
+<text x="1347.239" y="960.334" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">C</text>
+<text x="618.656" y="993.202" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">E</text>
+<text x="919.950" y="549.478" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">B′</text>
+<text x="92.761" y="505.653" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">AB=3</text>
+<text x="755.607" y="1031.548" font-size="32.40" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">BC=4</text>
+<text x="522.789" y="409.787" font-size="30.72" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.37">AB′=3</text>
+<text x="1097.987" y="719.298" font-size="30.72" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.37">B′C=2</text>
 </svg>

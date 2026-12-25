@@ -1,44 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2368 1728" width="2368" height="1728" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="2368" height="1728" fill="white"/>
-<polygon points="609.754,128.487 1025.122,1227.447 609.754,1227.447" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
-<path d="M 609.754 128.487 L 1025.122 1227.447" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 609.754 128.487 L 609.754 1227.447" fill="none" stroke="#27ae60" stroke-width="3.990" stroke-linejoin="round"/>
-<path d="M 609.754 1227.447 L 1025.122 1227.447" fill="none" stroke="#2e86de" stroke-width="4.256" stroke-linejoin="round"/>
-<path d="M 609.754 1227.447 L 817.438 677.967" fill="none" stroke="#e74c3c" stroke-width="4.256" stroke-linejoin="round"/>
-<polygon points="1371.262,987.634 1786.630,1227.447 1371.262,1227.447" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
-<path d="M 1371.262 987.634 L 1786.630 1227.447" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 1371.262 987.634 L 1371.262 1227.447" fill="none" stroke="#27ae60" stroke-width="3.990" stroke-linejoin="round"/>
-<path d="M 1371.262 1227.447 L 1786.630 1227.447" fill="none" stroke="#2e86de" stroke-width="4.256" stroke-linejoin="round"/>
-<path d="M 1371.262 1227.447 L 1578.946 1107.541" fill="none" stroke="#e74c3c" stroke-width="4.256" stroke-linejoin="round"/>
-<path d="M 609.754 1216.356 L 620.845 1216.356 L 620.845 1227.447" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<path d="M 1371.262 1216.177 L 1382.532 1216.177 L 1382.532 1227.447" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<circle cx="609.754" cy="128.487" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1025.122" cy="1227.447" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="609.754" cy="1227.447" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="817.438" cy="677.967" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1371.262" cy="987.634" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1786.630" cy="1227.447" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1371.262" cy="1227.447" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1578.946" cy="1107.541" r="5.884" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="593.139" y="120.179" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="1034.814" y="1244.062" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="593.139" y="1244.062" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="828.514" y="672.429" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
-<text x="817.438" y="71.339" font-size="18.620" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">情况一：面积 18√7</text>
-<text x="817.438" y="1256.523" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BC = 6</text>
-<text x="571.678" y="677.967" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AC = 6√7</text>
-<text x="917.818" y="441.709" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AB = 12√2</text>
-<text x="703.212" y="943.612" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">CD = BD = 6√2</text>
-<text x="1354.647" y="979.327" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="1796.322" y="1244.062" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="1354.647" y="1244.062" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="1590.022" y="1102.002" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
-<text x="1578.946" y="926.305" font-size="18.620" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">情况二：面积 6√3</text>
-<text x="1578.946" y="1256.523" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BC = 6</text>
-<text x="1333.186" y="1107.541" font-size="17.290" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AC = 2√3</text>
-<text x="1693.172" y="1033.609" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AB = 4√3</text>
-<text x="1464.720" y="1161.680" font-size="15.960" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">CD = BD = 2√3</text>
-<text x="1198.192" y="1462.822" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">情况一：CD² + BD² = 4BC² → 2x² = 144 → x = 6√2，S = ½·6·6√7 = 18√7</text>
-<text x="1198.192" y="1559.741" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">情况二：CD² + BC² = 4BD² → x² + 36 = 4x² → x = 2√3，S = ½·6·2√3 = 6√3</text>
-<text x="1198.192" y="1656.661" font-size="17.290" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">斜边中线 CD = AD = BD = ½AB，常态条件需分类讨论</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 2404.00 1764.00" width="2368" height="1728" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2368" height="1728" fill="white" />
+<polygon points="609.754,128.487 1025.122,1227.447 609.754,1227.447" fill="#D7E8F88C" stroke="none" stroke-width="4.74" />
+<path d="M 609.754 128.487 L 1025.122 1227.447" fill="none" stroke="#1A1A1A" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 609.754 128.487 L 609.754 1227.447" fill="none" stroke="#358B5B" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 609.754 1227.447 L 1025.122 1227.447" fill="none" stroke="#3882BB" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 609.754 1227.447 L 817.438 677.967" fill="none" stroke="#CF4D5D" stroke-width="5.53" stroke-linejoin="round" />
+<polygon points="1371.262,987.634 1786.630,1227.447 1371.262,1227.447" fill="#D7E8F88C" stroke="none" stroke-width="4.74" />
+<path d="M 1371.262 987.634 L 1786.630 1227.447" fill="none" stroke="#1A1A1A" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 1371.262 987.634 L 1371.262 1227.447" fill="none" stroke="#358B5B" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 1371.262 1227.447 L 1786.630 1227.447" fill="none" stroke="#3882BB" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 1371.262 1227.447 L 1578.946 1107.541" fill="none" stroke="#CF4D5D" stroke-width="5.53" stroke-linejoin="round" />
+<path d="M 609.754 1189.954 L 647.247 1189.954 L 647.247 1227.447" fill="none" stroke="#1A1A1A" stroke-width="4.34" stroke-linejoin="round" />
+<path d="M 1371.262 1189.954 L 1408.755 1189.954 L 1408.755 1227.447" fill="none" stroke="#1A1A1A" stroke-width="4.34" stroke-linejoin="round" />
+<circle cx="609.754" cy="128.487" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="1025.122" cy="1227.447" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="609.754" cy="1227.447" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="817.438" cy="677.967" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="1371.262" cy="987.634" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="1786.630" cy="1227.447" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="1371.262" cy="1227.447" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<circle cx="1578.946" cy="1107.541" r="5.884" stroke="#1A1A1A" stroke-width="6.71" fill="#1A1A1A" />
+<text x="593.139" y="120.179" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">A</text>
+<text x="1034.814" y="1244.062" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">B</text>
+<text x="593.139" y="1244.062" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">C</text>
+<text x="828.514" y="672.429" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">D</text>
+<text x="817.438" y="71.339" font-size="50.52" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">情况一：面积 18√7</text>
+<text x="817.438" y="1256.523" font-size="50.52" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">BC = 6</text>
+<text x="571.678" y="677.967" font-size="50.52" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">AC = 6√7</text>
+<text x="917.818" y="441.709" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">AB = 12√2</text>
+<text x="703.212" y="943.612" font-size="50.52" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">CD = BD = 6√2</text>
+<text x="1354.647" y="979.327" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">A</text>
+<text x="1796.322" y="1244.062" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">B</text>
+<text x="1354.647" y="1244.062" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">C</text>
+<text x="1590.022" y="1102.002" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">D</text>
+<text x="1578.946" y="926.305" font-size="50.52" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">情况二：面积 6√3</text>
+<text x="1578.946" y="1256.523" font-size="50.52" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">BC = 6</text>
+<text x="1333.186" y="1107.541" font-size="50.52" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">AC = 2√3</text>
+<text x="1693.172" y="1033.609" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">AB = 4√3</text>
+<text x="1464.720" y="1161.680" font-size="50.52" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.12">CD = BD = 2√3</text>
+<text x="1198.192" y="1462.822" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">情况一：CD² + BD² = 4BC² → 2x² = 144 → x = 6√2，S = ½·6·6√7 = 18√7</text>
+<text x="1198.192" y="1559.741" font-size="53.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="12.79">情况二：CD² + BC² = 4BD² → x² + 36 = 4x² → x = 2√3，S = ½·6·2√3 = 6√3</text>
+<text x="1198.192" y="1656.661" font-size="47.36" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="11.37">斜边中线 CD = AD = BD = ½AB，常态条件需分类讨论</text>
 </svg>

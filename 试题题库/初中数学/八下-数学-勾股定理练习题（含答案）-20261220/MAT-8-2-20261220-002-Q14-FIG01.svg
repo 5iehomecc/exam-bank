@@ -1,20 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1568" width="1520" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1520" height="1568" fill="white"/>
-<path d="M 433.222 775.120 L 433.222 597.524" fill="none" stroke="#27ae60" stroke-width="3.990" stroke-linejoin="round"/>
-<path d="M 433.222 775.120 L 966.012 775.120" fill="none" stroke="#2e86de" stroke-width="3.990" stroke-linejoin="round"/>
-<path d="M 433.222 597.524 L 966.012 775.120" fill="none" stroke="#e74c3c" stroke-width="4.522" stroke-linejoin="round"/>
-<polygon points="433.222,597.524 966.012,775.120 1143.609,242.331 610.819,64.734" fill="#fef9e7" stroke="#8e44ad" stroke-width="2.926"/>
-<polygon points="433.222,775.120 433.222,597.524 966.012,775.120" fill="#d7e6f8" stroke="none" stroke-width="1.596"/>
-<path d="M 433.222 767.479 L 440.864 767.479 L 440.864 775.120" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<text x="390.599" y="817.743" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="390.599" y="579.764" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="990.876" y="817.743" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="376.391" y="686.322" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">1</text>
-<text x="699.617" y="835.503" font-size="19.950" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">3</text>
-<text x="642.786" y="725.393" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">√10</text>
-<text x="788.415" y="411.047" font-size="18.620" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">大正方形</text>
-<text x="788.415" y="499.846" font-size="18.620" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">面积 = 10</text>
-<text x="788.415" y="1077.034" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">10 个单位小正方形 → 总面积 10</text>
-<text x="788.415" y="1290.150" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">剪拼面积守恒：大正方形面积 = 10</text>
-<text x="788.415" y="1503.266" font-size="19.950" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">边长 = √10 = √(1² + 3²)</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1556.00 1604.00" width="1520" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1520" height="1568" fill="white" />
+<path d="M 433.222 775.120 L 433.222 597.524" fill="none" stroke="#358B5B" stroke-width="3.55" stroke-linejoin="round" />
+<path d="M 433.222 775.120 L 966.012 775.120" fill="none" stroke="#3882BB" stroke-width="3.55" stroke-linejoin="round" />
+<path d="M 433.222 597.524 L 966.012 775.120" fill="none" stroke="#CF4D5D" stroke-width="3.55" stroke-linejoin="round" />
+<polygon points="433.222,597.524 966.012,775.120 1143.609,242.331 610.819,64.734" fill="#fef9e7" stroke="#A488C9" stroke-width="3.04" />
+<polygon points="433.222,775.120 433.222,597.524 966.012,775.120" fill="#D7E8F88C" stroke="none" stroke-width="3.04" />
+<path d="M 433.222 751.053 L 457.289 751.053 L 457.289 775.120" fill="none" stroke="#1A1A1A" stroke-width="2.79" stroke-linejoin="round" />
+<text x="390.599" y="817.743" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">C</text>
+<text x="390.599" y="579.764" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">A</text>
+<text x="990.876" y="817.743" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">B</text>
+<text x="376.391" y="686.322" font-size="32.43" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">1</text>
+<text x="699.617" y="835.503" font-size="32.43" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">3</text>
+<text x="642.786" y="725.393" font-size="32.43" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">√10</text>
+<text x="788.415" y="411.047" font-size="30.40" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">大正方形</text>
+<text x="788.415" y="499.846" font-size="30.40" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">面积 = 10</text>
+<text x="788.415" y="1077.034" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">10 个单位小正方形 → 总面积 10</text>
+<text x="788.415" y="1290.150" font-size="34.20" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.21">剪拼面积守恒：大正方形面积 = 10</text>
+<text x="788.415" y="1503.266" font-size="32.43" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.78">边长 = √10 = √(1² + 3²)</text>
 </svg>

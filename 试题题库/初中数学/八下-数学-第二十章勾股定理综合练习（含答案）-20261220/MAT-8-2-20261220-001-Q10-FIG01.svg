@@ -1,29 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1568 1568" width="1568" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="1568" height="1568" fill="white"/>
-<path d="M 779.469 744.355 L 779.469 404.545" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 496.294 744.355" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 404.545 L 779.469 64.734" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 64.734 L 496.294 744.355" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 439.658 744.355" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 779.469 1027.531" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 439.658 744.355 L 99.848 744.355" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 99.848 744.355 L 779.469 1027.531" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 779.469 1084.166" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 1062.645 744.355" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 1084.166 L 779.469 1423.977" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 1423.977 L 1062.645 744.355" fill="none" stroke="#c8cdd2" stroke-width="1.995" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 1119.280 744.355" fill="none" stroke="#34495e" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 779.469 744.355 L 779.469 461.180" fill="none" stroke="#34495e" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 1119.280 744.355 L 1459.091 744.355" fill="none" stroke="#2e86de" stroke-width="5.320" stroke-linejoin="round"/>
-<path d="M 1459.091 744.355 L 779.469 461.180" fill="none" stroke="#e74c3c" stroke-width="5.852" stroke-linejoin="round"/>
-<text x="1114.923" y="613.223" font-size="19.950" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">13</text>
-<circle cx="779.469" cy="744.355" r="6.230" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="768.142" y="755.682" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">O</text>
-<text x="1119.280" y="760.213" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">U</text>
-<text x="767.009" y="455.516" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">V</text>
-<text x="1468.152" y="737.559" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">U′</text>
-<text x="949.375" y="727.365" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">6</text>
-<text x="760.213" y="602.768" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">5</text>
-<text x="1289.185" y="725.099" font-size="15.960" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">6</text>
-<text x="779.469" y="1503.266" font-size="18.620" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">每叶外围 13+6=19，四叶周长 4×19=76</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 1604.00 1604.00" width="1568" height="1568" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1568" height="1568" fill="white" />
+<path d="M 779.469 744.355 L 779.469 404.545" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 496.294 744.355" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 404.545 L 779.469 64.734" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 64.734 L 496.294 744.355" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 439.658 744.355" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 779.469 1027.531" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 439.658 744.355 L 99.848 744.355" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 99.848 744.355 L 779.469 1027.531" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 779.469 1084.166" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 1062.645 744.355" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 1084.166 L 779.469 1423.977" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 1423.977 L 1062.645 744.355" fill="none" stroke="#c8cdd2" stroke-width="2.87" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 1119.280 744.355" fill="none" stroke="#34495e" stroke-width="3.66" stroke-linejoin="round" />
+<path d="M 779.469 744.355 L 779.469 461.180" fill="none" stroke="#34495e" stroke-width="3.66" stroke-linejoin="round" />
+<path d="M 1119.280 744.355 L 1459.091 744.355" fill="none" stroke="#3882BB" stroke-width="3.66" stroke-linejoin="round" />
+<path d="M 1459.091 744.355 L 779.469 461.180" fill="none" stroke="#CF4D5D" stroke-width="3.66" stroke-linejoin="round" />
+<text x="1114.923" y="613.223" font-size="33.45" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.03">13</text>
+<circle cx="779.469" cy="744.355" r="6.230" stroke="#1A1A1A" stroke-width="4.44" fill="#1A1A1A" />
+<text x="768.142" y="755.682" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">O</text>
+<text x="1119.280" y="760.213" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">U</text>
+<text x="767.009" y="455.516" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">V</text>
+<text x="1468.152" y="737.559" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">U′</text>
+<text x="949.375" y="727.365" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">6</text>
+<text x="760.213" y="602.768" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">5</text>
+<text x="1289.185" y="725.099" font-size="33.45" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.03">6</text>
+<text x="779.469" y="1503.266" font-size="35.28" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.47">每叶外围 13+6=19，四叶周长 4×19=76</text>
 </svg>

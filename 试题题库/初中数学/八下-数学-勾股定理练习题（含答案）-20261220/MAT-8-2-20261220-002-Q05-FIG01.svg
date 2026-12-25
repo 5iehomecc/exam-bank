@@ -1,31 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1472" width="2000" height="1472" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="2000" height="1472" fill="white"/>
-<path d="M 119.716 874.504 L 1894.914 874.504" fill="none" stroke="#7f8c8d" stroke-width="2.128" stroke-linejoin="round"/>
-<path d="M 139.224 874.504 L 105.086 915.471" fill="none" stroke="#7f8c8d" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 183.116 874.504 L 148.978 915.471" fill="none" stroke="#7f8c8d" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 227.009 874.504 L 192.870 915.471" fill="none" stroke="#7f8c8d" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 270.901 874.504 L 236.762 915.471" fill="none" stroke="#7f8c8d" stroke-width="1.596" stroke-linejoin="round"/>
-<path d="M 275.778 874.504 L 275.778 94.198" fill="none" stroke="#27ae60" stroke-width="3.724" stroke-linejoin="round"/>
-<path d="M 275.778 94.198 L 1738.853 874.504" fill="none" stroke="#2e86de" stroke-width="3.724" stroke-linejoin="round"/>
-<path d="M 275.778 94.198 L 861.008 874.504" fill="none" stroke="#e74c3c" stroke-width="3.724" stroke-linejoin="round"/>
-<path d="M 275.778 874.504 L 1738.853 874.504" fill="none" stroke="black" stroke-width="2.660" stroke-linejoin="round"/>
-<path d="M 861.008 874.504 L 1738.853 874.504" fill="none" stroke="#27ae60" stroke-width="5.852" stroke-linejoin="round"/>
-<path d="M 275.778 856.946 L 293.336 856.946 L 293.336 874.504" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<circle cx="275.778" cy="874.504" r="8.778" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="275.778" cy="94.198" r="8.778" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1738.853" cy="874.504" r="8.778" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="861.008" cy="874.504" r="8.778" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="252.369" y="899.864" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="252.369" y="80.542" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="1752.508" y="899.864" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="857.106" y="903.766" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
-<text x="240.664" y="484.351" font-size="18.620" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">8 m</text>
-<text x="1026.823" y="450.213" font-size="18.620" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">BC = 17 m</text>
-<text x="524.501" y="450.213" font-size="18.620" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">CD = 10 m</text>
-<text x="568.393" y="913.520" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AD = 6 m</text>
-<text x="1299.930" y="915.471" font-size="18.620" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">BD = 9 m</text>
-<text x="1056.085" y="1040.320" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AB = √(17² − 8²) = 15 m</text>
-<text x="1056.085" y="1157.366" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">CD = 17 − 7 = 10 m</text>
-<text x="1056.085" y="1274.412" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">AD = √(10² − 8²) = 6 m</text>
-<text x="1056.085" y="1391.458" font-size="19.950" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">BD = AB − AD = 15 − 6 = 9 m</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 2036.00 1508.00" width="2000" height="1472" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2000" height="1472" fill="white" />
+<path d="M 119.716 874.504 L 1894.914 874.504" fill="none" stroke="#7f8c8d" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 139.224 874.504 L 105.086 915.471" fill="none" stroke="#7f8c8d" stroke-width="3.67" stroke-linejoin="round" />
+<path d="M 183.116 874.504 L 148.978 915.471" fill="none" stroke="#7f8c8d" stroke-width="3.67" stroke-linejoin="round" />
+<path d="M 227.009 874.504 L 192.870 915.471" fill="none" stroke="#7f8c8d" stroke-width="3.67" stroke-linejoin="round" />
+<path d="M 270.901 874.504 L 236.762 915.471" fill="none" stroke="#7f8c8d" stroke-width="3.67" stroke-linejoin="round" />
+<path d="M 275.778 874.504 L 275.778 94.198" fill="none" stroke="#358B5B" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 275.778 94.198 L 1738.853 874.504" fill="none" stroke="#3882BB" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 275.778 94.198 L 861.008 874.504" fill="none" stroke="#CF4D5D" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 275.778 874.504 L 1738.853 874.504" fill="none" stroke="#1A1A1A" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 861.008 874.504 L 1738.853 874.504" fill="none" stroke="#358B5B" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 275.778 842.837 L 307.445 842.837 L 307.445 874.504" fill="none" stroke="#1A1A1A" stroke-width="3.67" stroke-linejoin="round" />
+<circle cx="275.778" cy="874.504" r="8.778" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="275.778" cy="94.198" r="8.778" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="1738.853" cy="874.504" r="8.778" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="861.008" cy="874.504" r="8.778" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<text x="252.369" y="899.864" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">A</text>
+<text x="252.369" y="80.542" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">C</text>
+<text x="1752.508" y="899.864" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">B</text>
+<text x="857.106" y="903.766" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">D</text>
+<text x="240.664" y="484.351" font-size="42.67" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">8 m</text>
+<text x="1026.823" y="450.213" font-size="42.67" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">BC = 17 m</text>
+<text x="524.501" y="450.213" font-size="42.67" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">CD = 10 m</text>
+<text x="568.393" y="913.520" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">AD = 6 m</text>
+<text x="1299.930" y="915.471" font-size="42.67" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">BD = 9 m</text>
+<text x="1056.085" y="1040.320" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">AB = √(17² − 8²) = 15 m</text>
+<text x="1056.085" y="1157.366" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">CD = 17 − 7 = 10 m</text>
+<text x="1056.085" y="1274.412" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">AD = √(10² − 8²) = 6 m</text>
+<text x="1056.085" y="1391.458" font-size="42.67" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">BD = AB − AD = 15 − 6 = 9 m</text>
 </svg>

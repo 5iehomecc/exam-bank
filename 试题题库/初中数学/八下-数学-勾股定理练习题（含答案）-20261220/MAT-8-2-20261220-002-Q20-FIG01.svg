@@ -1,38 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1728" width="2000" height="1728" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
-<rect x="0" y="0" width="2000" height="1728" fill="white"/>
-<path d="M 1009.469 87.571 L 468.403 763.903" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 1009.469 87.571 L 1550.534 763.903" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 468.403 763.903 L 1550.534 763.903" fill="none" stroke="black" stroke-width="3.059" stroke-linejoin="round"/>
-<path d="M 1334.108 493.370 L 1009.469 763.903" fill="none" stroke="#8e44ad" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 1009.469 763.903 L 684.830 1034.436" fill="none" stroke="#8e44ad" stroke-width="2.926" stroke-dasharray="6 3" stroke-linejoin="round"/>
-<path d="M 1009.469 763.903 L 733.415 432.639" fill="none" stroke="#8e44ad" stroke-width="3.192" stroke-linejoin="round"/>
-<path d="M 1550.534 763.903 L 1334.108 493.370" fill="none" stroke="#2e86de" stroke-width="4.522" stroke-linejoin="round"/>
-<path d="M 468.403 763.903 L 684.830 1034.436" fill="none" stroke="#2e86de" stroke-width="4.522" stroke-linejoin="round"/>
-<path d="M 733.415 432.639 L 1334.108 493.370" fill="none" stroke="#e74c3c" stroke-width="3.990" stroke-linejoin="round"/>
-<path d="M 733.415 432.639 L 684.830 1034.436" fill="none" stroke="#e74c3c" stroke-width="3.990" stroke-linejoin="round"/>
-<path d="M 1003.666 756.939 L 1010.629 751.136 L 1016.432 758.100" fill="none" stroke="black" stroke-width="1.729" stroke-linejoin="round"/>
-<circle cx="1009.469" cy="87.571" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="468.403" cy="763.903" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1550.534" cy="763.903" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1009.469" cy="763.903" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="733.415" cy="432.639" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="1334.108" cy="493.370" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<circle cx="684.830" cy="1034.436" r="11.498" stroke="black" stroke-width="0.798" fill="black"/>
-<text x="979.710" y="71.339" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">A</text>
-<text x="430.529" y="793.662" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">B</text>
-<text x="1569.471" y="793.662" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">C</text>
-<text x="974.299" y="804.483" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">D</text>
-<text x="692.835" y="427.228" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">E</text>
-<text x="1355.750" y="482.549" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">F</text>
-<text x="646.955" y="1066.899" font-size="21.280" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">G</text>
-<text x="1408.504" y="608.347" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">CF</text>
-<text x="556.327" y="919.459" font-size="17.290" font-weight="bold" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BG = CF</text>
-<text x="1192.078" y="418.974" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">EF</text>
-<text x="799.806" y="1108.832" font-size="17.290" font-weight="bold" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">EG = EF</text>
-<text x="1083.865" y="807.188" font-size="14.630" font-weight="bold" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.145">BD = CD</text>
-<text x="935.072" y="919.459" font-size="14.630" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.145">DG = DF</text>
-<text x="1009.469" y="1210.282" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">△BDG 全等 △CDF（SAS）→ BG = CF，BG ∥ AC</text>
-<text x="1009.469" y="1359.075" font-size="17.290" font-weight="bold" fill="#8e44ad" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">ED 垂直平分 FG → EG = EF</text>
-<text x="1009.469" y="1507.868" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">BE² + BG² = BE² + FC² = EF² = EG²</text>
-<text x="1009.469" y="1656.661" font-size="18.620" font-weight="bold" fill="#27ae60" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">→ ∠EBG = 90°，又 BG ∥ AC → ∠BAC = 90°</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.00 -18.00 2036.00 1764.00" width="2000" height="1728" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="2000" height="1728" fill="white" />
+<path d="M 1009.469 87.571 L 468.403 763.903" fill="none" stroke="#1A1A1A" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 1009.469 87.571 L 1550.534 763.903" fill="none" stroke="#1A1A1A" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 468.403 763.903 L 1550.534 763.903" fill="none" stroke="#1A1A1A" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 1334.108 493.370 L 1009.469 763.903" fill="none" stroke="#A488C9" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 1009.469 763.903 L 684.830 1034.436" fill="none" stroke="#A488C9" stroke-width="5.67" stroke-dasharray="20.00 13.33" stroke-linejoin="round" />
+<path d="M 1009.469 763.903 L 733.415 432.639" fill="none" stroke="#A488C9" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 1550.534 763.903 L 1334.108 493.370" fill="none" stroke="#3882BB" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 468.403 763.903 L 684.830 1034.436" fill="none" stroke="#3882BB" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 733.415 432.639 L 1334.108 493.370" fill="none" stroke="#CF4D5D" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 733.415 432.639 L 684.830 1034.436" fill="none" stroke="#CF4D5D" stroke-width="4.67" stroke-linejoin="round" />
+<path d="M 989.197 739.575 L 1013.523 719.302 L 1033.795 743.629" fill="none" stroke="#1A1A1A" stroke-width="3.67" stroke-linejoin="round" />
+<circle cx="1009.469" cy="87.571" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="468.403" cy="763.903" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="1550.534" cy="763.903" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="1009.469" cy="763.903" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="733.415" cy="432.639" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="1334.108" cy="493.370" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<circle cx="684.830" cy="1034.436" r="11.498" stroke="#1A1A1A" stroke-width="5.67" fill="#1A1A1A" />
+<text x="979.710" y="71.339" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">A</text>
+<text x="430.529" y="793.662" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">B</text>
+<text x="1569.471" y="793.662" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">C</text>
+<text x="974.299" y="804.483" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">D</text>
+<text x="692.835" y="427.228" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">E</text>
+<text x="1355.750" y="482.549" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">F</text>
+<text x="646.955" y="1066.899" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">G</text>
+<text x="1408.504" y="608.347" font-size="42.67" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">CF</text>
+<text x="556.327" y="919.459" font-size="42.67" font-weight="normal" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">BG = CF</text>
+<text x="1192.078" y="418.974" font-size="42.67" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">EF</text>
+<text x="799.806" y="1108.832" font-size="42.67" font-weight="normal" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">EG = EF</text>
+<text x="1083.865" y="807.188" font-size="40.00" font-weight="normal" fill="#7f8c8d" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.60">BD = CD</text>
+<text x="935.072" y="919.459" font-size="40.00" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.60">DG = DF</text>
+<text x="1009.469" y="1210.282" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">△BDG 全等 △CDF（SAS）→ BG = CF，BG ∥ AC</text>
+<text x="1009.469" y="1359.075" font-size="40.00" font-weight="normal" fill="#A488C9" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.60">ED 垂直平分 FG → EG = EF</text>
+<text x="1009.469" y="1507.868" font-size="45.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.80">BE² + BG² = BE² + FC² = EF² = EG²</text>
+<text x="1009.469" y="1656.661" font-size="42.67" font-weight="normal" fill="#358B5B" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="10.24">→ ∠EBG = 90°，又 BG ∥ AC → ∠BAC = 90°</text>
 </svg>
