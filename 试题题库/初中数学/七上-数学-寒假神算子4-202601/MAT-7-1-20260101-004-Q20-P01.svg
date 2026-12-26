@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 672" width="1120" height="672" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1120" height="672" fill="white"/>
+<circle cx="129.926" cy="576.842" r="6.021" stroke="#1A1A1A" stroke-width="1.596" fill="#1A1A1A"/>
+<circle cx="990.074" cy="576.842" r="6.021" stroke="#1A1A1A" stroke-width="1.596" fill="#1A1A1A"/>
+<circle cx="637.413" cy="95.158" r="6.021" stroke="#1A1A1A" stroke-width="1.596" fill="#1A1A1A"/>
+<text x="129.926" y="632.751" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="990.074" y="632.751" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="637.413" y="39.249" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+</svg>
