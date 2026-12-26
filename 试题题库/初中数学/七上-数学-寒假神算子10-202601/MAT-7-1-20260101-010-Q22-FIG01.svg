@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 672" width="1440" height="672" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1440" height="672" fill="white"/>
+<line x1="77.249" y1="294.963" x2="1066.097" y2="294.963" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="77.249" y1="413.625" x2="1362.751" y2="413.625" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="77.249" cy="294.963" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="571.673" cy="294.963" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="769.442" cy="294.963" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1066.097" cy="294.963" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="77.249" cy="413.625" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="571.673" cy="413.625" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1066.097" cy="413.625" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1362.751" cy="413.625" r="4.944" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="571.673" y="240.576" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">情形一：D 在 C、B 之间，CD=2</text>
+<text x="720.000" y="359.238" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">情形二：D 在 B 右侧，CD=8</text>
+<text x="59.450" y="312.762" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="571.673" y="277.164" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="769.442" y="312.762" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="1083.896" y="312.762" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="59.450" y="431.424" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="571.673" y="395.825" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="1066.097" y="431.424" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="1380.550" y="395.825" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="324.461" y="310.784" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">5</text>
+<text x="670.558" y="279.141" font-size="17.290" font-weight="normal" fill="#e74c3c" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">2</text>
+<text x="917.770" y="310.784" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">3</text>
+<text x="324.461" y="429.446" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">5</text>
+<text x="818.885" y="397.803" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">5</text>
+<text x="1214.424" y="429.446" font-size="17.290" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">3</text>
+</svg>
