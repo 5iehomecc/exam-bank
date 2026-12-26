@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 288" width="1520" height="288" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1520" height="288" fill="white"/>
+<line x1="69.683" y1="124.455" x2="1450.317" y2="124.455" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="69.683" cy="124.455" r="6.930" stroke="black" stroke-width="1.330" fill="black"/>
+<circle cx="459.092" cy="124.455" r="6.930" stroke="black" stroke-width="1.330" fill="black"/>
+<circle cx="1043.207" cy="124.455" r="6.930" stroke="black" stroke-width="1.330" fill="black"/>
+<circle cx="1450.317" cy="124.455" r="6.930" stroke="black" stroke-width="1.330" fill="black"/>
+<text x="69.683" y="170.476" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">A</text>
+<text x="459.092" y="170.476" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">C</text>
+<text x="1043.207" y="170.476" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">D</text>
+<text x="1450.317" y="170.476" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">B</text>
+</svg>

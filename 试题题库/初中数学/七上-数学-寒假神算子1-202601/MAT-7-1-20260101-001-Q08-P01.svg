@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 576" width="1440" height="576" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1440" height="576" fill="white"/>
+<path d="M 59.450 317.640 L 330.445 317.640 L 330.445 148.268 L 59.450 148.268 Z" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 1109.555 317.640 L 1380.550 317.640 L 1380.550 148.268 L 1109.555 148.268 Z" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<path d="M 618.377 207.548 L 821.623 207.548 L 821.623 88.988 L 618.377 88.988 Z" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<line x1="640.395" y1="148.268" x2="691.207" y2="148.268" stroke="black" stroke-width="1.596" stroke-linecap="butt"/>
+<path d="M 618.377 376.920 L 821.623 376.920 L 821.623 258.360 L 618.377 258.360 Z" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<line x1="1041.807" y1="148.268" x2="1041.807" y2="317.640" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="330.445" y1="232.954" x2="432.068" y2="232.954" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="432.068" y1="232.954" x2="432.068" y2="148.268" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="432.068" y1="148.268" x2="618.377" y2="148.268" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="432.068" y1="232.954" x2="432.068" y2="317.640" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="432.068" y1="317.640" x2="618.377" y2="317.640" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="821.623" y1="148.268" x2="1041.807" y2="148.268" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="821.623" y1="317.640" x2="1041.807" y2="317.640" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="1041.807" y1="232.954" x2="1109.555" y2="232.954" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<path d="M 1245.053 317.640 L 1245.053 487.012 L 194.947 487.012 L 194.947 317.640" fill="none" stroke="black" stroke-width="2.394" stroke-linejoin="round"/>
+<line x1="194.947" y1="487.012" x2="194.947" y2="333.646" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="194.947,317.640 190.345,333.646 199.550,333.646" fill="black" stroke="none"/>
+<text x="194.947" y="232.954" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">输入 x</text>
+<text x="1245.053" y="232.954" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">输出</text>
+<text x="665.801" y="121.169" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">1</text>
+<text x="665.801" y="175.368" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">3</text>
+<text x="716.613" y="148.268" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">x</text>
+<text x="720.000" y="317.640" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">x+2</text>
+<text x="525.222" y="111.006" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">x≠1</text>
+<text x="525.222" y="354.902" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">x=1</text>
+</svg>
