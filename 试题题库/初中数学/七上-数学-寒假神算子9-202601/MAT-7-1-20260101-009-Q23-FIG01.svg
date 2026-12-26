@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 736" width="1152" height="736" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1152" height="736" fill="white"/>
+<line x1="236.288" y1="279.769" x2="1104.440" y2="279.769" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="292.907" cy="279.769" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="481.636" cy="279.769" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="387.271" cy="279.769" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="764.729" cy="279.769" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1047.822" cy="279.769" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="47.560" y1="487.371" x2="1104.440" y2="487.371" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="104.178" cy="487.371" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="198.543" cy="487.371" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="292.907" cy="487.371" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="576.000" cy="487.371" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1047.822" cy="487.371" r="4.718" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="292.907" y="262.784" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="481.636" y="300.529" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="387.271" y="262.784" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
+<text x="764.729" y="300.529" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="1047.822" y="262.784" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="670.364" y="227.869" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">① C 在 A、B 之间</text>
+<text x="104.178" y="508.131" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="198.543" y="470.385" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
+<text x="292.907" y="508.131" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="576.000" y="470.385" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="1047.822" y="508.131" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="481.636" y="435.471" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">② C 在 A 左侧</text>
+</svg>

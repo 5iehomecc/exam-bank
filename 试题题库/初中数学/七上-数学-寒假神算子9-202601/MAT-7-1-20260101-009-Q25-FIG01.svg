@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 448" width="1280" height="448" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1280" height="448" fill="white"/>
+<circle cx="57.697" cy="224.000" r="4.853" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="445.899" cy="224.000" r="4.853" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="640.000" cy="224.000" r="4.853" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1222.303" cy="224.000" r="4.853" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="-136.405" y1="224.000" x2="1398.935" y2="224.000" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="1416.405,224.000 1398.935,218.977 1398.935,229.023" fill="black" stroke="none"/>
+<text x="57.697" y="247.292" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="445.899" y="247.292" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="640.000" y="200.708" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="1222.303" y="247.292" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+</svg>
