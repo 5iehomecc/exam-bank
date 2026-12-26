@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="800" height="650" fill="white"/>
+<polygon points="127.677,51.989 677.825,51.989 677.825,602.137 127.677,602.137" fill="#eef3fb" stroke="#5b7fb0" stroke-width="2.394"/>
+<polygon points="127.677,327.063 402.751,189.526 540.288,464.600" fill="#fbdada" stroke="#c0392b" stroke-width="2.394"/>
+<text x="107.046" y="27.232" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">A</text>
+<text x="698.455" y="27.232" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">B</text>
+<text x="702.581" y="622.768" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">C</text>
+<text x="102.920" y="622.768" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">D</text>
+<text x="97.419" y="327.063" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">E₁</text>
+<text x="402.751" y="162.019" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">F₁</text>
+<text x="540.288" y="494.858" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">G₁</text>
+<text x="402.751" y="35.485" font-size="15.960" font-weight="normal" fill="#5b7fb0" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">AB=4</text>
+</svg>
