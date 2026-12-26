@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 800" width="1024" height="800" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1024" height="800" fill="white"/>
+<circle cx="389.817" cy="142.059" r="6.788" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="932.852" cy="386.424" r="6.788" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="91.148" cy="657.941" r="6.788" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="688.486" cy="630.790" r="6.788" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="340.944" y="98.616" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="981.725" y="353.842" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="42.275" y="701.384" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="688.486" y="685.093" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+</svg>

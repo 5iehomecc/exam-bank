@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 800" width="1152" height="800" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1152" height="800" fill="white"/>
+<line x1="67.884" y1="209.457" x2="830.058" y2="209.457" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="67.884" cy="209.457" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="321.942" cy="209.457" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="576.000" cy="209.457" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="830.058" cy="209.457" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="67.884" y1="590.543" x2="1084.116" y2="590.543" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="67.884" cy="590.543" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="576.000" cy="590.543" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="830.058" cy="590.543" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="1084.116" cy="590.543" r="6.351" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="47.560" y="209.457" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">M</text>
+<text x="321.942" y="234.862" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="576.000" y="234.862" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">P</text>
+<text x="850.382" y="209.457" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">N</text>
+<text x="321.942" y="186.591" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">4</text>
+<text x="703.029" y="186.591" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">2</text>
+<text x="448.971" y="152.294" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">① AP=2</text>
+<text x="47.560" y="590.543" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">M</text>
+<text x="576.000" y="567.678" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="830.058" y="615.949" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">N</text>
+<text x="1104.440" y="590.543" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">P</text>
+<text x="448.971" y="615.949" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">6</text>
+<text x="957.087" y="615.949" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">2</text>
+<text x="576.000" y="647.706" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">② AP=4</text>
+</svg>
