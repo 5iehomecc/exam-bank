@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 1024" width="1216" height="1024" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1216" height="1024" fill="white"/>
+<line x1="608.000" y1="73.833" x2="608.000" y2="947.740" stroke="#808080" stroke-width="1.463" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="171.047" y1="510.786" x2="1044.953" y2="510.786" stroke="#808080" stroke-width="1.463" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="608.000" y1="510.786" x2="965.390" y2="304.447" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="608.000" y1="510.786" x2="466.856" y2="898.577" stroke="#2e86de" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="608.000" y1="510.786" x2="316.193" y2="218.979" stroke="#27ae60" stroke-width="2.394" stroke-linecap="butt"/>
+<text x="608.000" y="42.275" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">北</text>
+<text x="608.000" y="981.725" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">南</text>
+<text x="139.489" y="510.786" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">西</text>
+<text x="1076.511" y="510.786" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">东</text>
+<text x="989.665" y="287.455" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">A</text>
+<text x="437.726" y="925.279" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">B</text>
+<text x="289.490" y="199.559" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">C</text>
+<text x="637.130" y="537.489" font-size="19.950" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.379">O</text>
+<text x="674.757" y="450.098" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">60°</text>
+<text x="541.243" y="577.543" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">20°</text>
+<text x="566.732" y="444.029" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">45°</text>
+</svg>
