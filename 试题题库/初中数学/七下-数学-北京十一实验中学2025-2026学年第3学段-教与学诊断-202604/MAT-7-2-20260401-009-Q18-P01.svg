@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1000" height="580" fill="white"/>
+<text x="464.190" y="32.766" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">1</text>
+<text x="864.067" y="32.766" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">第 1 排</text>
+<text x="384.215" y="142.583" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√2</text>
+<text x="544.165" y="142.583" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√3</text>
+<text x="864.067" y="142.583" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">第 2 排</text>
+<text x="304.240" y="252.400" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√5</text>
+<text x="464.190" y="252.400" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√6</text>
+<text x="624.141" y="252.400" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">1</text>
+<text x="864.067" y="252.400" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">第 3 排</text>
+<text x="224.264" y="362.217" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√2</text>
+<text x="384.215" y="362.217" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√3</text>
+<text x="544.165" y="362.217" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√5</text>
+<text x="704.116" y="362.217" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√6</text>
+<text x="864.067" y="362.217" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">第 4 排</text>
+<text x="144.289" y="472.033" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">1</text>
+<text x="304.240" y="472.033" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√2</text>
+<text x="464.190" y="472.033" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√3</text>
+<text x="624.141" y="472.033" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√5</text>
+<text x="784.091" y="472.033" font-size="23.940" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="10.055">√6</text>
+<text x="864.067" y="472.033" font-size="21.280" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="8.938">第 5 排</text>
+<text x="135.933" y="547.234" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">……</text>
+<text x="864.067" y="547.234" font-size="22.610" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="9.496">……</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="900" height="500" fill="white"/>
+<line x1="81.463" y1="210.031" x2="551.686" y2="210.031" stroke="#2e86de" stroke-width="3.990" stroke-linecap="round"/>
+<circle cx="81.463" cy="210.031" r="5.878" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="551.686" cy="210.031" r="5.878" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="-153.649" y1="445.143" x2="796.202" y2="445.143" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="810.308,445.143 796.202,441.086 796.202,449.199" fill="black" stroke="none"/>
+<line x1="199.018" y1="515.676" x2="199.018" y2="59.560" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="199.018,45.453 194.962,59.560 203.075,59.560" fill="black" stroke="none"/>
+<text x="824.415" y="447.494" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x</text>
+<text x="213.125" y="33.697" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">y</text>
+<text x="180.209" y="466.303" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="75.585" y="188.871" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A(-1,2)</text>
+<text x="557.564" y="188.871" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B(3,2)</text>
+<text x="316.574" y="235.893" font-size="17.290" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">AB = 4</text>
+</svg>

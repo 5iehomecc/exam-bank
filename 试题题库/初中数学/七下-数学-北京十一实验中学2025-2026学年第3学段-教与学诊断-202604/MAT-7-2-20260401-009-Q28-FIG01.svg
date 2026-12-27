@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" width="760" height="760" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="760" height="760" fill="white"/>
+<polygon points="80.756,478.760 673.318,478.760 673.318,83.719 80.756,83.719" fill="#eef3fb" stroke="none" stroke-width="1.596"/>
+<polygon points="673.318,380.000 377.037,83.719 80.756,380.000 377.037,676.281" fill="#d7e6f8" stroke="none" stroke-width="2.394"/>
+<circle cx="673.318" cy="380.000" r="2.469" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="377.037" cy="83.719" r="2.469" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="80.756" cy="380.000" r="2.469" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="377.037" cy="676.281" r="2.469" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="31.376" y1="380.000" x2="722.698" y2="380.000" stroke="black" stroke-width="1.862" stroke-linecap="butt"/>
+<line x1="377.037" y1="725.661" x2="377.037" y2="34.339" stroke="black" stroke-width="1.862" stroke-linecap="butt"/>
+<path d="M 673.318 380.000 L 377.037 83.719 L 80.756 380.000 L 377.037 676.281 Z" fill="none" stroke="#2e86de" stroke-width="2.926" stroke-linejoin="round"/>
+<text x="680.231" y="392.839" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">R(6,0)</text>
+<text x="393.826" y="70.880" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">T(0,6)</text>
+<text x="73.843" y="392.839" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">L(-6,0)</text>
+<text x="393.826" y="690.107" font-size="15.960" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">B(0,-6)</text>
+<text x="728.624" y="372.099" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x</text>
+<text x="382.963" y="34.339" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">y</text>
+<text x="653.566" y="113.347" font-size="17.290" font-weight="normal" fill="#2e86de" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">|x|+|y|=6</text>
+</svg>
