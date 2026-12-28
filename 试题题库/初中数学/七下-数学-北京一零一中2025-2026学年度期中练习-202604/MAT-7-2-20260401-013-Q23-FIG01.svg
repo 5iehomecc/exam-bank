@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1100" height="520" fill="white"/>
+<polygon points="199.424,364.431 527.618,364.431 527.618,132.362 199.424,132.362" fill="#d7e6f8" stroke="#5b7fb0" stroke-width="2.394"/>
+<polygon points="736.479,364.431 900.576,364.431 900.576,132.362 736.479,132.362" fill="#e2f0e0" stroke="#3f9160" stroke-width="2.394"/>
+<line x1="555.466" y1="248.397" x2="687.745" y2="248.397" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="708.631,248.397 687.745,242.391 687.745,254.402" fill="black" stroke="none"/>
+<text x="632.049" y="197.342" font-size="15.960" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.703">沿长边对折、裁开</text>
+<text x="363.521" y="95.231" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">a = √2</text>
+<text x="162.293" y="248.397" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">b = 1</text>
+<text x="937.707" y="248.397" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">b = 1</text>
+<text x="818.528" y="406.203" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">a/2 = √2/2</text>
+<text x="363.521" y="34.894" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">B0</text>
+<text x="818.528" y="34.894" font-size="18.620" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.820">B1</text>
+<text x="550.000" y="485.106" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">形状相同： b / (a/2) = a / b  →  a : b = √2 : 1</text>
+</svg>

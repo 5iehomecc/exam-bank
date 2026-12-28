@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="900" height="900" fill="white"/>
+<line x1="116.997" y1="862.844" x2="116.997" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="183.531" y1="862.844" x2="183.531" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="250.065" y1="862.844" x2="250.065" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="316.599" y1="862.844" x2="316.599" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="383.133" y1="862.844" x2="383.133" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="449.667" y1="862.844" x2="449.667" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="516.201" y1="862.844" x2="516.201" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="582.736" y1="862.844" x2="582.736" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="649.270" y1="862.844" x2="649.270" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="715.804" y1="862.844" x2="715.804" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="782.338" y1="862.844" x2="782.338" y2="37.821" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="849.537" x2="795.645" y2="849.537" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="783.003" x2="795.645" y2="783.003" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="716.469" x2="795.645" y2="716.469" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="649.935" x2="795.645" y2="649.935" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="583.401" x2="795.645" y2="583.401" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="516.867" x2="795.645" y2="516.867" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="450.333" x2="795.645" y2="450.333" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="383.799" x2="795.645" y2="383.799" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="317.264" x2="795.645" y2="317.264" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="250.730" x2="795.645" y2="250.730" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="184.196" x2="795.645" y2="184.196" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="117.662" x2="795.645" y2="117.662" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="103.690" y1="51.128" x2="795.645" y2="51.128" stroke="#cccccc" stroke-width="1.064" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="130.304" y1="383.799" x2="776.350" y2="383.799" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="782.338,383.799 776.350,382.077 776.350,385.520" fill="black" stroke="none"/>
+<line x1="449.667" y1="836.230" x2="449.667" y2="57.116" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="449.667,51.128 447.945,57.116 451.389,57.116" fill="black" stroke="none"/>
+<circle cx="449.667" cy="117.662" r="2.661" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="649.270" cy="184.196" r="2.661" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="316.599" cy="250.730" r="2.661" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="183.531" cy="516.867" r="2.661" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="715.804" cy="516.867" r="2.661" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="449.667" cy="783.003" r="2.661" stroke="black" stroke-width="1.995" fill="black"/>
+<text x="796.310" y="394.444" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x</text>
+<text x="460.313" y="37.156" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">y</text>
+<text x="470.958" y="402.428" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">天安门</text>
+<text x="472.954" y="103.025" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">端门</text>
+<text x="472.954" y="133.630" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(0,4)</text>
+<text x="649.270" y="169.559" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">太庙</text>
+<text x="649.270" y="200.164" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(3,3)</text>
+<text x="316.599" y="236.093" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">社稷坛</text>
+<text x="316.599" y="266.699" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(-2,2)</text>
+<text x="183.531" y="502.229" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">人民大会堂</text>
+<text x="183.531" y="532.835" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(-4,-2)</text>
+<text x="715.804" y="502.229" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">国家博物馆</text>
+<text x="715.804" y="532.835" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(4,-2)</text>
+<text x="464.305" y="783.003" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">纪念碑 A</text>
+<text x="464.305" y="798.971" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(0,-6)</text>
+</svg>
