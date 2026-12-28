@@ -40,6 +40,19 @@ _TICK_RE = re.compile(r"^-?\d{1,3}$")
 _AXIS_NAME_RE = re.compile(r"^[xyzXYZ]$")
 
 
+def _is_grid_line(stroke, dash):
+    """浅灰虚线网格：带 dasharray 且为浅灰，作为参照线不参与贴线检测。"""
+    if not dash:
+        return False
+    if not stroke:
+        return False
+    m = re.fullmatch(r"#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})", stroke)
+    if not m:
+        return False
+    r, g, b = (int(x, 16) for x in m.groups())
+    return abs(r - g) < 12 and abs(g - b) < 12 and r >= 200
+
+
 def _find_axes(lines, vw, vh):
     """识别近水平/竖直且足够长的坐标轴（用于豁免轴旁刻度数字与轴名）。"""
     x_axis = y_axis = None
@@ -114,6 +127,10 @@ def check_svg(path, factor):
         tag = _local(el.tag)
         if tag == "line":
             try:
+                dash = el.get("stroke-dasharray")
+                stroke = el.get("stroke")
+                if _is_grid_line(stroke, dash):
+                    continue  # 网格参照线不参与贴线检测
                 lines.append(tuple(float(el.get(k)) for k in ("x1", "y1", "x2", "y2")))
             except (TypeError, ValueError):
                 pass
