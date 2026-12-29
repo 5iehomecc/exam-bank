@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="720" height="720" fill="white"/>
+<line x1="29.725" y1="688.445" x2="29.725" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="121.214" y1="688.445" x2="121.214" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="212.703" y1="688.445" x2="212.703" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="304.192" y1="688.445" x2="304.192" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="395.681" y1="688.445" x2="395.681" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="487.170" y1="688.445" x2="487.170" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="578.659" y1="688.445" x2="578.659" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="670.148" y1="688.445" x2="670.148" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="688.445" x2="670.148" y2="688.445" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="596.956" x2="670.148" y2="596.956" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="505.467" x2="670.148" y2="505.467" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="413.979" x2="670.148" y2="413.979" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="322.490" x2="670.148" y2="322.490" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="231.001" x2="670.148" y2="231.001" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="139.512" x2="670.148" y2="139.512" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="48.023" x2="670.148" y2="48.023" stroke="#cfd6dd" stroke-width="1.064" stroke-dasharray="2 3" stroke-linecap="butt"/>
+<line x1="29.725" y1="505.467" x2="653.680" y2="505.467" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="670.148,505.467 653.680,500.732 653.680,510.203" fill="black" stroke="none"/>
+<line x1="304.192" y1="688.445" x2="304.192" y2="64.491" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="304.192,48.023 299.456,64.491 308.927,64.491" fill="black" stroke="none"/>
+<circle cx="395.681" cy="322.490" r="3.202" stroke="black" stroke-width="1.596" fill="black"/>
+<circle cx="121.214" cy="596.956" r="3.202" stroke="black" stroke-width="1.596" fill="black"/>
+<circle cx="578.659" cy="596.956" r="3.202" stroke="black" stroke-width="1.596" fill="black"/>
+<circle cx="121.214" cy="139.512" r="3.202" stroke="black" stroke-width="1.862" fill="white"/>
+<circle cx="487.170" cy="413.979" r="3.202" stroke="black" stroke-width="1.862" fill="white"/>
+<text x="690.275" y="494.489" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x</text>
+<text x="320.660" y="31.555" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">y</text>
+<text x="284.064" y="525.595" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="106.576" y="121.214" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="152.320" y="121.214" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(-2,4)</text>
+<text x="395.681" y="302.362" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="432.276" y="342.617" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(1,2)</text>
+<text x="501.808" y="397.510" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="525.595" y="397.510" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(2,1)</text>
+<text x="106.576" y="615.254" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">D</text>
+<text x="79.129" y="576.829" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(-2,-1)</text>
+<text x="578.659" y="578.659" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">E</text>
+<text x="617.084" y="578.659" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(3,-1)</text>
+</svg>
