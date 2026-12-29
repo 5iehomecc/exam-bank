@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1100" height="320" fill="white"/>
+<line x1="45.413" y1="148.356" x2="1054.587" y2="148.356" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="181.263" cy="148.356" r="3.493" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="285.266" cy="148.356" r="3.493" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="569.407" cy="148.356" r="3.493" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="853.548" cy="148.356" r="3.493" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="957.551" cy="148.356" r="3.493" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="427.337" y1="167.763" x2="427.337" y2="128.948" stroke="#e74c3c" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="711.478" y1="167.763" x2="711.478" y2="128.948" stroke="#e74c3c" stroke-width="2.660" stroke-linecap="butt"/>
+<line x1="1054.587" y1="148.356" x2="1066.231" y2="148.356" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="1105.046,148.356 1066.231,137.194 1066.231,159.517" fill="black" stroke="none"/>
+<text x="181.263" y="86.253" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="181.263" y="233.747" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">0</text>
+<text x="285.266" y="233.747" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">C</text>
+<text x="569.407" y="86.253" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">A</text>
+<text x="569.407" y="233.747" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">1</text>
+<text x="853.548" y="86.253" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">B</text>
+<text x="853.548" y="233.747" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">√3</text>
+<text x="957.551" y="233.747" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262"></text>
+<text x="957.551" y="86.253" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">2</text>
+<text x="427.337" y="86.253" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262"></text>
+</svg>
