@@ -105,12 +105,14 @@ class Fig:
     def right_angle(self, Pp, q1, q2, size=0.045, color="0.3", width=1.2, z=2):
         # size 为数据坐标单位; 像素自适应边长目标 17-19px(≈15pt 字高), 小坐标跨度图
         # 固定值会被放大, 出图目检偏大即调小 size (见 SKILL.md v2 直角标记口径).
-        self._prims.append(dict(t="path", pts=_ra_pts(Pp, q1, q2, size),
+        self._prims.append(dict(t="path", kind="ra", pts=_ra_pts(Pp, q1, q2, size),
+                                v=P(*Pp), q1=P(*q1), q2=P(*q2),
                                 color=color, width=width, dash=None, z=z, closed=False))
         return self
 
     def arc(self, Pp, q1, q2, r, color="dimgray", width=1.7, z=2):
-        self._prims.append(dict(t="path", pts=_arc_pts(Pp, q1, q2, r),
+        self._prims.append(dict(t="path", kind="arc", pts=_arc_pts(Pp, q1, q2, r),
+                                v=P(*Pp), q1=P(*q1), q2=P(*q2),
                                 color=color, width=width, dash=None, z=z, closed=False))
         return self
 
@@ -225,8 +227,13 @@ class Fig:
                 if pr["closed"]:
                     d += " Z"
                 da = ' stroke-dasharray="%s"' % pr["dash"] if pr["dash"] else ""
-                s.append('<path d="%s" fill="none" stroke="%s" stroke-width="%.3f"%s '
-                         'stroke-linejoin="round"/>' % (d, c, pr["width"] * PT, da))
+                meta = ""
+                if pr.get("kind") in ("arc", "ra") and "v" in pr:
+                    vx, vy = M(pr["v"]); a1x, a1y = M(pr["q1"]); a2x, a2y = M(pr["q2"])
+                    meta = (' data-kind="%s" data-vertex="%.3f,%.3f" data-v1="%.3f,%.3f" data-v2="%.3f,%.3f"'
+                            % (pr["kind"], vx, vy, a1x, a1y, a2x, a2y))
+                s.append('<path d="%s" fill="none" stroke="%s" stroke-width="%.3f"%s%s '
+                         'stroke-linejoin="round"/>' % (d, c, pr["width"] * PT, da, meta))
             elif pr["t"] == "label":
                 x, y = M(pr["p"])
                 fs = pr["size"] * PT

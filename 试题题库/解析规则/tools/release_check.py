@@ -5,7 +5,8 @@
   1. check_callout.py          四段 callout 结构与折叠行        （--dir）
   2. verify_imgs.py            图片引用 / 孤儿 / 归属 / HTML 残留 （--vol）
   3. check_label_clearance.py   SVG 标签避让（默认连解析 FIG 一起扫）（--vol --all）
-  4. pdf2md/pdf2md_verify.py   $ 配对 / 填空线 / 圈号 / 残留 $$ / 行尾空白（--dir）
+  4. check_geo_fig.py          几何 FIG 角弧/直角/标签归属自检   （--vol）
+  5. pdf2md/pdf2md_verify.py   $ 配对 / 填空线 / 圈号 / 残留 $$ / 行尾空白（--dir）
 
 边界：本入口**只读**，不写回 MD、不打包 zip、不重建索引、不 git 提交；
 git 提交必须等用户明确「同步」授权（同 4.8.3 / 纪律）。
@@ -35,6 +36,8 @@ def steps_for(vol):
          ["--vol", vol]),
         ("label_clearance", os.path.join(HERE, "check_label_clearance.py"),
          ["--vol", vol, "--all"]),
+        ("geo_fig", os.path.join(HERE, "check_geo_fig.py"),
+         ["--vol", vol]),
         ("md_verify", os.path.join(PDF2MD, "pdf2md_verify.py"),
          ["--dir", vol]),
         ("answers", os.path.join(HERE, "check_answers.py"),
@@ -64,7 +67,7 @@ def summarize(out):
 def main():
     ap = argparse.ArgumentParser(description="阶段 B 交付前四闸门一键自检（只读）")
     ap.add_argument("--dir", required=True, help="卷夹绝对路径")
-    ap.add_argument("--skip", default="", help="逗号分隔跳过的闸门名：callout/verify_imgs/label_clearance/md_verify")
+    ap.add_argument("--skip", default="", help="逗号分隔跳过的闸门名：callout/verify_imgs/label_clearance/geo_fig/md_verify")
     ap.add_argument("--json", default=None, help="可选：汇总结果落盘为 JSON")
     args = ap.parse_args()
 
