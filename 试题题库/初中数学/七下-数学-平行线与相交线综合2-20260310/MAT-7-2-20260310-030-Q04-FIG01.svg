@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1200" height="540" fill="white"/>
+<polygon points="100.280,491.521 645.429,491.521 645.429,76.169 100.280,76.169" fill="#d7e6f8" stroke="#5b7fb0" stroke-width="1.596"/>
+<polygon points="100.280,197.314 127.971,197.314 127.971,76.169 100.280,76.169" fill="#ffffff" stroke="#5b7fb0" stroke-width="1.463"/>
+<polygon points="100.280,211.159 277.670,211.159 277.670,183.468 100.280,183.468" fill="#ffffff" stroke="#5b7fb0" stroke-width="1.463"/>
+<polygon points="263.825,279.518 291.515,279.518 291.515,197.314 263.825,197.314" fill="#ffffff" stroke="#5b7fb0" stroke-width="1.463"/>
+<polygon points="277.670,293.364 470.635,293.364 470.635,265.673 277.670,265.673" fill="#ffffff" stroke="#5b7fb0" stroke-width="1.463"/>
+<polygon points="456.790,491.521 484.480,491.521 484.480,279.518 456.790,279.518" fill="#ffffff" stroke="#5b7fb0" stroke-width="1.463"/>
+<polygon points="470.635,491.521 645.429,491.521 645.429,463.831 470.635,463.831" fill="#ffffff" stroke="#5b7fb0" stroke-width="1.463"/>
+<line x1="100.280" y1="491.521" x2="645.429" y2="491.521" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="645.429" y1="491.521" x2="645.429" y2="76.169" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="645.429" y1="76.169" x2="100.280" y2="76.169" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="100.280" y1="76.169" x2="100.280" y2="491.521" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<path d="M 127.971 76.169 L 127.971 197.314 L 277.670 197.314 L 277.670 279.518 L 470.635 279.518 L 470.635 477.676 L 645.429 477.676" fill="none" stroke="#9b59b6" stroke-width="1.862" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<polygon points="827.145,413.642 1138.659,413.642 1138.659,191.256 827.145,191.256" fill="#d7e6f8" stroke="#5b7fb0" stroke-width="1.596"/>
+<line x1="372.855" y1="236.253" x2="372.855" y2="255.290" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="372.855,266.539 376.089,255.290 369.620,255.290" fill="black" stroke="none"/>
+<line x1="372.855" y1="357.397" x2="372.855" y2="338.360" stroke="black" stroke-width="2.128" stroke-linecap="round"/>
+<polygon points="372.855,327.111 369.620,338.360 376.089,338.360" fill="black" stroke="none"/>
+<line x1="680.042" y1="283.845" x2="768.304" y2="283.845" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="783.879,283.845 768.304,279.366 768.304,288.324" fill="black" stroke="none"/>
+<text x="372.855" y="48.479" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">长 21 米</text>
+<text x="61.341" y="283.845" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">宽 16 米</text>
+<text x="195.465" y="149.721" font-size="13.300" font-weight="normal" fill="#9b59b6" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="5.586">小路宽 1 米</text>
+<text x="178.159" y="387.683" font-size="13.300" font-weight="normal" fill="#5b7fb0" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="5.586">下块草坪</text>
+<text x="437.753" y="132.415" font-size="13.300" font-weight="normal" fill="#5b7fb0" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="5.586">上块草坪</text>
+<text x="372.855" y="383.356" font-size="13.300" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="5.586">平移靠拢</text>
+<text x="982.902" y="163.566" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">长 21 米</text>
+<text x="783.879" y="302.449" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">宽 15 米</text>
+<text x="982.902" y="302.449" font-size="14.630" font-weight="bold" fill="#5b7fb0" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="6.145">面积 = 21×15 = 315 m²</text>
+</svg>
