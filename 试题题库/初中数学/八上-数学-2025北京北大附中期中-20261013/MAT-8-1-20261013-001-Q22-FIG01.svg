@@ -42,11 +42,17 @@
 <text x="1098.398" y="666.522" font-size="25.92" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.22" font-weight="normal">x</text>
 <text x="595.174" y="58.427" font-size="25.92" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.22" font-weight="normal">y</text>
 <text x="640.566" y="149.993" font-size="25.92" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.22" font-weight="normal">A</text>
+<text x="640.57" y="125.50" font-size="20.00" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4.80" font-weight="normal">(1,6)</text>
 <text x="280.561" y="498.259" font-size="25.92" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.22" font-weight="normal">B</text>
+<text x="280.56" y="526.76" font-size="20.00" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4.80" font-weight="normal">(-3,2)</text>
 <text x="847.960" y="345.648" font-size="25.92" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.22" font-weight="normal">C</text>
+<text x="873.50" y="349.56" font-size="20.00" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4.80" font-weight="normal">(3,4)</text>
 <text x="640.566" y="1177.572" font-size="24.58" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.90" font-weight="normal">A′</text>
+<text x="640.57" y="1202.10" font-size="20.00" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4.80" font-weight="normal">(1,-6)</text>
 <text x="274.300" y="819.133" font-size="24.58" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.90" font-weight="normal">B′</text>
+<text x="274.30" y="846.13" font-size="20.00" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4.80" font-weight="normal">(-3,-2)</text>
 <text x="850.308" y="975.657" font-size="24.58" fill="#3882BB" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.90" font-weight="normal">C′</text>
+<text x="875.80" y="975.66" font-size="20.00" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4.80" font-weight="normal">(3,-4)</text>
 <text x="468.390" y="599.999" font-size="24.58" fill="#CF4D5D" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.90" font-weight="normal">Q(-1,0)</text>
 <circle cx="484.042" cy="662.609" r="9.000" stroke="#CF4D5D" stroke-width="3.26" fill="#CF4D5D" />
 </svg>

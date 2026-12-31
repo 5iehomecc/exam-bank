@@ -22,8 +22,13 @@
 <text x="653.544" y="778.695" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">x</text>
 <text x="99.246" y="68.665" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">y</text>
 <text x="392.232" y="778.695" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">A</text>
+<text x="392.232" y="808.695" font-size="12.10" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78">(6,0)</text>
 <text x="550.603" y="778.695" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">D</text>
+<text x="550.603" y="808.695" font-size="12.10" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78">(9,0)</text>
 <text x="49.095" y="110.897" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">C</text>
+<text x="49.095" y="80.897" font-size="12.10" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78">(0,12)</text>
 <text x="49.095" y="277.187" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">E</text>
+<text x="49.095" y="307.187" font-size="12.10" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78">(0,9)</text>
 <text x="582.278" y="269.268" font-size="15.75" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78" font-weight="normal">B</text>
+<text x="612.278" y="269.268" font-size="12.10" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="3.78">(9,9)</text>
 </svg>

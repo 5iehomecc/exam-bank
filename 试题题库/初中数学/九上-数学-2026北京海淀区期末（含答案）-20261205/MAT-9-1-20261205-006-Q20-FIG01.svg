@@ -28,10 +28,15 @@
 <line x1="608.000" y1="575.140" x2="218.838" y2="315.699" stroke="#1A1A1A" stroke-width="4.05" stroke-dasharray="6 4" stroke-linecap="butt" />
 <line x1="218.838" y1="315.699" x2="478.279" y2="834.581" stroke="#1A1A1A" stroke-width="4.05" stroke-dasharray="6 4" stroke-linecap="butt" />
 <text x="439.363" y="870.902" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">A</text>
+<text x="439.36" y="900.90" font-size="21.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.00">(1,2)</text>
 <text x="762.61" y="1003.22" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">B</text>
+<text x="762.61" y="1033.22" font-size="21.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.00">(3,1)</text>
 <text x="1036.08" y="550.25" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">C</text>
+<text x="1036.08" y="520.25" font-size="21.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.00">(5,4)</text>
 <text x="527.14" y="551.15" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">B₁</text>
+<text x="630.00" y="551.15" font-size="21.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.00">(2,4)</text>
 <text x="193.95" y="274.19" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">C₁</text>
+<text x="193.95" y="244.19" font-size="21.00" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="5.00">(-1,6)</text>
 <text x="1152.826" y="1055.106" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">x</text>
 <text x="393.961" y="147.062" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">y</text>
 <text x="312.237" y="1130.344" font-size="27.36" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="6.57">O</text>

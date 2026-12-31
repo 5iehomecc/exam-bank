@@ -17,13 +17,21 @@
 <line x1="857.801" y1="915.269" x2="1301.783" y2="915.269" stroke="#1A1A1A" stroke-width="5.87" stroke-linecap="butt" />
 <text x="823.12" y="838.95" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">O</text>
 <text x="382.74" y="838.95" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">A</text>
+<text x="382.74" y="868.95" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(-2,0)</text>
 <text x="1106.43" y="838.95" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">B</text>
+<text x="1106.43" y="868.95" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(1,0)</text>
 <text x="817.843" y="582.282" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">C₁</text>
+<text x="817.843" y="612.282" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(0,1)</text>
 <text x="1336.46" y="582.28" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">D₁</text>
+<text x="1336.46" y="612.282" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(2,1)</text>
 <text x="817.843" y="360.291" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">C₂</text>
+<text x="817.843" y="390.291" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(0,2)</text>
 <text x="1336.46" y="360.29" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">D₂</text>
+<text x="1336.46" y="390.29" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(2,2)</text>
 <text x="817.843" y="915.269" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">C₃</text>
+<text x="817.843" y="945.269" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(0,-½)</text>
 <text x="1336.46" y="915.27" font-size="39.60" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="9.50" font-weight="normal">D₃</text>
+<text x="1336.46" y="945.27" font-size="30.50" font-weight="normal" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="7.30">(2,-½)</text>
 <text x="1483.90" y="820.31" font-size="35.20" fill="#595959" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.45" font-weight="normal">x</text>
 <text x="884.440" y="53.944" font-size="35.20" fill="#595959" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="8.45" font-weight="normal">y</text>
 </svg>

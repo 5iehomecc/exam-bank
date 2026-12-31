@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="720" height="220" fill="white"/>
+<!-- 数轴主线 -->
+<line x1="40" y1="110" x2="652" y2="110" stroke="black" stroke-width="1.8" stroke-linecap="butt"/>
+<!-- 右端箭头 -->
+<polygon points="668,110 652,105.5 652,114.5" fill="black" stroke="none"/>
+<!-- 整数刻度 -->
+<line x1="50" y1="104" x2="50" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="106" y1="104" x2="106" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="162" y1="104" x2="162" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="218" y1="104" x2="218" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="274" y1="104" x2="274" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="330" y1="104" x2="330" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="386" y1="104" x2="386" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="442" y1="104" x2="442" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="498" y1="104" x2="498" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="554" y1="104" x2="554" y2="116" stroke="black" stroke-width="1.5"/>
+<line x1="610" y1="104" x2="610" y2="116" stroke="black" stroke-width="1.5"/>
+<!-- 解集区间门形框：两端竖线向上、顶部横线悬空在轴线上方，轴线不加粗 -->
+<line x1="302" y1="110" x2="302" y2="72" stroke="black" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="442" y1="110" x2="442" y2="72" stroke="black" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="302" y1="72" x2="442" y2="72" stroke="black" stroke-width="1.8" stroke-linecap="butt"/>
+<!-- 开端 -½ 空心圆（压在轴线上） -->
+<circle cx="302" cy="110" r="5.5" stroke="#000000" stroke-width="1.8" fill="#FFFFFF"/>
+<!-- 闭端 2 实心圆（压在轴线上） -->
+<circle cx="442" cy="110" r="5.5" stroke="#000000" stroke-width="1.8" fill="#000000"/>
+<!-- 整数刻度数字 -->
+<text x="50" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">-5</text>
+<text x="106" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">-4</text>
+<text x="162" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">-3</text>
+<text x="218" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">-2</text>
+<text x="274" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">-1</text>
+<text x="330" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="386" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="442" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="498" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="554" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="610" y="142" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">5</text>
+<!-- 开端标注 -½ -->
+<text x="302" y="166" font-size="13" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central">-½</text>
+</svg>
