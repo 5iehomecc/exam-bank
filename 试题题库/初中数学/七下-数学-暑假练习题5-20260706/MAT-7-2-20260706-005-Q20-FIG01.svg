@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 1280" width="1152" height="1280" font-family="sans-serif, 'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1152" height="1280" fill="white"/>
+<line x1="103.722" y1="1227.156" x2="103.722" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="231.365" y1="1227.156" x2="231.365" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="359.008" y1="1227.156" x2="359.008" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="486.650" y1="1227.156" x2="486.650" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="614.293" y1="1227.156" x2="614.293" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="741.935" y1="1227.156" x2="741.935" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="869.578" y1="1227.156" x2="869.578" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="997.221" y1="1227.156" x2="997.221" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="1227.156" x2="997.221" y2="1227.156" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="1099.513" x2="997.221" y2="1099.513" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="971.871" x2="997.221" y2="971.871" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="844.228" x2="997.221" y2="844.228" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="716.586" x2="997.221" y2="716.586" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="588.943" x2="997.221" y2="588.943" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="461.300" x2="997.221" y2="461.300" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="333.658" x2="997.221" y2="333.658" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="206.015" x2="997.221" y2="206.015" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="78.373" x2="997.221" y2="78.373" stroke="#cfd8dc" stroke-width="1.330" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<line x1="103.722" y1="588.943" x2="1048.278" y2="588.943" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<line x1="614.293" y1="1227.156" x2="614.293" y2="52.844" stroke="black" stroke-width="2.394" stroke-linecap="butt"/>
+<circle cx="614.293" cy="206.015" r="7.659" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="231.365" cy="333.658" r="7.659" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="869.578" cy="461.300" r="7.659" stroke="black" stroke-width="1.995" fill="black"/>
+<circle cx="231.365" cy="1099.513" r="7.659" stroke="black" stroke-width="1.995" fill="black"/>
+<line x1="997.221" y1="588.943" x2="1032.961" y2="588.943" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="1048.278,588.943 1032.961,584.538 1032.961,593.347" fill="black" stroke="none"/>
+<line x1="614.293" y1="103.901" x2="614.293" y2="68.161" stroke="black" stroke-width="2.394" stroke-linecap="round"/>
+<polygon points="614.293,52.844 609.888,68.161 618.697,68.161" fill="black" stroke="none"/>
+<text x="639.821" y="193.251" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">清华</text>
+<text x="639.821" y="226.438" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(0,3)</text>
+<text x="256.893" y="320.893" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">北大</text>
+<text x="256.893" y="354.081" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(-3,2)</text>
+<text x="895.107" y="448.536" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">地大</text>
+<text x="895.107" y="481.723" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(2,1)</text>
+<text x="256.893" y="1086.749" font-size="17.290" font-weight="bold" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">人大</text>
+<text x="256.893" y="1119.936" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">(-3,-4)</text>
+<text x="596.423" y="611.919" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">O</text>
+<text x="1035.513" y="588.943" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">x</text>
+<text x="632.163" y="65.608" font-size="17.290" font-weight="normal" fill="black" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke" stroke="white" stroke-width="7.262">y</text>
+</svg>
