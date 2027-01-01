@@ -13,12 +13,12 @@ geo.py —— 几何图渲染小库 (解耦: 算坐标 / 画图 / 数值自校�
   A = P(0,0); B=P(1,0); ...          # 你的 numpy 坐标 (list/ndarray/tuple 都行)
   fig = Fig(figsize=(11,8))
   fig.line(A,B).line(A,C)...          # 画边
-  fig.circle(O,R, color="#9b59b6", dash="9 6")
-  fig.fill([O,C,E,G], fill="#d7e6f8", stroke="#5b7fb0")
+  fig.circle(O,R, color="#7C3AED", dash="7 5")
+  fig.fill([O,C,E,G], fill="#F1F5F9")
   fig.right_angle(E,D,C)              # 直角标记
   fig.arc(A,B,C, r=0.26)              # 角弧 ∠BAC
-  fig.highlight(B,F, color="#e74c3c", width=4.6)   # 关键线段加粗着色
-  fig.label(A,"A").label((B+F)/2,"BF", color="#e74c3c", dy=0.1)
+  fig.highlight(B,F, color="#DC2626", width=2.2)   # 关键线段
+  fig.label(A,"A", italic=True).label((B+F)/2,"BF", color="#DC2626", dy=0.1)
   fig.svg("fig.svg"); fig.png("fig.png")
 
   rep = Report(); rep.ok("DE=AB", abs(DE-AB)<1e-9); rep.print_all()
@@ -79,7 +79,7 @@ class Fig:
         self._dpi = dpi
 
     # ---------------- 绘图原语 (链式) ----------------
-    def line(self, p, q, color="black", width=1.8, dash=None, z=0, cap="butt"):
+    def line(self, p, q, color="#111827", width=2.3, dash=None, z=0, cap="round"):
         self._prims.append(dict(t="line", p=P(*p), q=P(*q), color=color,
                                 width=width, dash=dash, z=z, cap=cap))
         return self
@@ -92,12 +92,12 @@ class Fig:
                                 width=width, dash=dash, z=z, fill=fill))
         return self
 
-    def fill(self, pts, fill="#d7e6f8", stroke=None, width=1.2, z=0):
+    def fill(self, pts, fill="#F1F5F9", stroke=None, width=1.2, z=0):
         self._prims.append(dict(t="poly", pts=[P(*p) for p in pts], fill=fill,
                                 stroke=stroke, width=width, z=z))
         return self
 
-    def path(self, pts, color="black", width=1.8, dash=None, z=0, closed=False):
+    def path(self, pts, color="#111827", width=2.3, dash=None, z=0, closed=False):
         self._prims.append(dict(t="path", pts=[P(*p) for p in pts], color=color,
                                 width=width, dash=dash, z=z, closed=closed))
         return self
@@ -110,14 +110,14 @@ class Fig:
                                 color=color, width=width, dash=None, z=z, closed=False))
         return self
 
-    def arc(self, Pp, q1, q2, r, color="dimgray", width=1.7, z=2):
+    def arc(self, Pp, q1, q2, r, color="#7C3AED", width=1.6, z=2):
         self._prims.append(dict(t="path", kind="arc", pts=_arc_pts(Pp, q1, q2, r),
                                 v=P(*Pp), q1=P(*q1), q2=P(*q2),
                                 color=color, width=width, dash=None, z=z, closed=False))
         return self
 
-    def highlight(self, p, q, color="#e74c3c", width=4.6, z=3):
-        """关键线段加粗覆盖 (圆头)."""
+    def highlight(self, p, q, color="#DC2626", width=2.2, z=3):
+        """关键线段覆盖 (圆头)."""
         return self.line(p, q, color=color, width=width, z=z, cap="round")
 
     def arrow(self, p, q, color="black", width=1.8, head=0.09, half=0.28, z=2, line=True):
@@ -129,9 +129,9 @@ class Fig:
                                 width=width, head=head, half=half, z=z, line=line))
         return self
 
-    def label(self, p, text, color="black", size=13, dx=0.0, dy=0.0, z=5, weight="normal"):
+    def label(self, p, text, color="black", size=13.5, dx=0.0, dy=0.0, z=5, weight="bold", italic=False):
         self._prims.append(dict(t="label", p=P(*p) + np.array([dx, dy]), text=str(text),
-                                color=color, size=size, z=z, weight=weight))
+                                color=color, size=size, z=z, weight=weight, italic=italic))
         return self
 
     def seg_label(self, mid, p, q, dist=0.12, side=+1, text="", color="black", size=13, z=5):
@@ -183,8 +183,8 @@ class Fig:
 
         s = []
         s.append('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" '
-                 'width="%d" height="%d" font-family="sans-serif, %s">'
-                 % (pw_in, ph_in, pw_in, ph_in, "'Microsoft YaHei','SimHei',sans-serif"))
+                 'width="%d" height="%d" font-family="\'Times New Roman\',Georgia,\'Microsoft YaHei\',serif">'
+                 % (pw_in, ph_in, pw_in, ph_in))
         s.append('<rect x="0" y="0" width="%d" height="%d" fill="%s"/>' % (pw_in, ph_in, bg))
         PT = 1.33  # pt -> px @96dpi
 
@@ -237,11 +237,12 @@ class Fig:
             elif pr["t"] == "label":
                 x, y = M(pr["p"])
                 fs = pr["size"] * PT
+                italic = ' font-style="italic"' if pr.get("italic") else ""
                 # 用 paint-order:stroke 画白色光晕, 充当标签底, 无需量测文字宽度
-                s.append('<text x="%.3f" y="%.3f" font-size="%.3f" font-weight="%s" fill="%s" '
+                s.append('<text x="%.3f" y="%.3f" font-size="%.3f" font-weight="%s"%s fill="%s" '
                          'text-anchor="middle" dominant-baseline="central" '
                          'style="paint-order:stroke" stroke="%s" stroke-width="%.3f">%s</text>'
-                         % (x, y, fs, pr.get("weight", "normal"), c, bg, fs * 0.42,
+                         % (x, y, fs, pr.get("weight", "bold"), italic, c, bg, fs * 0.42,
                             _escape(pr["text"])))
         s.append("</svg>")
         with open(path, "w", encoding="utf-8") as f:
@@ -302,7 +303,8 @@ class Fig:
             elif pr["t"] == "label":
                 ax.text(pr["p"][0], pr["p"][1], pr["text"], ha="center", va="center",
                         fontsize=pr["size"], color=c, zorder=pr["z"],
-                        fontweight=pr.get("weight", "normal"),
+                        fontweight=pr.get("weight", "bold"),
+                        fontstyle="italic" if pr.get("italic") else "normal",
                         bbox=dict(boxstyle="round,pad=0.14", fc=bg, ec="none", alpha=0.92))
         ax.set_xlim(xmin - pad, xmax + pad); ax.set_ylim(ymin - pad, ymax + pad)
         fig.savefig(path, bbox_inches="tight", facecolor=bg)

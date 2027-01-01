@@ -136,8 +136,13 @@ def check_svg(path):
         # 像素距离随缩放放大，归属阈值放宽到 6*fs，避免把角号误判为无关文字。
         same_color = [a for a in arcs if a["color"] == lab["color"]]
         pool = same_color if same_color else arcs
+        # 同顶点同色有多条弧时，优先配到标签落进其楔形内的那条，
+        # 避免按顶点最近距离错配到相邻等分弧而误报"出角外"
+        inside = [a for a in pool if a["kind"] == "arc"
+                  and _in_wedge(a["v"], a["v1"], a["v2"], pt)[0]]
+        cand = inside if inside else pool
         best, best_d = None, None
-        for arc in pool:
+        for arc in cand:
             d = ((pt[0] - arc["v"][0]) ** 2 + (pt[1] - arc["v"][1]) ** 2) ** 0.5
             if best_d is None or d < best_d:
                 best, best_d = arc, d
@@ -175,12 +180,12 @@ def check_svg(path):
     cluster_tol = 0.04 * min(vw, vh)
     used = [False] * len(arcs)
     for i, a in enumerate(arcs):
-        if used[i]:
+        if used[i] or a["kind"] == "ra":
             continue
         group = [a]
         used[i] = True
         for j in range(i + 1, len(arcs)):
-            if used[j]:
+            if used[j] or arcs[j]["kind"] == "ra":
                 continue
             b = arcs[j]
             if ((a["v"][0] - b["v"][0]) ** 2 + (a["v"][1] - b["v"][1]) ** 2) ** 0.5 <= cluster_tol:
@@ -189,7 +194,10 @@ def check_svg(path):
         if len(group) < 2:
             continue
         colors = [g["color"] for g in group]
-        if len(colors) > 2 and len(set(colors)) < len(colors):
+        cnt = {}
+        for c in colors:
+            cnt[c] = cnt.get(c, 0) + 1
+        if max(cnt.values()) > 2:
             warns.append("同顶点同色弧 %d 条（>2），相邻角应分色 顶点 %s"
                          % (len(colors), "%.0f,%.0f" % a["v"]))
     return warns, len(arcs), len(labels)
