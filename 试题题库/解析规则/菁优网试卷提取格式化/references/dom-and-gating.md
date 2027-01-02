@@ -30,7 +30,7 @@
 
 ## 3. 结构化提取片段（bu.js）
 
-在「组卷详情」页签执行，返回 `{sections, meta}` 落盘为临时 JSON：
+在「组卷详情」页签执行，返回 `{sections, meta}` 落盘到临时工作区对应批次目录：
 
 ```js
 (() => {
@@ -61,7 +61,7 @@
 ```
 
 - 全局题号按文档顺序从 1 连续编号；`fieldset` 内局部序号会重置，不要用局部序号。
-- 提取后把 JSON 写入临时目录（如 `%TEMP%\jyeoo_paper.json`），再交给 `scripts/jyeoo_html_to_md.js` 转换。
+- 提取后把 JSON 写入临时工作区（如 `试题题库/【待处理】/【临时工作区】/jyeoo_paper/jyeoo_paper.json`），再交给 `scripts/jyeoo_html_to_md.js` 转换。
 
 ## 4. 门禁判定（答案/解析不可见）
 

@@ -25,7 +25,7 @@ description: 从出卷网（chujuan.cn，21cnjy 后端）试卷详情页识别�
 
 ### 步骤 1：直抓页面
 
-1. 用匿名 HTTP GET 保存详情页 HTML 到临时目录（如 `%TEMP%\chujuan_paper1\page.html`）；无需登录、无挑战脚本。
+1. 用匿名 HTTP GET 保存详情页 HTML 到临时工作区（如 `试题题库/【待处理】/【临时工作区】/chujuan_paper1/page.html`）；无需登录、无挑战脚本。
 2. 记录页面元信息：试卷标题、年级学期、考试类型、发布日期（`format_examine_time`）、题量。
 
 ### 步骤 2：探查结构并判定门禁
@@ -70,7 +70,7 @@ node <skill目录>/scripts/chujuan_html_to_md.js <page.html> <out.json>
 
 - Node：本机 Node v22（PATH 中 `node` 可用）。
 - Python：PATH 中 `python` 是 Windows 商店占位程序，不可用；PDF 渲染走 `uv run --python 3.12 --with pymupdf python <脚本>.py`。
-- 临时文件放 `%TEMP%`，不进 vault；技能目录内不放运行产物。
+- 临时文件放 `试题题库/【待处理】/【临时工作区】/<批次名>/`（gitignore 不入库），不进 vault；技能目录内不放运行产物。
 - 页面选择器/JSON 字段若失效（改版），先在保存的 HTML 中重新定位 `paper_detail` 结构，再回写 `references/dom-and-gating.md`。
 
 ## 参考文件

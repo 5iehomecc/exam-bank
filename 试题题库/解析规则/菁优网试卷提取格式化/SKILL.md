@@ -31,7 +31,7 @@ description: 从菁优网（jyeoo.com）分享的试卷/组卷页面识别并提
 
 ### 步骤 3：结构化提取
 
-1. 用 `references/dom-and-gating.md` 第 3 节的 bu.js 片段遍历 `.zjqPaperDetail`：分节标题 + 每题 `label/cate/reportid/qid/stemHTML/img`，写入临时 JSON（`%TEMP%\jyeoo_paper.json`）。
+1. 用 `references/dom-and-gating.md` 第 3 节的 bu.js 片段遍历 `.zjqPaperDetail`：分节标题 + 每题 `label/cate/reportid/qid/stemHTML/img`，写入临时 JSON（`试题题库/【待处理】/【临时工作区】/jyeoo_paper/jyeoo_paper.json`）。
 2. 全局题号按文档顺序从 1 连续编号；记录试卷标题、发布时间、标签、作者。
 
 ### 步骤 4：运行转换器生成中间稿
@@ -51,7 +51,7 @@ node <skill目录>/scripts/jyeoo_html_to_md.js <输入.json> <输出.json>
 
 ### 步骤 6：配图目检与机械校验
 
-1. 下载全部配图到临时目录，逐张 Read 目检：构型与题干一致、无缺图错图、多图组合保持一题一图。
+1. 下载全部配图到临时工作区对应批次目录，逐张 Read 目检：构型与题干一致、无缺图错图、多图组合保持一题一图。
 2. 跑 `references/output-format.md` 第 5 节校验清单：题数=配图数、0 HTML 残留、0 裸圈数、0 非法填空线、无 callout、无本地图引用。
 
 ### 步骤 7：落盘与交付报告
@@ -69,7 +69,7 @@ node <skill目录>/scripts/jyeoo_html_to_md.js <输入.json> <输出.json>
 ## 环境事实
 
 - Node：本机 Node v22（`C:\Users\LSSTUDIO\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\node\node.exe`）；若路径失效，用 PATH 中可用的 `node`。
-- 临时文件放 `%TEMP%`，不进 vault；技能目录内不放运行产物。
+- 临时文件放 `试题题库/【待处理】/【临时工作区】/<批次名>/`（gitignore 不入库），不进 vault；技能目录内不放运行产物。
 - 页面选择器若失效（改版），先在浏览器快照中重新定位容器与题目外壳，再回写 `references/dom-and-gating.md`。
 
 ## 参考文件

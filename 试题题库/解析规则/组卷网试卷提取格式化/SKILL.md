@@ -32,7 +32,7 @@ description: 从组卷网（zujuan.xkw.com / xkw.com）组卷详情页识别并�
 ### 步骤 3：结构化提取
 
 1. 用 `references/dom-and-gating.md` 第 3 节的 bu.js 片段按文档顺序遍历：分节标题 `h4.sec-title` 与题目 `.tk-quest-item` 合并排序，每题采集 `questionid/source/type/difficulty/tag/stemHTML/options/images`。
-2. 全局题号按文档顺序从 1 连续编号；落盘临时 JSON（`%TEMP%\zujuan_paper1\input.json`，目录名按批次递增）。
+2. 全局题号按文档顺序从 1 连续编号；落盘临时 JSON（`试题题库/【待处理】/【临时工作区】/zujuan_paper1/input.json`，目录名按批次递增）。
 
 ### 步骤 4：运行转换器生成中间稿
 
@@ -52,7 +52,7 @@ node <skill目录>/scripts/zujuan_html_to_md.js <输入.json> <输出.json>
 
 ### 步骤 6：配图目检与机械校验
 
-1. 下载全部配图到临时目录，逐张 Read 目检：构型与题干一致、无缺图错图；**公式碎片图尺寸很小（常约 40×14px），需放大 4–5 倍后再辨认**。
+1. 下载全部配图到临时工作区对应批次目录，逐张 Read 目检：构型与题干一致、无缺图错图；**公式碎片图尺寸很小（常约 40×14px），需放大 4–5 倍后再辨认**。
 2. 跑 `references/output-format.md` 第 5 节校验清单：题数=配图数、0 HTML 残留、0 裸圈数、0 非法填空线、无 callout、无本地图引用。
 
 ### 步骤 7：落盘与交付报告
@@ -70,7 +70,7 @@ node <skill目录>/scripts/zujuan_html_to_md.js <输入.json> <输出.json>
 ## 环境事实
 
 - Node：本机 Node v22（PATH 中 `node` 可用）；若路径失效，用沙箱运行时内置 node。
-- 临时文件放 `%TEMP%`，不进 vault；技能目录内不放运行产物。
+- 临时文件放 `试题题库/【待处理】/【临时工作区】/<批次名>/`（gitignore 不入库），不进 vault；技能目录内不放运行产物。
 - 页面选择器若失效（改版），先在浏览器快照中重新定位容器与题目外壳，再回写 `references/dom-and-gating.md`。
 
 ## 参考文件
