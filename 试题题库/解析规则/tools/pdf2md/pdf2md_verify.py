@@ -16,6 +16,10 @@ import sys
 
 CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
 PUNCT_AFTER_BLANK = "；;。，,.!！?？)）"
+# 填空线硬伤：多下划线、左侧/右侧紧贴字母/数字/$/括号/标点（汉字旁不强加，口径同 Rules 2.3 自动批修）
+RE_BLANK_RUN = re.compile(r"_{4,}")
+RE_BLANK_LEFT = re.compile(r"([A-Za-z0-9$（(【\[。．，,；;：:！!？?）)】\].])___")
+RE_BLANK_RIGHT = re.compile(r"___([A-Za-z0-9$）)】\]。．，,；;：:！!？?（(【\[\].])")
 
 
 def main():
@@ -47,10 +51,17 @@ def main():
                 bad.append((stem, i, "$ 单数", line[:70]))
             if "$$" in line:
                 bad.append((stem, i, "残留 $$", line[:70]))
-            for m in re.finditer(r"___([^ \n])", line):
-                if m.group(1) in PUNCT_AFTER_BLANK:
-                    bad.append((stem, i, "填空线缺空格",
-                                line[max(0, m.start() - 15):m.start() + 12]))
+            for m in RE_BLANK_RUN.finditer(line):
+                bad.append((stem, i, "填空线多下划线",
+                            line[max(0, m.start() - 15):m.start() + 12]))
+            for m in RE_BLANK_LEFT.finditer(line):
+                bad.append((stem, i, "填空线左缺空格",
+                            line[max(0, m.start() - 15):m.start() + 12]))
+            for m in RE_BLANK_RIGHT.finditer(line):
+                bad.append((stem, i, "填空线右缺空格",
+                            line[max(0, m.start() - 15):m.start() + 12]))
+            if line.lstrip().startswith("|") and "___" in line.replace("\\_\\_\\_", ""):
+                bad.append((stem, i, "表格内填空线应转义 \\_\\_\\_", line[:70]))
             for m in re.finditer("(?<!\\$)([%s])" % CIRCLE, line):
                 if line[:m.start()].count("$") % 2 == 0:
                     bad.append((stem, i, "圈数未包裹",
