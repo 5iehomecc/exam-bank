@@ -1767,6 +1767,7 @@ th1, th2 = (a1, a1+d) if d <= math.pi else (a2, a2 + 2*math.pi - d)
 14. **答案字段体检入口**：`check_answers.py --dir/--root` 只读扫每题【答案】：空值 / 选择题非单字母 / 真空占位（`略/待确认/?/TODO`）/ 超长候选；回溯兼容答案换行卷；豁免多问标记、证明 / 多解 / 开放列举、"见解析"；只做结构格式体检，不判数学对错，对错验算留模型层；已纳入 `release_check` 第六闸门。
 15. **frontmatter 元数据体检入口**：`check_frontmatter.py --dir/--root` 剥 BOM、兼容 CRLF 与单行/多行 YAML 列表，校验 `id/source/knowledge/tags`；FAIL＝缺 frontmatter / 缺 id / id 与文件名不一致；WARN＝跨卷撞号 dup-id、知识点未在对应学科体系标题收录、缺 tags/source、source 非双链、文件带 BOM；历史遗留 WARN 不阻断、不回改；已纳入 `release_check` 第七闸门。
 16. **索引对账入口**：`check_index.py` 对照 `questions.json` 与磁盘 `试题题库/`：孤儿条目（索引指向文件已删/移动）、漏索引、id 与文件名不一致判 FAIL；索引内 id 重复（跨卷撞号）、meta 计数不符判 WARN；不重建索引、不写盘；同步 / 打包前跑一次确认索引与磁盘一致。
+17. **跨主题经验索引**：格式口径、配图取舍、位图裁剪、验算挂起、协作复核等历史经验的结论汇总与 experience 条目回链，见同目录《【经验汇总-开工必读】.md》；每份新卷开工前先通读该文件。
 
 ### 7.5 写新卷时的最小动作序列
 
