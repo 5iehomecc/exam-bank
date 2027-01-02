@@ -336,11 +336,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 | 项 | 说明 |
 |---|---|
-| Python | 本机 `python` 可直接运行（已装 numpy / matplotlib / Pillow / PyMuPDF）；只有报「应用商店占位程序」时才用 uv：`uv run --python 3.12 --with numpy --with matplotlib python <脚本>.py`（出 SVG 只需 numpy，PNG 预览才需 matplotlib） |
+| Python（科学计算栈） | 带 numpy 2.5.5 / Pillow 13.0.0 / matplotlib 3.11.2 / PyMuPDF 2.2 / cv2 的是**专用 runtime**；命令行默认 `python` 可能落到干净环境（无上述包，import 报 `ModuleNotFoundError`）。专用解释器当前路径：`C:\Users\LSSTUDIO\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe`；base 哈希随运行时版本可能变化，探测法见下「Python runtime 选择」。纯标准库闸门（答案 / 前置 / 索引等）干净环境也能跑；缺栈兜底：`uv run --python 3.12 --with numpy --with matplotlib python <脚本>.py`（出 SVG 只需 numpy，PNG 预览才需 matplotlib） |
 | 工具目录 | `tools\`（22 个根脚本，见 2.7）、`tools\ocr\`（云 OCR，见 2.8）、`tools\pdf2md\`（PDF 直读，见 2.9）；几何库 `tools\geo.py` 为留档副本，运行时实际调用 geo-figure skill 副本 `C:\Users\LSSTUDIO\.claude\skills\geo-figure\scripts\geo.py`，更新需两处同步 |
 | Node | v22，运行 `scripts/jyeoo_html_to_md.js` / `zujuan_*` / `chujuan_*` 做 HTML→MD 转换 |
 | 题库网页应用 | 仓库根（相对本目录 `..\..\`）：`serve.ps1` 检索已拆分试题；`启动题库.bat` 单脚本启动，config 记录题库路径，关页即停；详见第一部分 |
 | 云盘副本 | 本目录的规则文件、知识点体系、技能摘要、`tools/geo.py` 与提取技能已同步一份到豆包云盘，便于在线查阅；`tools/geo.py`、转换器脚本需在本机 Python / Node 环境运行，在线副本仅作规则与格式参考 |
+
+**Python runtime 选择**：Doubao 沙箱可能挂多个 base 运行时，默认 `python` 不一定带科学计算栈。跑图片 / 绘图 / PDF 脚本前先确认依赖：`python -c "import numpy, PIL"`；报 `ModuleNotFoundError` 时，在 `C:\Users\LSSTUDIO\AppData\Local\Doubao\User Data\sandbox_runtime\bases\*\python\python.exe` 中逐个探测，能成功 `import numpy, PIL` 者即专用 runtime，用其全路径调用。各 base 的 `description.md` 不区分栈是否齐全，以 site-packages 实测为准；base 目录哈希随版本可能变，不要只记哈希。
 
 ### 2.7 工具集总览（`试题题库/解析规则/tools/`）
 
@@ -711,7 +713,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 
 #### 2.9.3 关键口径（详见手册）
 
-- **能力边界**：本机可用 pymupdf/numpy/PIL/matplotlib，不可用 paddleocr/cv2/scipy/torch/easyocr；**不要指望自动版面分析**，脚本只负责渲染、量墨迹，判断交给人。判定文本层：`pymupdf.open(pdf)` 看 `[(len(p.get_text()), len(p.get_images())) ...]`，纯图卷 `per=0`。
+- **能力边界**：专用 runtime 可用 pymupdf/numpy/PIL/matplotlib/cv2（工具链脚本不依赖 cv2，量墨迹仍走 numpy），不可用 paddleocr/scipy/torch/easyocr；**不要指望自动版面分析**，脚本只负责渲染、量墨迹，判断交给人。判定文本层：`pymupdf.open(pdf)` 看 `[(len(p.get_text()), len(p.get_images())) ...]`，纯图卷 `per=0`。
 - **三步定位法**：`band` 纵向切段（图注 / 图例 / 标号属图形本体须收入，题干文字行须排除，图例常是独立下一段要跨过空白取到末尾）；`xprobe` 横向切列（并排子图分别裁、上下叠放整块裁）；**目检不可省**，`review.png` 整张看完再交付。
 - **坐标 JSON 与卷归档**：`{"q":"Q03","idx":1,"page":1,"x0":...,"y0":...,"x1":...,"y1":...}`；文件名固定 `<前缀>-<题号>-P<两位图序>.png`，**改坐标只重跑 crop、不用动 MD**。
 - **机械验收**：`edge.py` 四边最外 1px 无墨迹、底 12 行 / 左 60 列无墨迹才算过；再逐图元点数（数轴解集横线 / 坐标系轴箭头刻度原点 / 统计图轴标题单位柱与扇形百分比 / 几何端点字母直角平行等长标记内部对角线 / 表格式选项同尺度）；红笔残迹被框边切断时 `dered.py` 区域擦除后重查 `edge.py`。
@@ -768,5 +770,6 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | 2026-12-30 | `tools/check_geo_fig.py`（新增）、`tools/geo.py` 导出元数据、`release_check.py` 纳入第四闸门 | 几何 FIG 角弧/直角/标签归属只读自检：标签出角楔形外、弧标颜色配反、同顶点相邻角未分色、直角边悬空四类告警；依赖 geo.py 写入的 `data-kind/data-vertex/data-v1/data-v2`，老 SVG 无元数据自动跳过不误报；直角落线独立遍历 | 把本轮反复返工的角标签错位/邻补配反/直角悬空从人工目检前置到机器闸门，减少人工审核漏网；点位/角度/板型/比例仍须人工对照原图 | 七下七章综合练习卷 14 张 FIG、40 处角弧/直角、103 标签 0 告警；出角外/颜色配反/直角悬空反例均可检出，真落线不误报；归档卷七闸全绿；git 仍待「同步」 |
 | 2027-01-02 | 仓库根 README、`【Skill-试卷格式化解析】.md`、`release_package.py`、`tools/` 清单 | 规则/工具结构与措辞梳理：版本号与索引规模对齐 v2.14.1 实测；工具表补 `fix_callout_format.py`，状态列历史卷基线改为“类型/归属”；阶段 B 口径对齐两层定稿位＋临时区交付包＋回收站；精简 2.7/2.8/2.9 历史试跑数字与日期绑定；命令占位统一 `<试卷文件夹>`；`release_package.py` help 残留 dist/ 文案更正 | 为多 AI 协作提供稳定、自包含的导航与清单；历史卷体检记录留痕于 2.11 旧行 | 22 个根脚本与 tools 目录实测一致；三站提取技能目录齐全；生效技能路径核实存在；未获「同步」不 commit/push |
 | 2027-01-02 | `tools/release_package.py`、README 2.7.2 表 | `--apply-clean` 由彻底删除改为送 Windows 回收站（PowerShell VB `FileSystem.DeleteFile/DeleteDirectory` + `SendToRecycleBin`，零第三方 Python 依赖，`-EncodedCommand` 传中文路径）；顺带修正清理范围：范围 A 卷内含 `.bak`/`_imgcheck.json`，范围 B tools 下仅清 `.pyc`/备份目录、保留 `*.bak` 回滚副本、不进 `ocr/cache` | 对齐“过程件送回收站（可恢复，不彻底抹除）”口径；消除 tools `.bak` 回滚副本被误清的既有缺陷 | 隔离测试卷 dry-run 清单正确；`--apply-clean` 退出码 0，正式产物与 tools `.bak` 保留、匹配项进回收站；`py_compile` 通过；未获「同步」不 commit/push |
+| 2027-01-02 | `tools/autocrop_images.py`、`tools/check_ledger.py`、README 2.6 / 2.9.3、`【Rules-数理化试卷】.md` | 修复 `autocrop_images.py` 残留重复 `collect` 旧定义覆盖新版、导致 `skipped(p)` 漏参 `root` 的 TypeError；删除 `check_ledger.py` 被覆盖不执行的旧版 `fuzzy_hit` 死代码（新版三元组与两处调用点一致）；补双 runtime 说明（专用栈全路径 + `bases\*\python\python.exe` 探测法），能力边界 cv2 口径更正为“可用、脚本不依赖” | 收口 `--root` 跳过逻辑时漏改一处调用；为多 AI 协作明确哪个 Python 带科学计算栈，避免默认干净环境误判缺依赖 | 专用 runtime 实跑 `image_quality_check` 2769 张：FAIL 9 / WARN 327 / OK 2433；`autocrop` dry-run 计划裁剪 19、跳过/失败 0、无错误、未写回；`check_ledger` 复跑正常；四个收口脚本跳过调用逐一核对；全 tools 无重复顶层定义；`py_compile` 通过；未获「同步」不 commit/push |
 
 > **文档维护原则**：仓库根 `README.md` 是题库应用与试卷解析工具链的唯一总入口；`tools/` 各子目录不再放独立 README，专题操作手册（如 pdf2md 手册）放在对应工具目录并在本文件 2.9 索引；规则细节以《【Rules-数理化试卷】》为准，本 README 只做导航与操作摘要，二者冲突时以 Rules 为准。

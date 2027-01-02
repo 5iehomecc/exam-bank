@@ -1319,8 +1319,7 @@ python tools/fidelity_check.py --md "<卷.md>" --ocr "<ocr目录>" --th 0.95 --j
 | 完整范例（可整份拷贝改条件） | `C:\Users\LSSTUDIO\.claude\skills\geo-figure\scripts\example_draw_fig25.py` |
 | 本地维护副本（`解析规则\tools\`，绘图时优先复制此份） | `解析规则\tools\geo.py` |
 
-**实测（2026-12-05）**：本机 `python` 可直接运行（已装 numpy 2.5.5 / matplotlib 3.11.2），
-  上面 `uv run` 两条命令照旧可用；只有 `python` 报"应用商店占位程序"类错误时才必须走 uv。
+**实测（2027-01-02）**：科学计算栈（numpy 2.5.5 / matplotlib 3.11.2 / Pillow 13.0.0 / PyMuPDF / cv2）装在专用 runtime；默认 `python` 可能落到干净环境而缺栈，探测方法与全路径调用见 README 2.6「Python runtime 选择」。上面 `uv run` 两条命令作为缺栈兜底照旧可用。
 
 - `fig.label(..., weight="bold")` 自 2026-12-05 版 `geo.py` 起支持（SVG 写 `font-weight`，
   PNG 预览走 matplotlib `fontweight`），用于端点字母加粗；若脚本报
