@@ -10,7 +10,7 @@
 角度/边长/点名字母等仍正常检测。
 
 用法:
-  python check_label_clearance.py --vol <卷夹> [--factor 0.8] [--all]
+  python check_label_clearance.py --vol <试卷文件夹> [--factor 0.8] [--all]
 默认只扫题干图 *-P*.svg；--all 连解析 FIG 一起扫。
 """
 import argparse

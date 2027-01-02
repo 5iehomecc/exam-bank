@@ -5,7 +5,7 @@
     python tools/verify_imgs.py                      # 默认扫描整个试题题库（各学科归档；跳过【待处理】临时区与 tools）
     python tools/verify_imgs.py --root <目录>         # 只扫某个目录（其下每个子文件夹视为一个卷夹）
     python tools/verify_imgs.py --root <目录> --csv out.csv
-    python tools/verify_imgs.py --vol <卷夹路径>       # 只扫单个卷夹
+    python tools/verify_imgs.py --vol <试卷文件夹>   # 只扫单个卷夹
 
 检查项：
   1. 逐题图数对账：原卷该题图片数 == Q 文件题干区 -P{nn} 引用数（去重）

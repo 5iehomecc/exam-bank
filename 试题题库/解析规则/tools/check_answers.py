@@ -16,7 +16,7 @@
 分级：empty 为 FAIL；其余为 WARN。退出码：存在 empty 为 1，仅 WARN 为 0；目录缺失 2。
 
 用法:
-  python check_answers.py --dir <卷夹>
+  python check_answers.py --dir <试卷文件夹>
   python check_answers.py --root <学科目录> [--json out.json]
 """
 import argparse
@@ -37,8 +37,13 @@ LONG_OK_RE = re.compile(r"证明|∵|begin\{cases\}|或|不唯一|等，|等\.|�
 MAX_LEN = 120
 
 
-def skipped(p: Path) -> bool:
-    return any(part in SKIP_PARTS for part in p.parts)
+def skipped(p: Path, root: Path) -> bool:
+    # 只判定相对 root 之下的路径段，避免 root 自身或祖先目录名命中而误跳
+    try:
+        rel = p.relative_to(root)
+    except ValueError:
+        return True
+    return any(part in SKIP_PARTS or part.startswith("backup") for part in rel.parts)
 
 
 def extract_answer(lines):
@@ -97,9 +102,9 @@ def check(path: Path):
     return tags, ans
 
 
-def collect(root: Path):
+def collect(root, skip=True):
     for p in root.rglob("*-Q*.md"):
-        if p.suffix == EXTS and not skipped(p) and re.search(r"-Q\d+\.md$", p.name):
+        if p.suffix == EXTS and re.search(r"-Q\d+\.md$", p.name) and (not skip or not skipped(p, root)):
             yield p
 
 
@@ -112,11 +117,11 @@ def main():
 
     root = Path(a.dir) if a.dir else Path(a.root) if a.root else None
     if root is None or not root.is_dir():
-        print("!! 需 --dir <卷夹> 或 --root <目录>")
+        print("!! 需 --dir <试卷文件夹> 或 --root <目录>")
         return 2
 
     rows, fails, warns = [], 0, 0
-    for p in collect(root):
+    for p in collect(root, skip=bool(a.root)):
         try:
             tags, ans = check(p)
         except Exception as e:

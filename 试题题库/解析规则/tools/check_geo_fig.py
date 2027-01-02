@@ -13,7 +13,7 @@
 老 SVG 无该元数据时，仅跳过几何内外/直角落线校验，不误报（颜色与分色仍尽量判断）。
 
 用法:
-  python check_geo_fig.py --vol <卷夹> [--all]
+  python check_geo_fig.py --vol <试卷文件夹> [--all]
 默认扫全部 *.svg；与 check_label_clearance 一致，可按需 --all。
 只读，不写回 SVG。
 """

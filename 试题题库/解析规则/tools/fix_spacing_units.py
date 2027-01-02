@@ -8,7 +8,7 @@
 跳过：frontmatter、图片行(![)、含 [[ 的双链行（保护 #9-2 锚点）、源卷 H1 标题行（保护“第7章”）。
 
 用法：
-  python fix_spacing_units.py --dir <卷夹> [--dir <卷夹2> ...] [--apply]
+  python fix_spacing_units.py --dir <试卷文件夹> [--dir <试卷文件夹2> ...] [--apply]
     --dir 可传绝对路径，或相对“初中数学”根目录的卷名；可重复传入。
   不带 --dir 时打印用法并退出（不再内置默认卷，避免误扫旧批次）。
 默认 dry-run；加 --apply 写回（首次把原文件备份到 backup_spacing/<卷名>/）。
@@ -110,7 +110,7 @@ def main():
     targets = resolve_targets(args)
     if not targets:
         ap.print_help()
-        print("\n请用 --dir <卷夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
+        print("\n请用 --dir <试卷文件夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
         return 2
 
     total_files = total_lines = 0

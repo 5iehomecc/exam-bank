@@ -6,7 +6,7 @@
 也不应有墨迹（有则说明图注或端点字母被切）。
 
 用法：
-  python pdf2md_edge.py --dir <卷夹> [--prefix MAT-7-2-20250627-001] [--band 2]
+  python pdf2md_edge.py --dir <试卷文件夹> [--prefix MAT-7-2-20250627-001] [--band 2]
 
 输出每张图的 top/bot/left/right 计数与 verdict（OK / CUT:方位）。
 退出码：存在 CUT 时为 1。

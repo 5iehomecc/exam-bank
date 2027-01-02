@@ -15,7 +15,7 @@
 已在 `$...$` 内的内容、cases 内 `\\text{①}`。
 
 用法：
-  python format_stage_a.py --dir <卷夹> [--dir <卷夹2> ...]
+  python format_stage_a.py --dir <试卷文件夹> [--dir <试卷文件夹2> ...]
   默认 dry-run，仅打印拟改动；加 --apply 写回，写回前首次备份到 backup_format/<卷名>/。
   --dir 可传绝对路径，或相对学科根的卷名；无 --dir 打印用法并退出码 2。
 """
@@ -161,7 +161,7 @@ def main():
     targets = resolve_targets(args)
     if not targets:
         ap.print_help()
-        print("\n请用 --dir <卷夹> 指定要处理的卷（可重复）；默认 dry-run，加 --apply 才写回。")
+        print("\n请用 --dir <试卷文件夹> 指定要处理的卷（可重复）；默认 dry-run，加 --apply 才写回。")
         return 2
 
     total_files = total_lines = 0

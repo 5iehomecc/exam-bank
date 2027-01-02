@@ -18,7 +18,7 @@
 只做元数据结构体检，不校验题干 / 解析内容。历史已同步卷不回改，WARN 仅列候选。
 
 用法:
-    python check_frontmatter.py --dir <卷夹>
+    python check_frontmatter.py --dir <试卷文件夹>
     python check_frontmatter.py --root <学科目录> [--json out.json]
 """
 import argparse
@@ -35,8 +35,13 @@ FM_RE = re.compile(r"^---\n(.*?)\n---", re.S)
 INLINE_RE = re.compile(r"^([A-Za-z_]+):\s*(.*)$")
 
 
-def skipped(p: Path) -> bool:
-    return any(part in SKIP_PARTS for part in p.parts)
+def skipped(p: Path, root: Path) -> bool:
+    # 只判定相对 root 之下的路径段，避免 root 自身或祖先目录名命中而误跳
+    try:
+        rel = p.relative_to(root)
+    except ValueError:
+        return True
+    return any(part in SKIP_PARTS or part.startswith("backup") for part in rel.parts)
 
 
 def split_inline(val: str):
@@ -168,13 +173,14 @@ def main():
 
     root = Path(a.dir) if a.dir else Path(a.root) if a.root else None
     if root is None or not root.is_dir():
-        print("!! 需 --dir <卷夹> 或 --root <目录>")
+        print("!! 需 --dir <试卷文件夹> 或 --root <目录>")
         return 2
 
     rules_dir = Path(__file__).resolve().parent.parent
     kp_titles = load_kp_titles(rules_dir)
 
-    files = [p for p in root.rglob("*" + EXTS) if ID_RE.search(p.name) and not skipped(p)]
+    skip = bool(a.root)
+    files = [p for p in root.rglob("*" + EXTS) if ID_RE.search(p.name) and (not skip or not skipped(p, root))]
     files.sort()
 
     # 第一遍：收集 id 以判重

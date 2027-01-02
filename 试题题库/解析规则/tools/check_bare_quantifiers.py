@@ -19,7 +19,7 @@ AI/人工定稿确认，绝不自动改写（与 fix/wrap 的自动改写职责�
   - 年份/页码/百分号/角度等由量词表与上下文自然排除。
 
 用法：
-  python check_bare_quantifiers.py --dir <卷夹> [--dir <卷夹2> ...] [--all-md]
+  python check_bare_quantifiers.py --dir <试卷文件夹> [--dir <试卷文件夹2> ...] [--all-md]
 退出码：0=无疑似；1=发现疑似（供闸门/人工处理）；2=未给 --dir。
 """
 import argparse
@@ -157,7 +157,7 @@ def main():
 
     if not args.dir:
         ap.print_help()
-        print("\n请用 --dir <卷夹> 指定要检查的卷（可重复）；本脚本只读，不写盘。")
+        print("\n请用 --dir <试卷文件夹> 指定要检查的卷（可重复）；本脚本只读，不写盘。")
         return 2
 
     scanned = 0

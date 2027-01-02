@@ -11,7 +11,7 @@
 阶段 B 的 callout / 图片归属 / 标签避让闸门不在此列。
 
 用法：
-  python stage_a_pipeline.py --dir <卷夹> [--dir <卷夹2> ...] [--apply] [--apply-wrap] [--skip-wrap]
+  python stage_a_pipeline.py --dir <试卷文件夹> [--dir <试卷文件夹2> ...] [--apply] [--apply-wrap] [--skip-wrap]
     默认 dry-run（前三步不写回）。
     --apply        放开步骤 1、3 写回（写回前首次备份到各自 backup_* 目录）。
     --apply-wrap   额外放开步骤 2 写回（wrap 整卷 apply 有历史误伤，需先看过 dry-run 清单）。
@@ -50,7 +50,7 @@ def main():
 
     if not args.dir:
         ap.print_help()
-        print("\n请用 --dir <卷夹> 指定要处理的卷（可重复）。")
+        print("\n请用 --dir <试卷文件夹> 指定要处理的卷（可重复）。")
         return 2
 
     dir_args = []

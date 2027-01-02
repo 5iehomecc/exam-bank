@@ -25,9 +25,9 @@
 退出码：存在 FAIL 为 1；仅 WARN / 全 OK 为 0；无扫描目录 2。
 
 用法：
-  python image_quality_check.py --dir <卷夹>
+  python image_quality_check.py --dir <试卷文件夹>
   python image_quality_check.py --root <学科目录> --csv report.csv
-  python image_quality_check.py --dir <卷夹> --blurry-lap 150 --edge-thr 0.6
+  python image_quality_check.py --dir <试卷文件夹> --blurry-lap 150 --edge-thr 0.6
 """
 import argparse
 import csv
@@ -42,8 +42,13 @@ SKIP_PARTS = {"backup", "cache", "backup_png", "【待处理】"}
 MIN_PIXELS_FAIL = 5000
 
 
-def is_skipped(p: Path) -> bool:
-    return any(part in SKIP_PARTS for part in p.parts)
+def is_skipped(p: Path, root: Path) -> bool:
+    # 只判定相对 root 之下的路径段，避免 root 自身或祖先目录名命中而误跳
+    try:
+        rel = p.relative_to(root)
+    except ValueError:
+        return True
+    return any(part in SKIP_PARTS or part.startswith("backup") for part in rel.parts)
 
 
 def measure(p: Path):
@@ -91,9 +96,9 @@ def level(tags, m, warn_tiny: bool) -> str:
     return "WARN" if warn_tags else "OK"
 
 
-def collect(root: Path):
+def collect(root: Path, skip=True):
     for p in root.rglob("*"):
-        if p.suffix.lower() in EXTS and not is_skipped(p):
+        if p.suffix.lower() in EXTS and (not skip or not is_skipped(p, root)):
             yield p
 
 
@@ -115,11 +120,11 @@ def main():
 
     root = Path(a.dir) if a.dir else Path(a.root) if a.root else None
     if root is None or not root.is_dir():
-        print("!! 需 --dir <卷夹> 或 --root <目录>")
+        print("!! 需 --dir <试卷文件夹> 或 --root <目录>")
         return 2
 
     rows = []
-    for p in collect(root):
+    for p in collect(root, skip=bool(a.root)):
         try:
             m = measure(p)
             tags = classify(m, a)

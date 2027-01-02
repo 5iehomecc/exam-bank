@@ -176,7 +176,7 @@ def main():
     targets = resolve_targets(args)
     if not targets:
         ap.print_help()
-        print("\n请用 --dir <卷夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
+        print("\n请用 --dir <试卷文件夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
         return 2
 
     total_files = total_lines = 0

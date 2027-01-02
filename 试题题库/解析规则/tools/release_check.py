@@ -12,9 +12,9 @@
 git 提交必须等用户明确「同步」授权（同 4.8.3 / 纪律）。
 
 用法：
-  python release_check.py --dir <卷夹>
-  python release_check.py --dir <卷夹> --skip callout,verify_imgs
-  python release_check.py --dir <卷夹> --json out.json
+  python release_check.py --dir <试卷文件夹>
+  python release_check.py --dir <试卷文件夹> --skip callout,verify_imgs
+  python release_check.py --dir <试卷文件夹> --json out.json
 退出码：全部闸门 0 退出 0；任一闸门非 0 退出 1；无 --dir 退出 2。
 """
 import argparse

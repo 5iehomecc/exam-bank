@@ -74,7 +74,7 @@ python tools\pdf2md\pdf2md_page.py --pdf 卷.pdf --page 1 --out pages\p1.png --d
 ### 阶段 6：校验
 
 ```powershell
-python tools\pdf2md\pdf2md_verify.py --dir 卷夹 --glob "MAT-****-Q*.md"
+python tools\pdf2md\pdf2md_verify.py --dir <试卷文件夹> --glob "MAT-****-Q*.md"
 ```
 
 ---
@@ -174,7 +174,7 @@ python tools\pdf2md\pdf2md_xprobe.py --pdf 卷.pdf --page 7 --y 0.30,0.51
 ```
 
 ```powershell
-python tools\pdf2md\pdf2md_crop.py --pdf 卷.pdf --out 卷夹 --prefix MAT-7-2-20250701-002 --spec crops.json
+python tools\pdf2md\pdf2md_crop.py --pdf 卷.pdf --out <试卷文件夹> --prefix MAT-7-2-20250701-002 --spec crops.json
 ```
 
 文件名固定 `<前缀>-<题号>-P<两位图序>.png`，所以**改坐标只重跑，不用动 MD**——这是把坐标从脚本里抽出来的最大收益。
@@ -190,7 +190,7 @@ DPI 用 300。本次卷面 300dpi 整页约 5350×7442，单张配图 20KB~300KB
 **第一步，机械检测（必须 0 异常）**
 
 ```powershell
-python tools\pdf2md\pdf2md_edge.py --dir 卷夹 --prefix MAT-7-2-xxx
+python tools\pdf2md\pdf2md_edge.py --dir <试卷文件夹> --prefix MAT-7-2-xxx
 ```
 
 判据：四边最外 1 像素不得有墨迹（有 = 切到内容），底 12 行、左 60 列不得有墨迹（有 = 图注或端点字母被切）。输出 `合计 N 张，边界异常 0 张` 才算过。
@@ -210,7 +210,7 @@ python tools\pdf2md\pdf2md_edge.py --dir 卷夹 --prefix MAT-7-2-xxx
 原卷常是学生做过题的扫描件。只要红字或红圈被框边切断（露出半个字），必须清掉——用颜色分离只删红色像素，黑色印刷内容不动：
 
 ```powershell
-python tools\pdf2md\pdf2md_dered.py --file 卷夹\前缀-Q24-P01.png --region 0,0,60,-1 --purge 205
+python tools\pdf2md\pdf2md_dered.py --file <试卷文件夹>\前缀-Q24-P01.png --region 0,0,60,-1 --purge 205
 ```
 
 `--region` 是像素框，`--purge 205` 会顺带清掉抗锯齿留下的淡粉残影。**注意**：若红批注与图形垂直重叠（如 Q25 扇形图右下的算式压着圆弧），矩形切不掉，只能区域擦除；擦完再过一遍 `pdf2md_edge.py`。
@@ -248,8 +248,8 @@ python tools\pdf2md\pdf2md_dered.py --file 卷夹\前缀-Q24-P01.png --region 0,
 批量去块公式：
 
 ```powershell
-python tools\pdf2md\pdf2md_deblock.py --dir 卷夹            # 预览，先看清单
-python tools\pdf2md\pdf2md_deblock.py --dir 卷夹 --apply    # 确认后写入
+python tools\pdf2md\pdf2md_deblock.py --dir <试卷文件夹>            # 预览，先看清单
+python tools\pdf2md\pdf2md_deblock.py --dir <试卷文件夹> --apply    # 确认后写入
 ```
 
 `cases` 方程组改行内后字号会缩到正文大小，三条以内可以接受；超过三行的方程组建议拆成两行写。
@@ -299,10 +299,10 @@ python tools\pdf2md\pdf2md_deblock.py --dir 卷夹 --apply    # 确认后写入
 | `pdf2md_page.py` | 整页 / 区域出图 | `--page 2 --out p2.png --dpi 140` |
 | `pdf2md_band.py` | 纵向墨迹分段定 y | `--page 2 --x 0.20,0.78 --y 0.10,0.36` |
 | `pdf2md_xprobe.py` | 横向列块扫描定 x | `--page 7 --y 0.30,0.51` |
-| `pdf2md_crop.py` | 按 JSON 批量裁图 + review | `--out 卷夹 --prefix MAT-... --spec crops.json` |
-| `pdf2md_deblock.py` | `$$` 统一改单 `$` | `--dir 卷夹 [--apply]` |
-| `pdf2md_verify.py` | `$` 配对 / 填空线 / 圈数 / 残 `$$` | `--dir 卷夹` |
-| `pdf2md_edge.py` | 配图边界墨迹检测（切边/缺图注） | `--dir 卷夹 --prefix MAT-...` |
+| `pdf2md_crop.py` | 按 JSON 批量裁图 + review | `--out <试卷文件夹> --prefix MAT-... --spec crops.json` |
+| `pdf2md_deblock.py` | `$$` 统一改单 `$` | `--dir <试卷文件夹> [--apply]` |
+| `pdf2md_verify.py` | `$` 配对 / 填空线 / 圈数 / 残 `$$` | `--dir <试卷文件夹>` |
+| `pdf2md_edge.py` | 配图边界墨迹检测（切边/缺图注） | `--dir <试卷文件夹> --prefix MAT-...` |
 | `pdf2md_dered.py` | 擦除边缘被切断的红笔残迹 | `--file x.png --region 0,0,60,-1 --purge 205` |
 
 `pdf2md_edge.py` 与 `pdf2md_dered.py` 是 2026-12-06 补的：前者把「有没有切到内容」从目测变成数字，后者解决原卷本身带学生红笔、框边露出半个红字的问题。两者配合使用，见 6.1。

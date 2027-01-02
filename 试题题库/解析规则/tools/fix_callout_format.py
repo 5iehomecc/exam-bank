@@ -7,7 +7,7 @@
 
 跳过：frontmatter、图片行、含 [[ 的双链行。
 用法：
-  python fix_callout_format.py --dir <卷夹> [--dir <卷夹2> ...] [--apply]
+  python fix_callout_format.py --dir <试卷文件夹> [--dir <试卷文件夹2> ...] [--apply]
 默认 dry-run；加 --apply 写回（首次备份到 backup_callout/<卷名>/）。
 幂等：apply 后再次 dry-run 必须 changed_files=0。
 """
@@ -70,7 +70,7 @@ def main():
     targets = resolve_targets(args)
     if not targets:
         ap.print_help()
-        print("\n请用 --dir <卷夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
+        print("\n请用 --dir <试卷文件夹> 指定要处理的卷（可重复）；默认仅 dry-run，加 --apply 才写回。")
         return 2
 
     total_files = total_lines = 0

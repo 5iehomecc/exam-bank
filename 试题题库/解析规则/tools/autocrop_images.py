@@ -14,9 +14,9 @@
 `backup_autocrop/<卷名>/`；`--review` 生成前后对比拼图供目检。
 
 用法:
-  python autocrop_images.py --dir <卷夹>                       # dry-run 预览
-  python autocrop_images.py --dir <卷夹> --review prev.png      # 出对比拼图
-  python autocrop_images.py --dir <卷夹> --apply               # 写回（先备份）
+  python autocrop_images.py --dir <试卷文件夹>                       # dry-run 预览
+  python autocrop_images.py --dir <试卷文件夹> --review prev.png      # 出对比拼图
+  python autocrop_images.py --dir <试卷文件夹> --apply               # 写回（先备份）
   python autocrop_images.py --root <学科目录> --margin 0.08
 退出码：成功 0；目录缺失 2；有处理失败 1。
 """
@@ -31,8 +31,19 @@ EXTS = {".jpg", ".jpeg", ".png"}
 SKIP_PARTS = {"backup", "cache", "backup_png", "【待处理】"}
 
 
-def skipped(p: Path) -> bool:
-    return any(part in SKIP_PARTS for part in p.parts)
+def skipped(p: Path, root: Path) -> bool:
+    # 只判定相对 root 之下的路径段，避免 root 自身或祖先目录名命中而误跳
+    try:
+        rel = p.relative_to(root)
+    except ValueError:
+        return True
+    return any(part in SKIP_PARTS or part.startswith("backup") for part in rel.parts)
+
+
+def collect(root: Path, skip=True):
+    for p in root.rglob("*"):
+        if p.suffix.lower() in EXTS and (not skip or not skipped(p, root)):
+            yield p
 
 
 def ink_bbox(gray: np.ndarray, thresh: int):
@@ -62,9 +73,9 @@ def plan_crop(im: Image.Image, margin: float, thresh: int, min_fill: float,
     return (x0, y0, x1, y1), "占比 %.2f → 裁后 %dx%d" % (fill, x1 - x0, y1 - y0)
 
 
-def collect(root: Path):
+def collect(root: Path, skip=True):
     for p in root.rglob("*"):
-        if p.suffix.lower() in EXTS and not skipped(p):
+        if p.suffix.lower() in EXTS and (not skip or not skipped(p)):
             yield p
 
 
@@ -82,12 +93,12 @@ def main():
 
     root = Path(a.dir) if a.dir else Path(a.root) if a.root else None
     if root is None or not root.is_dir():
-        print("!! 需 --dir <卷夹> 或 --root <目录>")
+        print("!! 需 --dir <试卷文件夹> 或 --root <目录>")
         return 2
 
     backup_root = None
     planned, failed, tiles = [], [], []
-    for p in collect(root):
+    for p in collect(root, skip=bool(a.root)):
         try:
             im = Image.open(p)
             box, msg = plan_crop(im, a.margin, a.thresh, a.min_fill, a.page_side)
