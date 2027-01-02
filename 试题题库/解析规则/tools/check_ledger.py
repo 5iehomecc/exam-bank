@@ -150,16 +150,6 @@ def scan_archive(root):
 
 
 def fuzzy_hit(norm, pool):
-    """先精确命中，再包含兜底；返回 (命中名, 是否疑似)。"""
-    if norm in pool:
-        return pool[norm], False
-    for k, v in pool.items():
-        if k and (k in norm or norm in k):
-            return v, True
-    return None, False
-
-
-def fuzzy_hit(norm, pool):
     """先精确命中，再包含兜底；返回 (原始名, 类型, 是否疑似)。"""
     if norm in pool:
         raw, kind = pool[norm]

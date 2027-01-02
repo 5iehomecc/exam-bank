@@ -73,12 +73,6 @@ def plan_crop(im: Image.Image, margin: float, thresh: int, min_fill: float,
     return (x0, y0, x1, y1), "占比 %.2f → 裁后 %dx%d" % (fill, x1 - x0, y1 - y0)
 
 
-def collect(root: Path, skip=True):
-    for p in root.rglob("*"):
-        if p.suffix.lower() in EXTS and (not skip or not skipped(p)):
-            yield p
-
-
 def main():
     ap = argparse.ArgumentParser(description="题干位图自动去白边（dry-run 优先，写回前备份）")
     ap.add_argument("--dir", help="单个卷夹")
