@@ -23,6 +23,13 @@ PaddleOCR 云 API（AI Studio 免费通道）批量识别 —— 输出兼容 fi
   token 在 https://aistudio.baidu.com/account/accessToken 获取；
   API_URL 在 https://aistudio.baidu.com/paddleocr/task 选模型后于「API 调用示例」复制（URL 与 token 必须匹配）。
 
+两种后端（按 config.provider 分流）
+----------------------------------
+- aistudio-rest（同步 REST）：POST 模型对应的 /ocr 地址，JSON base64 直接返回 result。
+- aistudio-async-jobs（异步 jobs）：POST /api/v2/ocr/jobs（multipart：model + optionalPayload + file）
+  → 取 data.jobId → 轮询 GET /jobs/{jobId} 至 done → 下载 resultUrl.jsonUrl 解析结果。
+  异步后端需在 config.model 填模型名（PP-OCRv5 / PP-OCRv6）。
+
 其它
 ----
 - --check        只做本地配置/依赖体检，不发网络请求；
@@ -43,6 +50,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 try:
@@ -55,12 +63,14 @@ DEFAULT_CONFIG = os.path.join(SCRIPT_DIR, "config.ocr.json")
 IMG_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".bmp")
 
 DEFAULT_CFG = {
-    "provider": "aistudio-rest",
+    "provider": "aistudio-rest",   # aistudio-rest=同步 REST；aistudio-async-jobs=异步 jobs（提交→轮询→下载）
     "token": "",
     "api_url": "",
+    "model": "PP-OCRv6",           # 异步 jobs 后端必填：提交表单的 model 字段（PP-OCRv5/PP-OCRv6）
     "mode": "ocr",                 # ocr=文字行（fidelity 底稿）；document 预留（换控制台对应 API_URL）
     "request_timeout": 120,
-    "poll_timeout": 600,
+    "poll_timeout": 600,           # 异步 jobs：单任务最长排队/处理等待秒数
+    "poll_interval": 3,            # 异步 jobs：轮询间隔秒数
     "concurrency": 2,              # 免费额度 QPS 未知，保守 2；稳定后可调 3-4
     "render_dpi": 220,
     "cache": True,
@@ -224,6 +234,117 @@ def call_ocr_rest(api_url, token, img_bytes, opts, timeout, retries=3):
     raise last_err or OCRError("调用失败")
 
 
+def is_async_jobs(provider):
+    return "jobs" in (provider or "").lower() or "async" in (provider or "").lower()
+
+
+def _multipart_body(fields, filename, data):
+    """构造 multipart/form-data 表单：fields=[(name, str)]，data=文件字节。返回 (body, content_type)。"""
+    boundary = "----ocr" + uuid.uuid4().hex
+    parts = []
+    for name, val in fields:
+        parts.append(
+            ("--" + boundary + '\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n' % (name, val)).encode("utf-8")
+        )
+    parts.append(
+        ("--" + boundary + '\r\nContent-Disposition: form-data; name="file"; filename="%s"\r\n'
+         "Content-Type: image/png\r\n\r\n" % filename).encode("utf-8")
+    )
+    parts.append(data)
+    parts.append(b"\r\n")
+    parts.append(("--" + boundary + "--\r\n").encode("utf-8"))
+    return b"".join(parts), "multipart/form-data; boundary=" + boundary
+
+
+def _job_optional_payload(opts):
+    return json.dumps({
+        "useDocOrientationClassify": bool(opts.get("use_doc_orientation_classify", True)),
+        "useDocUnwarping": bool(opts.get("use_doc_unwarping", False)),
+        "useTextlineOrientation": bool(opts.get("use_textline_orientation", True)),
+        "visualize": bool(opts.get("visualize", False)),
+    }, ensure_ascii=False)
+
+
+def call_ocr_jobs(api_url, token, img_bytes, opts, model, timeout, poll_timeout, poll_interval, retries=3):
+    """异步 jobs 后端：multipart 提交 → 取 jobId → 轮询 state → 下载 resultUrl.jsonUrl → 返回 result dict。"""
+    base = api_url.rstrip("/")
+    last_err = None
+    for attempt in range(1, retries + 1):
+        job_id = None
+        try:
+            body, ct = _multipart_body(
+                [("model", model or "PP-OCRv6"),
+                 ("optionalPayload", _job_optional_payload(opts))],
+                "page.png", img_bytes,
+            )
+        except Exception as e:
+            raise OCRError("构造异步请求失败：%s" % e)
+
+        # 1) 提交任务
+        req = urllib.request.Request(
+            base, data=body, method="POST",
+            headers={"Authorization": "Bearer %s" % token, "Content-Type": ct})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                sub = json.loads(resp.read().decode("utf-8"))
+            code = sub.get("code", sub.get("errorCode", 0))
+            if code not in (0, None):
+                msg = sub.get("msg") or sub.get("errorMsg", "")
+                if code == 10007:
+                    raise OCRError("异步模型名错误：%s（config.model 填 PP-OCRv5 / PP-OCRv6）" % msg)
+                raise OCRError("异步提交失败 code=%s %s" % (code, msg))
+            job_id = (sub.get("data") or {}).get("jobId")
+            if not job_id:
+                raise OCRError("异步响应缺少 jobId：%s" % json.dumps(sub, ensure_ascii=False)[:300])
+        except urllib.error.HTTPError as e:
+            err_body = ""
+            try:
+                err_body = e.read().decode("utf-8", "replace")[:500]
+            except Exception:
+                pass
+            last_err = OCRError(_hint_http(e.code, err_body))
+            if e.code in (403, 413, 422, 429):
+                raise last_err
+            if attempt < retries:
+                time.sleep(2 * attempt)
+                continue
+            raise last_err
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last_err = OCRError("网络错误：%s" % e)
+            if attempt < retries:
+                time.sleep(2 * attempt)
+                continue
+            raise last_err
+
+        # 2) 轮询任务状态
+        deadline = time.time() + poll_timeout
+        while time.time() < deadline:
+            time.sleep(poll_interval)
+            g = urllib.request.Request(
+                base + "/" + str(job_id),
+                headers={"Authorization": "Bearer %s" % token})
+            with urllib.request.urlopen(g, timeout=timeout) as resp:
+                meta = json.loads(resp.read().decode("utf-8"))
+            d = meta.get("data") or {}
+            state = d.get("state")
+            if state in ("done", "success"):
+                json_url = (d.get("resultUrl") or {}).get("jsonUrl")
+                if not json_url:
+                    raise OCRError("任务 done 但缺少 resultUrl.jsonUrl")
+                raw = urllib.request.urlopen(json_url, timeout=timeout).read().decode("utf-8", "replace")
+                try:
+                    obj = json.loads(raw)
+                except ValueError:
+                    lines = [ln for ln in raw.splitlines() if ln.strip()]
+                    obj = json.loads(lines[0]) if lines else {}
+                return obj.get("result", {}) or {}
+            if state == "failed":
+                raise OCRError("异步任务失败：%s" % json.dumps(d, ensure_ascii=False)[:300])
+            # pending / running 继续轮询
+        raise OCRError("异步任务轮询超时（%ds）：jobId=%s" % (poll_timeout, job_id))
+    raise last_err or OCRError("异步调用失败")
+
+
 def _hint_http(code, msg):
     tips = {
         403: "Token 错误或 API_URL 与 Token 不匹配（请到 aistudio.baidu.com/paddleocr/task 重新复制该模型的 API_URL）",
@@ -316,6 +437,10 @@ def cache_key(img_bytes, cfg, opts):
     h.update(b"|")
     h.update((cfg.get("api_url", "") or "").encode("utf-8"))
     h.update(b"|")
+    h.update((cfg.get("provider", "") or "").encode("utf-8"))
+    h.update(b"|")
+    h.update((cfg.get("model", "") or "").encode("utf-8"))
+    h.update(b"|")
     h.update((cfg.get("mode", "") or "").encode("utf-8"))
     h.update(b"|")
     h.update(json.dumps(opts, sort_keys=True, ensure_ascii=False).encode("utf-8"))
@@ -353,7 +478,13 @@ def process_page(page_no, img_bytes, cfg, opts, use_cache):
         if cached and "lines" in cached:
             return page_no, cached["lines"], cached.get("markdown", ""), cached.get("raw"), True, None
 
-    result = call_ocr_rest(cfg["api_url"], cfg["token"], img_bytes, opts, cfg["request_timeout"])
+    if is_async_jobs(cfg.get("provider")):
+        result = call_ocr_jobs(
+            cfg["api_url"], cfg["token"], img_bytes, opts,
+            cfg.get("model", "PP-OCRv6"), cfg["request_timeout"],
+            cfg.get("poll_timeout", 600), cfg.get("poll_interval", 3))
+    else:
+        result = call_ocr_rest(cfg["api_url"], cfg["token"], img_bytes, opts, cfg["request_timeout"])
     lines, markdown = extract_text(result)
 
     if use_cache and cpath:
@@ -393,6 +524,7 @@ def cmd_check(cfg, config_path):
     print("脚本目录      :", SCRIPT_DIR)
     print("配置文件      :", config_path, "（存在）" if os.path.isfile(config_path) else "（不存在，将使用默认值/环境变量）")
     print("provider      :", cfg.get("provider"))
+    print("model         :", cfg.get("model"))
     print("token         :", mask_secret(cfg.get("token")))
     print("api_url       :", (cfg.get("api_url") or "<未配置>"))
     print("mode          :", cfg.get("mode"))
@@ -440,7 +572,13 @@ def cmd_check_live(cfg, in_dir):
     opts = {k: cfg.get(k) for k in
             ("use_doc_orientation_classify", "use_doc_unwarping", "use_textline_orientation", "visualize")}
     try:
-        result = call_ocr_rest(cfg["api_url"], cfg["token"], img_bytes, opts, cfg["request_timeout"])
+        if is_async_jobs(cfg.get("provider")):
+            result = call_ocr_jobs(
+                cfg["api_url"], cfg["token"], img_bytes, opts,
+                cfg.get("model", "PP-OCRv6"), cfg["request_timeout"],
+                cfg.get("poll_timeout", 600), cfg.get("poll_interval", 3))
+        else:
+            result = call_ocr_rest(cfg["api_url"], cfg["token"], img_bytes, opts, cfg["request_timeout"])
         lines, md = extract_text(result)
         print("[OK] 云端连通，errorCode=0；识别行数=%d，markdown=%s" % (len(lines), "有" if md else "无"))
         for ln in lines[:10]:

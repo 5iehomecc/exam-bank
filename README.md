@@ -447,7 +447,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 把 PaddleOCR 官方云 API 接入试卷解析流水线，作为 `tools/ocr_win.ps1`（Windows 内置 OCR）的**更强引擎替代 / 补充**。脚本只负责产出**字符级底稿**，输出的 `pNN.txt` 可直接被 `tools/fidelity_check.py` 读取，下游校验链无需改动。
 
-> **现状**：异步 jobs 通道（`POST /api/v2/ocr/jobs` → 轮询 → 下载 JSONL）已跑通；`clean_ocr.py` 已固化页脚 / 中文页脚 / 平行符号（保护 `m/min`）/ 填空线 / 水印候选等规则。`ocr_paddle.py` 主程序当前仍是**同步 REST 后端**，异步 jobs 后端改造暂缓（重启改造参考 2.8.5 异步接口说明）。流程已固化为《【Rules-数理化试卷】》4.8.3 v1.0 SOP（4.8.2 为 OCR 细则）。
+> **现状**：`ocr_paddle.py` 已按 `config.provider` 分流两种后端——**同步 REST**（POST `/ocr` 直接返回）与**异步 jobs**（multipart 提交 → 轮询 `jobId` → 下载 `resultUrl.jsonUrl`）；异步后端需在 `config.model` 填模型名（PP-OCRv5 / PP-OCRv6）。`clean_ocr.py` 已固化页脚 / 中文页脚 / 平行符号（保护 `m/min`）/ 填空线 / 水印候选等规则。流程已固化为《【Rules-数理化试卷】》4.8.3 v1.0 SOP（4.8.2 为 OCR 细则）。
 
 > 定位：OCR 只出底稿，**不直接定稿**。题干仍须按《【Rules-数理化试卷】》4.8 逐字校对，并通过 `fidelity_check.py`（扫描件 `cov_md ≥ 0.95`）；PDF 有文本层时按 4.8.1 走 `fidelity_text.py`，不要走 OCR。
 
@@ -484,9 +484,13 @@ Copy-Item "试题题库\解析规则\tools\ocr\config.ocr.example.json" "试题�
 用记事本 / VS Code 打开 `config.ocr.json`，填入：
 
 ```json
+"provider": "aistudio-async-jobs",
 "token": "你的 Access Token",
-"api_url": "控制台复制的 API_URL"
+"api_url": "控制台复制的 API_URL",
+"model": "PP-OCRv6"
 ```
+
+> 同步 REST 后端用 `"provider": "aistudio-rest"`，`model` 忽略；异步 jobs 后端用 `"provider": "aistudio-async-jobs"` 并必须填 `model`。
 
 > `config.ocr.json` 已加入 `.gitignore`，不会提交到仓库。也可用环境变量覆盖（优先级更高）：`PADDLEOCR_ACCESS_TOKEN`、`PADDLEOCR_API_URL`。
 
@@ -617,8 +621,8 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 
 **5.3 接入方式（同步 REST vs 异步 jobs）**
 
-- **同步 REST**（当前 `ocr_paddle.py` 已实现）：`POST` 模型对应的 `/ocr` 地址，认证头 `token <TOKEN>`，结果取 `result.ocrResults[].prunedResult.rec_texts`。
-- **异步 jobs**（2026-12 实测可用，主脚本待改造）：`POST https://paddleocr.aistudio-app.com/api/v2/ocr/jobs`（multipart：`model`+`optionalPayload`+`file`，或 JSON `fileUrl`）→ 取 `data.jobId` → `GET /api/v2/ocr/jobs/{jobId}` 轮询 `state=pending/running/done/failed` → 下载 `data.resultUrl.jsonUrl` 解析 JSONL；认证头 `Authorization: Bearer <TOKEN>`。PP-OCR 系列取 `result.ocrResults[].prunedResult.rec_texts`，VL/Structure 取 `result.layoutParsingResults[].markdown.text`。异步文档模型枚举滞后（未列 PP-OCRv6），但实测 v6 可用；错误码 10007 = 模型名错误。
+- **同步 REST**（`aistudio-rest`，已实现）：`POST` 模型对应的 `/ocr` 地址，认证头 `token <TOKEN>`，结果取 `result.ocrResults[].prunedResult.rec_texts`。
+- **异步 jobs**（`aistudio-async-jobs`，已实现）：`POST https://paddleocr.aistudio-app.com/api/v2/ocr/jobs`（multipart：`model`+`optionalPayload`+`file`，或 JSON `fileUrl`）→ 取 `data.jobId` → `GET /api/v2/ocr/jobs/{jobId}` 轮询 `state=pending/running/done/failed` → 下载 `data.resultUrl.jsonUrl` 解析 JSONL；认证头 `Authorization: Bearer <TOKEN>`。PP-OCR 系列取 `result.ocrResults[].prunedResult.rec_texts`，VL/Structure 取 `result.layoutParsingResults[].markdown.text`。异步文档模型枚举滞后（未列 PP-OCRv6），但实测 v6 可用；错误码 10007 = 模型名错误。
 - 控制台 `aistudio.baidu.com/paddleocr/task` 复制各模型 `API_URL` 填入 `config.ocr.json`；`api_url` 与 token 必须匹配。
 
 #### 2.8.6 配额、限制与故障排查
@@ -673,7 +677,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 
 | 文件 | 作用 |
 |---|---|
-| `ocr_paddle.py` | 主程序（**当前为同步 REST 后端**）：云 API 调用、并发、缓存、PDF 渲染、`pNN.txt/json/md` 输出、`--check/--check-live`；异步 jobs 后端待改造 |
+| `ocr_paddle.py` | 主程序（同步 REST + 异步 jobs 双后端，按 `config.provider` 分流）：云 API 调用、并发、缓存、PDF 渲染、`pNN.txt/json/md` 输出、`--check/--check-live`；异步后端 multipart 提交→轮询→下载 |
 | `clean_ocr.py` | OCR 底稿机械清洗：页脚 / 水印 / 平行符号 / 填空线 / 空白 + 候选报告，输出独立 `clean/`，幂等可追溯 |
 | `ocr_paddle.ps1` | PowerShell 包装，参数对齐 `ocr_win.ps1` |
 | `config.ocr.example.json` | 配置模板（入库）；复制为 `config.ocr.json` 后填 Token |
@@ -771,5 +775,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | 2027-01-02 | 仓库根 README、`【Skill-试卷格式化解析】.md`、`release_package.py`、`tools/` 清单 | 规则/工具结构与措辞梳理：版本号与索引规模对齐 v2.14.1 实测；工具表补 `fix_callout_format.py`，状态列历史卷基线改为“类型/归属”；阶段 B 口径对齐两层定稿位＋临时区交付包＋回收站；精简 2.7/2.8/2.9 历史试跑数字与日期绑定；命令占位统一 `<试卷文件夹>`；`release_package.py` help 残留 dist/ 文案更正 | 为多 AI 协作提供稳定、自包含的导航与清单；历史卷体检记录留痕于 2.11 旧行 | 22 个根脚本与 tools 目录实测一致；三站提取技能目录齐全；生效技能路径核实存在；未获「同步」不 commit/push |
 | 2027-01-02 | `tools/release_package.py`、README 2.7.2 表 | `--apply-clean` 由彻底删除改为送 Windows 回收站（PowerShell VB `FileSystem.DeleteFile/DeleteDirectory` + `SendToRecycleBin`，零第三方 Python 依赖，`-EncodedCommand` 传中文路径）；顺带修正清理范围：范围 A 卷内含 `.bak`/`_imgcheck.json`，范围 B tools 下仅清 `.pyc`/备份目录、保留 `*.bak` 回滚副本、不进 `ocr/cache` | 对齐“过程件送回收站（可恢复，不彻底抹除）”口径；消除 tools `.bak` 回滚副本被误清的既有缺陷 | 隔离测试卷 dry-run 清单正确；`--apply-clean` 退出码 0，正式产物与 tools `.bak` 保留、匹配项进回收站；`py_compile` 通过；未获「同步」不 commit/push |
 | 2027-01-02 | `tools/autocrop_images.py`、`tools/check_ledger.py`、README 2.6 / 2.9.3、`【Rules-数理化试卷】.md` | 修复 `autocrop_images.py` 残留重复 `collect` 旧定义覆盖新版、导致 `skipped(p)` 漏参 `root` 的 TypeError；删除 `check_ledger.py` 被覆盖不执行的旧版 `fuzzy_hit` 死代码（新版三元组与两处调用点一致）；补双 runtime 说明（专用栈全路径 + `bases\*\python\python.exe` 探测法），能力边界 cv2 口径更正为“可用、脚本不依赖” | 收口 `--root` 跳过逻辑时漏改一处调用；为多 AI 协作明确哪个 Python 带科学计算栈，避免默认干净环境误判缺依赖 | 专用 runtime 实跑 `image_quality_check` 2769 张：FAIL 9 / WARN 327 / OK 2433；`autocrop` dry-run 计划裁剪 19、跳过/失败 0、无错误、未写回；`check_ledger` 复跑正常；四个收口脚本跳过调用逐一核对；全 tools 无重复顶层定义；`py_compile` 通过；未获「同步」不 commit/push |
+| 2027-01-02 | `tools/ocr/ocr_paddle.py`、`tools/ocr/config.ocr.example.json`、README 2.8、`【Rules-语英试卷】.md` 4.6.1 | `ocr_paddle.py` 补异步 jobs 后端：按 `config.provider` 双后端分流——`aistudio-rest` 同步 JSON base64 直返，`aistudio-async-jobs` multipart（`model`+`optionalPayload`+`file`）提交→取 `jobId`→轮询 `GET /jobs/{jobId}` 至 done→下载 `resultUrl.jsonUrl`；缓存键纳入 provider/model；配置模板补 `model`/`poll_timeout`/`poll_interval`；语英规则补图片无云端链接时裁图 base64 data URI 离线兜底口径 | 原 config 指向 jobs 端点却走同步 JSON，服务端解析不了即回 500（曾误判为云端宕机）；打通云 OCR 判别式底稿链路，为多 AI 协作留可复用后端 | `--check-live` 真实页图返回 74 行；批量 8 页 0 失败、并发 2；`--check` 体检通过；`py_compile` 通过；异步下载结构与同步一致（`result.ocrResults[].prunedResult.rec_texts`）；未获「同步」不 commit/push |
+| 2027-01-02 | `【Rules-语英试卷】.md` 1.10 / 4.1 / 4.6.1 / 快捷指令 | 语英口径固化：新增 1.10 表格格式（匹配表等统一转 GFM 竖线 MD 表，不用 HTML `<table>`，单元格内换行沿用 `<br>`）；图片默认不处理（保留网络链接或页码占位，不裁图/不内嵌/不本地化，base64 仅离线兜底且须明确要求）；4.1 与快捷指令表述同步 | 部分预览器不渲染内嵌 HTML 表格会整段显标签源码；扫描卷小图 base64 内嵌曾致超长行列表乱码 | 两份八上英语期末卷匹配表已转 GFM 竖线表（各 1 表 4 行、竖线对齐）；填空线残留 0、base64 0、`$` 成对；台账已补登；未获「同步」不 commit/push |
 
 > **文档维护原则**：仓库根 `README.md` 是题库应用与试卷解析工具链的唯一总入口；`tools/` 各子目录不再放独立 README，专题操作手册（如 pdf2md 手册）放在对应工具目录并在本文件 2.9 索引；规则细节以《【Rules-数理化试卷】》为准，本 README 只做导航与操作摘要，二者冲突时以 Rules 为准。
