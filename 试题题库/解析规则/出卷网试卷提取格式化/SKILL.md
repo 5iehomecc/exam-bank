@@ -69,7 +69,7 @@ node <skill目录>/scripts/chujuan_html_to_md.js <page.html> <out.json>
 ## 环境事实
 
 - Node：本机 Node v22（PATH 中 `node` 可用）。
-- Python：PATH 中 `python` 是 Windows 商店占位程序，不可用；PDF 渲染走 `uv run --python 3.12 --with pymupdf python <脚本>.py`。
+- Python：优先用 PATH 中 `python`；若报“应用商店占位程序”或缺依赖，则走 `uv run --python 3.12 --with pymupdf python <脚本>.py`（环境说明见仓库 README 2.6）。
 - 临时文件放 `试题题库/【待处理】/【临时工作区】/<批次名>/`（gitignore 不入库），不进 vault；技能目录内不放运行产物。
 - 页面选择器/JSON 字段若失效（改版），先在保存的 HTML 中重新定位 `paper_detail` 结构，再回写 `references/dom-and-gating.md`。
 

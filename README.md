@@ -1,14 +1,14 @@
 # 试卷解析 · 题库应用与试卷解析工具链
 
-> 本仓库包含两大部分，本文件是唯一总入口（2026-12-13 文档整合）：
+> 本仓库包含两大部分，本文件是唯一总入口：
 > 1. **题库检索网页应用**（`serve.ps1` / `启动题库.bat` / `index.html` / `questions.json`）：本地只读检索已拆试题，见下方**第一部分**。
 > 2. **试卷解析流水线与工具链**（`试题题库/解析规则/`）：OCR 底稿 → 格式化定稿 → 拆题解析 → 七闸门 → 归档索引，见**第二部分**。
 >
-> **本次整合（2026-12-13）**：原 `试题题库/解析规则/README.md`、`试题题库/解析规则/tools/README.md`、`试题题库/解析规则/tools/ocr/README.md` 已并入本文件第二部分并删除；《【PDF直读拆卷-操作手册】.md》移至 `试题题库/解析规则/tools/pdf2md/`（与 8 个 pdf2md 脚本及示例 JSON 同目录）；`试题题库/解析规则/【Skill-试卷格式化】.md` 与 `【Skill-试卷解析】.md` 合并为 `【Skill-试卷格式化解析】.md`（C 盘生效 skill 同步合并，旧版备份）。
+> 规则细节以《【Rules-数理化试卷】》为准，本 README 只做导航与操作摘要；专题手册（如 pdf2md 拆卷）放在对应工具目录。
 
 ## 文档目录
 
-**第一部分 · 题库检索网页应用（v2.13.2）**：界面预览、启动与常用参数、换题库 / 分享、文件说明、界面功能、数据更新、已知情况、技术备注、版本号怎么改。
+**第一部分 · 题库检索网页应用（v2.14.1）**：界面预览、启动与常用参数、换题库 / 分享、文件说明、界面功能、数据更新、已知情况、技术备注、版本号怎么改。
 
 **第二部分 · 试卷解析工作流与工具链（`试题题库/解析规则/`）**
 
@@ -18,7 +18,7 @@
 - 2.4 几何配图工作流要点（geo-figure）
 - 2.5 硬性红线
 - 2.6 运行环境与云盘副本
-- 2.7 工具集总览（`tools/` 20 个脚本、校验链、备份、缓存、版本回滚）
+- 2.7 工具集总览（`tools/` 22 个根脚本、校验链、备份、缓存、版本回滚）
 - 2.8 OCR 云 API 详细说明（`tools/ocr/`：快速开始、参数、模型选型、配额、clean_ocr、人机分工、二期）
 - 2.9 PDF 直读拆卷与 `tools/pdf2md/`（8 个脚本＋示例 JSON、六阶段流程、操作手册）
 - 2.10 规则 / 技能 / 知识点索引
@@ -26,9 +26,9 @@
 
 ---
 
-> 以下为**第一部分：题库检索网页应用**（原 README，版本随 `VERSION` 同步为 v2.13.2；2026-12-13 按最新 `questions.json` 刷新索引规模与作文 / PDF 数字）。
+> 以下为**第一部分：题库检索网页应用**（原 README，版本随 `VERSION` 同步为 v2.14.1；索引规模以最新 `questions.json` 为准）。
 
-## 一、题库检索网页应用（serve.ps1 / 启动题库.bat，v2.13.2）
+## 一、题库检索网页应用（serve.ps1 / 启动题库.bat，v2.14.1）
 
 本地只读的习题试卷库，覆盖小学、中学（初中 / 高中）等学段。数据来自本应用目录下
 `试题题库\` 中已拆分的独立试题 md，**不改动、不移动任何源文件**。
@@ -52,7 +52,7 @@
 
 ![作文筛选联动](docs/screenshots/03-essay-filters.png)
 
-**全部 PDF 库**：186 个 PDF 按学科 / 类型（原题 / 含答案 / 答案）筛选，支持内嵌预览与新窗口打开。
+**全部 PDF 库**：203 个 PDF 按学科 / 类型（原题 / 含答案 / 答案）筛选，支持内嵌预览与新窗口打开。
 
 ![全部 PDF 库](docs/screenshots/04-pdf-library.png)
 
@@ -151,8 +151,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 - **右栏**：完整题干、配图、解析。解析默认折叠，点一下展开，也可一键全展开。
 - **配图悬浮窗**：单击右栏配图弹出独立悬浮窗，可拖动标题栏移动、拖右下角改尺寸、以图片中心为锚滚轮缩放（25%–600%），多图并存并自动错开；主页面的题干与解答始终保持可见，双击复位、✕ 或 Esc 关闭。
 - **原题 / 答案 PDF**：题详情头部按「同卷目录」精准挂「原题 PDF / 原题+答案 PDF / 答案 PDF」按钮（学科根目录散题不跨目录误挂），点击在题目上方内嵌展开（iframe），多份 PDF 可标签切换，也可「新窗口打开」兜底；左栏「仅看有 PDF」按题目是否有真实关联 PDF 过滤。
-- **全部 PDF 库**：左栏「📚 全部 PDF 库」列出题库层全部 PDF（含答案版与独立答案册，共 186 个），支持学科/类型筛选、文件名搜索、iframe 预览与新窗口打开，方便浏览未拆题整卷（语文/英语等）与答案版。
-- **历年作文库**：左栏「✍️ 历年作文库」把语文/英语整卷里的作文、书面表达汇总成清单（不拆原卷、不改源文件）。默认显示历年真题（语文 11 / 英语 25，共 36 篇），可按学科、年级、年份、来源（真题 / 全部 / 练习复习）筛选并搜索题目、考点与卷名；右侧看题干、考点与范文解析，可在 Obsidian 打开源 MD、复制源路径，或把当前筛选结果导出为 Markdown 清单。
+- **全部 PDF 库**：左栏「📚 全部 PDF 库」列出题库层全部 PDF（含答案版与独立答案册，共 203 个），支持学科/类型筛选、文件名搜索、iframe 预览与新窗口打开，方便浏览未拆题整卷（语文/英语等）与答案版。
+- **历年作文库**：左栏「✍️ 历年作文库」把语文/英语整卷里的作文、书面表达汇总成清单（不拆原卷、不改源文件）。共 54 篇（真题 40：语文 13、英语 27；练习复习 14：英语），可按学科、年级、年份、来源（真题 / 全部 / 练习复习）筛选并搜索题目、考点与卷名；右侧看题干、考点与范文解析，可在 Obsidian 打开源 MD、复制源路径，或把当前筛选结果导出为 Markdown 清单。
 - **选题夹**：「只看收藏」筛出收藏题，「导出 MD」把这批题连同解析导出成一份 Markdown。
 - **色彩方案**：头部右侧的配色按钮，可在「青瓷 / 纸墨 / 纯白」之间切换（默认青瓷），选择会记在本机浏览器里；
   想直接指定可用 `?theme=celadon|paper|white`。
@@ -162,14 +162,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 ### 数据更新
 
 新增/修改试题 md 后，重新双击 `启动题库.bat` 即可——`serve.ps1` 发现 `questions.json`
-比最新的 md 旧会自动重建（3497 题规模全量约 24 秒，2026-12-13 实测；题量较小时更快）。也可单独执行：
+比最新的 md 旧会自动重建（3807 题规模全量约 20 秒；题量较小时更快）。也可单独执行：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 ```
 
-当前索引规模（2026-12-13 重建，meta v2.13.2）：3497 题 / 139 套试卷 / 181 个知识点，跳过 0；另有 50 篇语英作文 / 书面表达（真题 36、练习 14）；`questions.json` 约 9.16 MB（含 186 个 PDF 的全量索引）。
+当前索引规模（meta v2.14.1）：3807 题 / 149 套试卷 / 202 个知识点，跳过 0；另有 54 篇语英作文 / 书面表达（真题 40：语文 13、英语 27；练习 14：英语）；`questions.json` 约 10.11 MB（含 203 个 PDF 的全量索引）。
 
 ### 已知情况
 
@@ -200,7 +200,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 ## 二、试卷解析工作流与工具链（`试题题库/解析规则/`）
 
-> 本目录是 Obsidian 知识库 `12-试卷解析` 的**规则与工具区**：存放格式化 / 解析规则、知识点标准库、技能摘要、提取技能与工具脚本，**不放试卷源文件**。待处理试卷统一投放于 `试题题库/【待处理】/`（本地临时区，已 gitignore、不入库）；解析完成后按学科归档到 `试题题库/初中数学/初中物理/初中化学/初中小四门/初中英语/初中语文/`（数理化拆题建卷夹，语英不拆题、MD/PDF 平铺在对应学科目录根）。
+> 本目录是 Obsidian 知识库 `12-试卷解析` 的**规则与工具区**：存放格式化 / 解析规则、知识点标准库、技能摘要、提取技能与工具脚本，**不放试卷源文件**。待处理试卷先暂放 `试题题库/【待处理】/` 根目录（gitignore 不入库）；**收到明确指令后开工**，在 `【待处理】/<卷名>/` 建 2 层试卷文件夹放定稿产物，纯过程件归 `【临时工作区】/<卷名>/`；用户确认后按学科归档到 `试题题库/初中数学/初中物理/初中化学/初中小四门/初中英语/初中语文/`（数理化拆题建卷夹，语英不拆题、MD/PDF 平铺在对应学科目录根）。
 
 ### 2.1 目录总览与文件清单
 
@@ -208,7 +208,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 12-试卷解析\                        ← git 仓库根 / 本地题库检索网页应用（PowerShell，见第一部分）
 ├── index.html / serve.ps1 / lib.ps1 / build-index.ps1 / questions.json …
 └── 试题题库\
-    ├── 【待处理】\                   ← 临时投放区（gitignore 不入库）：待处理试卷源文件，处理后清空
+    ├── 【待处理】\                   ← 临时区（gitignore 不入库）
+    │   ├── <卷名>\                  ← 试卷文件夹（定稿产物位，2 层：源 PDF/Word/MD + Q MD + 题干图 + FIG）
+    │   └── 【临时工作区】\<卷名>\    ← 纯过程件（底稿/候选中间预览图/一次性脚本/卷内备份/交付包 zip；同步后送回收站）
     ├── 初中数学\  初中物理\  初中化学\  初中小四门\  初中英语\  初中语文\
     │                                 ← 已归档：数理化卷夹（Q 文件+配图+源 PDF）；语英整卷 MD/PDF 平铺在学科根
     └── 解析规则\                     ← 本目录：规则 + 知识点库 + 提取技能 + tools（不含试卷）
@@ -216,10 +218,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
         ├── 【Rules-语英试卷】.md     ← 语文 / 英语
         ├── 【Rules-微信收藏笔记】.md ← 收藏汇总类文章
         ├── 【初中*知识点体系-*.md】  ← 5 个学科考点锚点库（不可改写）
-        ├── 【Skill-试卷格式化解析】.md ← 格式化+解析合并技能摘要（C 盘生效 skill 同源副本）
+        ├── 【Skill-试卷格式化解析】.md ← 格式化+解析合并技能摘要（C 盘生效指针指向本正本）
         ├── 菁优网/组卷网/出卷网试卷提取格式化\  ← 三站提取技能副本（SKILL.md + references + scripts）
         └── tools\
-            ├── check_callout.py / verify_imgs.py / check_label_clearance.py …（20 个根脚本，见 2.7）
+            ├── check_callout.py / verify_imgs.py / check_label_clearance.py …（22 个根脚本，见 2.7）
             ├── ocr\                 ← PaddleOCR 云 API 流水线（见 2.8）
             └── pdf2md\               ← 扫描卷 PDF 直读拆卷脚本 +《PDF直读拆卷-操作手册》（见 2.9）
 ```
@@ -240,7 +242,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 | 文件 / 文件夹 | 说明 |
 |---|---|
-| `【Skill-试卷格式化解析】.md` | 数理化「格式化 + 解析拆题」合并技能摘要：阶段 A 六项格式化（题号、公式、圈号、选项分行、填空线、独立数字/字母，含物理 / 化学符号分支）；阶段 B 四段 callout 与拆题流程。与 C 盘 `C:\Users\LSSTUDIO\.agents\skills\试卷格式化解析\SKILL.md` 同源 |
+| `【Skill-试卷格式化解析】.md` | 数理化「格式化 + 解析拆题」合并技能摘要：阶段 A 六项格式化（题号、公式、圈号、选项分行、填空线、独立数字/字母，含物理 / 化学符号分支）；阶段 B 四段 callout 与拆题流程。C 盘 `.agents\skills\试卷格式化解析\SKILL.md` 为会话加载指针，正本在本仓库，两处保持同步 |
 | `菁优网试卷提取格式化/` | 菁优网分享卷提取技能副本：`SKILL.md`、`references/dom-and-gating.md`、`references/output-format.md`、`scripts/jyeoo_html_to_md.js` |
 | `组卷网试卷提取格式化/` | 组卷网（zujuan.xkw.com）提取技能副本：`SKILL.md`、`references/dom-and-gating.md`、`references/output-format.md`、`scripts/zujuan_html_to_md.js` |
 | `出卷网试卷提取格式化/` | 出卷网（chujuan.cn，21cnjy 后端）提取技能副本：`SKILL.md`、`references/dom-and-gating.md`、`references/output-format.md`、`scripts/chujuan_html_to_md.js` |
@@ -262,14 +264,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 #### 阶段 B：拆题解析（审核通过后执行）
 
-1. **归档建卷夹、移源文件**：数理化在 `试题题库/<学科>/` 下建同名试卷文件夹，把源 PDF 和源 MD 从 `【待处理】/` **一并移入**该卷夹；语文 / 英语不建卷夹，把源 MD、PDF 移入 `试题题库/<学科>/` 根目录平铺。`【待处理】/` 处理后不得残留该卷源文件。源 MD 全程不得修改。
+1. **建试卷文件夹、移源文件**：开工先在 `试题题库/【待处理】/<卷名>/` 建 2 层试卷文件夹（数理化），把源 PDF/Word/MD 从 `【待处理】/` 根**一并移入**；定稿在该文件夹内完成并跑闸门，**用户确认后**才整体归档到 `试题题库/<学科>/`。语文 / 英语不建文件夹，源 MD/PDF 待确认后平铺到 `试题题库/<学科>/` 根。源 MD 全程不得修改。
 2. **逐题拆成独立 Q 文件**：文件名 `{ID}.md`；frontmatter 含 `id`（与文件名一致）、`source`（双链指向源卷对应题号锚点）、`knowledge`（纯文本知识点数组，锚点与体系文件逐字一致）、`tags`（年级+学科）。正文原题干原样保留；解析写在 `> [!question]-` callout 内，四段：**【答案】【考点】【解析】【易错点】**。
-3. **图片本地化**：题干网络图片下载到卷夹（与 Q 文件同目录，**禁止子文件夹**），命名 `{题目ID}-P{序号}.扩展名`，每题从 P01 重新编号；Q 文件内引用换本地路径；源 MD 图片保持网络链接不动。
+3. **图片本地化**：题干网络图片下载到试卷文件夹（与 Q 文件同目录，**禁止子文件夹**），命名 `{题目ID}-P{序号}.扩展名`，每题从 P01 重新编号；Q 文件内引用换本地路径；源 MD 图片保持网络链接不动。
 4. **几何配图**（涉及辅助线的几何题走 geo-figure 流程，见 2.4）：`{题目ID}-FIG01.svg` 同目录，callout 内【解析】末尾、【易错点】前引用 `![解题配图|600]({题目ID}-FIG01.svg)`。
-5. **终检七闸门**：`check_callout.py`（callout 结构）→ `verify_imgs.py`（图片对账）→ `check_label_clearance.py`（SVG 标签避让）→ `check_geo_fig.py`（几何 FIG 角弧/直角/归属）→ `pdf2md/pdf2md_verify.py`（`$`/填空线/圈号/`$$`）→ `check_answers.py`（答案字段空值/选择项/占位体检）→ `check_frontmatter.py`（元数据 id/知识点/标签体检）；忠实度用 `fidelity_*`；最后 `python tools\verify_imgs.py --vol <卷夹>`，`待修` 必须为 0。索引与磁盘一致性另跑 `check_index.py` 对账。
+5. **终检七闸门**：`check_callout.py`（callout 结构）→ `verify_imgs.py`（图片对账）→ `check_label_clearance.py`（SVG 标签避让）→ `check_geo_fig.py`（几何 FIG 角弧/直角/归属）→ `pdf2md/pdf2md_verify.py`（`$`/填空线/圈号/`$$`）→ `check_answers.py`（答案字段空值/选择项/占位体检）→ `check_frontmatter.py`（元数据 id/知识点/标签体检）；忠实度用 `fidelity_*`；最后 `python tools\verify_imgs.py --vol <试卷文件夹>`，`待修` 必须为 0。索引与磁盘一致性另跑 `check_index.py` 对账。
 6. **索引重建**：确认整卷已在 `试题题库/<学科>/`（数理化卷夹 / 语英学科根），重建 `questions.json` 索引（`build-index.ps1`）；`【待处理】/` 为 gitignore 临时区，不进索引。
 
-> **题干图清晰度闸门（2026-12-13 固化）**：题干配图清晰的扫描卷，直接裁剪原图（四边留白、去水印）保留 JPG/PNG；**模糊失真卷由 AI 判断并给出 SVG 重绘建议，经用户确认后才重绘**，重绘 SVG 须几何同构并交人工目检。
+> **题干图清晰度闸门**：题干配图清晰的扫描卷，直接裁剪原图（四边留白、去水印）保留 JPG/PNG；**模糊失真卷由 AI 判断并给出 SVG 重绘建议，经用户确认后才重绘**，重绘 SVG 须几何同构并交人工目检。
 
 #### 收藏汇总类（微信公众号 / 收藏链接）
 
@@ -308,7 +310,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 2. **临时目录解坐标**：numpy 求精确坐标，不估点；先读原卷 P 图确定方位，构图不得翻转 / 旋转（保持手性）；
 3. **画图**：主图黑色实线 `#000` 线宽 1.8（线条可略粗、标签字号略大，按用户反馈微调）；辅助线 / 辅助圆紫色虚线 `#9b59b6`；区域填充浅蓝 `#d7e6f8`；关键结论线段加粗着色；直角标记、角弧克制使用；
 4. **数值自校验（强制）**：Report 逐条打印等长 / 垂直 / 共线 / 角度关系，全部 PASS 才导图；
-5. **导出 SVG** 到卷夹，Q 文件内带宽度引用；
+5. **导出 SVG** 到试卷文件夹，Q 文件内带宽度引用；
 6. **瑕疵自检（强制，数值校验查不出，必须对照 PNG 目检）**：
    - 每个直角标记 / 角弧的两条边都落在已画线段上，无悬空边；
    - 垂足 / 交点在主线延长线上时，主线延长段必须补画；
@@ -335,14 +337,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 | 项 | 说明 |
 |---|---|
 | Python | 本机 `python` 可直接运行（已装 numpy / matplotlib / Pillow / PyMuPDF）；只有报「应用商店占位程序」时才用 uv：`uv run --python 3.12 --with numpy --with matplotlib python <脚本>.py`（出 SVG 只需 numpy，PNG 预览才需 matplotlib） |
-| 工具目录 | `tools\`（20 个根脚本，见 2.7）、`tools\ocr\`（云 OCR，见 2.8）、`tools\pdf2md\`（PDF 直读，见 2.9）；几何库 `tools\geo.py` 为留档副本，运行时实际调用 geo-figure skill 副本 `C:\Users\LSSTUDIO\.claude\skills\geo-figure\scripts\geo.py`，更新需两处同步 |
+| 工具目录 | `tools\`（22 个根脚本，见 2.7）、`tools\ocr\`（云 OCR，见 2.8）、`tools\pdf2md\`（PDF 直读，见 2.9）；几何库 `tools\geo.py` 为留档副本，运行时实际调用 geo-figure skill 副本 `C:\Users\LSSTUDIO\.claude\skills\geo-figure\scripts\geo.py`，更新需两处同步 |
 | Node | v22，运行 `scripts/jyeoo_html_to_md.js` / `zujuan_*` / `chujuan_*` 做 HTML→MD 转换 |
 | 题库网页应用 | 仓库根（相对本目录 `..\..\`）：`serve.ps1` 检索已拆分试题；`启动题库.bat` 单脚本启动，config 记录题库路径，关页即停；详见第一部分 |
 | 云盘副本 | 本目录的规则文件、知识点体系、技能摘要、`tools/geo.py` 与提取技能已同步一份到豆包云盘，便于在线查阅；`tools/geo.py`、转换器脚本需在本机 Python / Node 环境运行，在线副本仅作规则与格式参考 |
 
 ### 2.7 工具集总览（`试题题库/解析规则/tools/`）
 
-> 盘点基线 2026-12-12，2026-12-13 v1.0 固化＋三次清理后更新。脚本目前**均未内置 `__version__`**，"版本 / 最近更新"以文件修改日期与 git 提交为基线。2026-12-13 目录改名同步提交 `7cc4935`（`main` 与 `origin/main` 同步），`tools/ocr/`、通州 / 清华卷夹、Rules、本 README 等均已入库，最新提交以 `git log --oneline -1` 为准。
+> 脚本目前**均未内置 `__version__`**，版本 / 状态以文件修改日期与 git 提交为准；最新提交用 `git log --oneline -1` 查看。下表“类型 / 归属”列标注闸门与用途，历史卷体检记录见 2.11 变更记录。
 
 #### 2.7.1 流水线总览
 
@@ -374,31 +376,32 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 - 校验链顺序建议：`check_callout.py` → `verify_imgs.py` → `check_label_clearance.py` → `check_geo_fig.py` → `pdf2md/pdf2md_verify.py` → `check_answers.py` → `check_frontmatter.py`；索引对账另跑 `check_index.py`；忠实度用 `fidelity_*`。
 - 命令执行目录：统一默认在**仓库根** `D:\【Knowledge Notes】\12-试卷解析` 下执行，脚本路径写作 `试题题库\解析规则\tools\...`；在 `试题题库\解析规则\` 目录下则写作 `tools\...`（2.9 的 PDF 手册命令按此目录）。
 
-#### 2.7.2 tools 根目录脚本（20 个）
+#### 2.7.2 tools 根目录脚本（22 个：21 `.py` + 1 `.ps1`）
 
-| 文件 | 用途 | 状态 / 最近更新 | 常用命令 |
+| 文件 | 用途 | 类型 / 归属 | 常用命令 |
 |---|---|---|---|
-| `check_callout.py` | 校验每个 Q 文件的 `> [!question]-` 四段 callout（答案/考点/解析/易错点）结构与折叠行 | 2026-12-07 稳定；通州 26、清华 15 文件均 0 问题 | `python 试题题库\解析规则\tools\check_callout.py --dir "<卷夹>"` |
-| `verify_imgs.py` | 卷夹图片引用对账：缺失引用、孤儿图、题数/原卷图/本地图统计；2026-12-13 起支持题干 SVG（`-P*.svg`）；递归扫描自动跳过 `tools/`、`backup*/`、`cache/` 等非卷目录 | 2026-12-13 稳定；两卷均 0 问题 | `python ...\verify_imgs.py --vol "<卷夹>"`（`--root <目录>` 扫学科、`--csv out.csv` 落明细） |
-| `check_label_clearance.py` | 题干/解析 SVG 标签避让：文本与主线段像素最小距离（阈值 `factor×font-size`），告警压线段/被贯穿；`--all` 连解析 FIG 一起扫 | 2026-12-13 稳定（清华 97 张 SVG 0 告警） | `python ...\check_label_clearance.py --vol "<卷夹>" [--factor 0.8] [--all]` |
-| `check_geo_fig.py` | **几何 FIG 角弧/直角/标签归属只读自检**：① 角号/角度数值落到两边夹成的小角楔形外（叉积同侧判内外）；② 弧 stroke 与标签 fill 颜色配反（同色优先配对）；③ 同顶点相邻角未分色（同色成对=等分允许，>2 告警）；④ 直角两边方向悬空未对齐主线段。判定依赖 geo.py 导出弧/直角写入的 `data-kind/data-vertex/data-v1/data-v2`，老 SVG 无元数据自动跳过不误报；归属按同色优先+最近顶点，阈值 6×font-size；直角落线独立遍历 | 2026-12-30 新增；本卷 14 张 FIG 40 处角弧/直角、103 标签 0 告警；出角外/颜色配反/直角悬空三类反例均可检出，真落线不误报；已纳入 `release_check` 第四闸门 | `python ...\check_geo_fig.py --vol "<卷夹>"` |
-| `check_bare_quantifiers.py` | **只读体检**解析 Q MD 公式外“裸数字+中文量词”（Rules 1.7，如 `40 个` 应作 `$40$ 个`）；仅扫 `>` 解析行，剔除公式/选项/序数/章节号/学科词/表格，只报告不写盘 | 2026-12-13 新增；清华 15、通州 26 文件 0 命中，TEMP 正反样本 9 检出、其余正确排除 | `python ...\check_bare_quantifiers.py --dir "<卷夹>" [--all-md]`（有疑似退出码 1，无参 2） |
-| `fidelity_text.py` | **有文本层 PDF** 题干忠实度：按题取前 8 汉字锚点定位，difflib 算 `cov_md`（只比汉字） | 2026-12-07 稳定 | `python ...\fidelity_text.py --md 卷.md --pdf 卷.pdf [--th 0.98]` |
-| `fidelity_check.py` | **扫描件**源卷 MD vs OCR 底稿逐题忠实度，`cov_md<--th` 点名复核；`cov_ocr` 仅参考 | 2026-12-07 稳定；全量 `cov_md≥0.95` 回归待做（任务 #416）；纯几何多图卷锚点有局限，可加 `--pages/--independent-anchor/--ocr clean`（选项待拍板） | `python ...\fidelity_check.py --md 卷.md --ocr <ocr目录> [--th 0.95] [--json out.json]` |
-| `fix_spacing_units.py` | 公式 `$` 边界空格、独立数字、符号单位包裹的**批修**；**必须显式 `--dir` 指定卷**（无参打印用法并退出码 2，不再内置旧卷），路径相对脚本定位；默认 dry-run，`--apply` 写回并首次备份到 `backup_spacing/<卷名>/` | 2026-12-13 已按 Rules 1.7 改造并 dry-run：公式内 text{单位} 去包裹、数值与单位间空格删除并整体保留在 `$...$` 内（归一为 `$2cm$` 形态），不再把单位移出公式；清华/通州 dry-run 均 0 改动（`--apply` 仍待授权） | `python ...\fix_spacing_units.py --dir <卷夹> [--apply]`；apply 后重跑 dry-run 确认 `changed_files=0` |
-| `wrap_bare_letters.py` | 公式外裸拉丁字母（点名/线名/变量）包裹 `$...$`，相邻公式 `$$` 自动补 `$ $`；**必须显式 `--dir`**（无参退出码 2），路径相对脚本定位；默认 dry-run，`--apply` 备份到 `backup_wrap/<卷名>/` | 2026-12-13 增强并 dry-run：新增“数字+空白+单位”合并包裹（`3000 m`→`$3000m$`，代数式 `2m-1` 受保护）；补齐 FIG/SVG/OCR、SAS/ASA/AAS/SSS/HL、callout 内 `> A.` 选项标签、“干扰项 B”等保护，清华/通州均 0 改动（`--apply` 仍待授权） | `python ...\wrap_bare_letters.py --dir <卷夹> [--apply]`；先 wrap 再 fix，最后各 dry-run 收敛 |
-| `geo.py` | 几何图渲染小库：numpy 算坐标＋SVG/PNG 渲染＋`Report` 数值自证；提供 `Fig/Report/P/arc/right_angle/highlight/label/circle` | 2026-12-05 留档副本；**运行时实际调用 geo-figure skill 副本** `C:\Users\LSSTUDIO\.claude\skills\geo-figure\scripts\geo.py`，更新两处同步（以 skill 目录为准） | 绘图脚本 `sys.path.insert(0, r'…\解析规则\tools')` 后 `import geo` |
-| `ocr_win.ps1` | Windows 内置 OCR（WinRT `OcrEngine`，zh-Hans-CN）离线备选；零依赖、仅吃 `*.png` | 2026-12-07 稳定（离线备选） | `powershell -File ...\ocr_win.ps1 -InDir <页图目录> -OutDir <输出目录>` |
-| `check_ledger.py` | **只读**台账↔归档双向比对：台账有归档缺失、整卷未登记、单题散题（正常不进卷台账）、同区重复登记、疑似需人工辨认；兼容 7/5/3 列台账行，读 Q 文件 `source` 字段反查单题散题；规范化保留章节号/Unit 号/卷别/中间年份，避免不同卷归一撞车 | 2026-12-30 新增；251 条台账对 228 归档条目，0 缺失 / 0 同区重复 / 0 疑似，仅 1 份物理整卷散题 MD 待补台账 | `python ...\check_ledger.py [--root <题库根>] [--json out.json]` |
-| `format_stage_a.py` | **阶段 A 机械改写**（Rules 第二章四项尚未脚本化的部分）：题号归一（`1、`→`1. `）、圈号包裹（`①②`→`$①②$`，公式内 / cases `\text{①}` 豁免）、选项前缀归一（`(A)/[A]/（A）`→`A. `，同行多选项拆行留空行）、填空线归一（多下划线→`___`，左右补空格、后接标点前留空格）；只动格式标记与空格，不增删题干文字；保护 frontmatter / 图片行 / 双链行 / callout 标记行 / H1 / 已有 `$...$`；跳过 `-Qnn.md` | 2026-12-30 新增；当前卷与历史卷 dry-run 验证选项前缀归一、空格压缩、同行拆分、圈号包裹均正常；`--apply` 前首次备份到 `backup_format/<卷名>/` | `python ...\format_stage_a.py --dir <卷夹> [--dir ...] [--apply]`；默认 dry-run，无 `--dir` 退出码 2 |
-| `stage_a_pipeline.py` | **阶段 A 一键流水线**：按固定顺序串联 `format_stage_a.py` → `wrap_bare_letters.py` → `fix_spacing_units.py` → `pdf2md_verify.py` 只读自检（`$` 配对 / 填空线 / 圈号 / 残留 `$$` / 行尾空白）；只做阶段 A 机械改写，不写解析、不拆 Q 文件、不改题干。`--apply` 放开 format/fix 写回；wrap 整卷 apply 有历史误伤，需先看 dry-run 清单并用 `--apply-wrap` 显式放开；`--skip-wrap` 跳过 wrap | 2026-12-30 新增；dry-run 串联跑通，前三步退出 0；verify 报出的 `$$` 块公式 / 行尾空白属已解析卷阶段 B 既有产物，不在本流水线回改范围 | `python ...\stage_a_pipeline.py --dir <卷夹> [--dir ...] [--apply] [--apply-wrap] [--skip-wrap]` |
-| `release_check.py` | **阶段 B 交付前一键自检**：按固定顺序串联七道机械闸门（`check_callout` → `verify_imgs` → `check_label_clearance --all` → `check_geo_fig` → `pdf2md_verify` → `check_answers` → `check_frontmatter`），汇总各步退出码与结论行，任一 FAIL 总退出码 1；`--skip <闸门名>` 跳过单项，`--json` 落盘汇总。**只读**，不写回 MD、不打包、不重建索引、不 git 提交 | 2026-12-30 新增；本卷七闸全绿：callout/verify_imgs/label_clearance/geo_fig/md_verify/answers/frontmatter 均 0 问题；脚本本身只串联、不改图 | `python ...\release_check.py --dir <卷夹> [--skip callout,verify_imgs] [--json out.json]` |
-| `release_package.py` | **阶段 B 交付打包＋安全清理**：打包卷夹全部文件（平铺约定，排除 `__pycache__/`/`cache/`/`backup_*/`/`*.pyc`/`*.bak*`/`*_imgcheck.json`），zip 名=卷夹目录名，落 `--out`（默认仓库根 `dist/`，已 gitignore）；`--clean` 仅列清理清单（dry-run），`--apply-clean` 才真删卷夹内＋tools 下 `backup_*/`/`__pycache__/`/`*.pyc`/`*.bak*`；**不动** `tools/ocr/cache/`（按 2.7.5 人工处理）；不重建索引、不 git 提交 | 2026-12-30 新增；已归档卷夹打包 31 文件（21 md/4 svg/5 jpg/1 pdf）与历史交付包构成一致；clean dry-run 正确列出 pdf2md 两个 backup 目录、未删除；回滚点未授权不清理 | `python ...\release_package.py --dir <卷夹> [--out <交付目录>] [--clean] [--apply-clean] [--json out.json]` |
-| `image_quality_check.py` | **题干位图离线体检（只读筛查）**：扫卷夹/学科目录位图（jpg/jpeg/png，SVG 不检，排除 backup/cache/【待处理】），报尺寸 / Laplacian 模糊度 / 灰度 std / 四边贴边率 / 压缩比；标签 `blank`/`tiny`/`blurry`（仅大图）/`edge-touch`/`low-contrast`；FAIL＝近空白或总像素<5000，其余候选为 WARN，`tiny` 默认仅作信息列（`--warn-tiny` 纳入 WARN）；阈值均可调。**只筛候选、不判废不改图**，贴边/模糊须人工对照原卷确认 | 2026-12-30 新增；全库 2151 张：FAIL 9（极小碎片/图标）、WARN 182（贴边 135 / 大图偏糊 41 / 低对比 21，有重叠）、OK 1960；blurry 为参考项，线条稀疏几何图可能误报，需目检复核 | `python ...\image_quality_check.py --dir <卷夹> [--root <学科目录>] [--csv r.csv] [--json r.json] [--warn-tiny]` |
-| `autocrop_images.py` | **题干位图自动去白边**：灰度二值化求墨迹包围盒，四周外扩 `--margin`（短边 6%）后裁剪，保留原色；跳过整页大图 / 近空白 / bbox 占比 ≥ `--min-fill`（旋转斜置图形四角白三角属构图，不当白边）；默认 dry-run 只报前后尺寸，`--apply` 写回前备份到 `backup_autocrop/<卷名>/`，`--review` 出前后对比拼图。**不识别文字残迹**，相邻题干/公式残迹仍须人工目检 | 2026-12-30 新增；全库 dry-run 仅 12 张真·白边过多候选（占比<0.5）；对比拼图确认数轴/三角网格/场景图裁剪后图形与箭头完整、未切主体；历史已同步卷不回改 | `python ...\autocrop_images.py --dir <卷夹> [--root <目录>] [--review p.png] [--apply] [--margin 0.06]` |
-| `check_answers.py` | **答案字段只读体检**：取每题【答案】正文（同行空时回溯后续连续引用行到下一段标签，兼容答案换行卷）；标签 `empty`（FAIL，答案为空/读错段）、`bad-choice`（选择题答案剥离括号/`$` 后非单字母 A–D）、`too-long`（超长，豁免多问标记 `(1)/①/;` 与证明/多解/开放列举）、`placeholder`（仅 `略/待确认/待补/?/TODO` 等真空占位；"见解析/详见解析"属正常说理答案，不拦）；FAIL 存在退出码 1，仅 WARN 退出 0；`--json` 落明细。**只做结构/格式体检，不判数学对错**，对错验算留模型层 | 2026-12-30 新增；全库 3143 个 Q 文件：FAIL 0 / WARN 0 / OK 3143（放宽括号选项/见解析/多问长答案后误报清零）；已纳入 `release_check` 第六闸门 | `python ...\check_answers.py --dir <卷夹> [--root <学科目录>] [--json out.json]` |
-| `check_frontmatter.py` | **frontmatter 元数据只读体检**：剥 BOM、兼容 CRLF 与单行/多行 YAML 列表，校验 `id/source/knowledge/tags`。FAIL：`no-frontmatter`/`no-id`/`id-mismatch`（id 与文件名不一致）；WARN：`dup-id`（跨卷撞号）、`dangling-knowledge`（知识点未在对应学科体系标题收录）、`no-tags`/`no-source`/`source-not-link`/`bom`；历史遗留 WARN 不阻断、不回改。`--json` 落明细 | 2026-12-30 新增；全库 3755 个 Q 文件：FAIL 0 / WARN 245（撞号 75 组 150、悬空标签 26、BOM 36、非双链来源 41）；已纳入 `release_check` 第七闸门 | `python ...\check_frontmatter.py --dir <卷夹> [--root <目录>] [--json out.json]` |
-| `check_index.py` | **索引 ↔ 磁盘只读对账**：对照仓库根 `questions.json` 与磁盘 `试题题库/` Q 文件。FAIL：`orphan-item`（索引指向文件已删/移动）、`missing-index`（磁盘题未入索引）、`id-mismatch`；WARN：`dup-id`（索引内 id 重复，跨卷撞号历史遗留）、`meta-count`；不重建索引、不写盘。同步 / 打包前跑一次确认索引与磁盘一致 | 2026-12-30 新增；全库索引 3755 / 磁盘 3755：FAIL 0 / WARN 150（均为历史撞号 dup-id），无孤儿条目、无漏索引、无 id 不一致 | `python ...\check_index.py [--index questions.json] [--repo <仓库根>] [--json out.json]` |
+| `check_callout.py` | 校验每个 Q 文件的 `> [!question]-` 四段 callout（答案/考点/解析/易错点）结构与折叠行 | 七闸①·只读 | `python 试题题库\解析规则\tools\check_callout.py --dir "<试卷文件夹>"` |
+| `verify_imgs.py` | 试卷文件夹图片引用对账：缺失引用、孤儿图、题数/原卷图/本地图统计；支持题干 SVG（`-P*.svg`）；递归扫描自动跳过 `tools/`、`backup*/`、`cache/` 等非卷目录 | 七闸②·只读 | `python ...\verify_imgs.py --vol "<试卷文件夹>"`（`--root <目录>` 扫学科、`--csv out.csv` 落明细） |
+| `check_label_clearance.py` | 题干/解析 SVG 标签避让：文本与主线段像素最小距离（阈值 `factor×font-size`），告警压线段/被贯穿；`--all` 连解析 FIG 一起扫 | 七闸③·只读 | `python ...\check_label_clearance.py --vol "<试卷文件夹>" [--factor 0.8] [--all]` |
+| `check_geo_fig.py` | **几何 FIG 角弧/直角/标签归属只读自检**：① 角号/角度数值落到两边夹成的小角楔形外（叉积同侧判内外）；② 弧 stroke 与标签 fill 颜色配反（同色优先配对）；③ 同顶点相邻角未分色（同色成对=等分允许，>2 告警）；④ 直角两边方向悬空未对齐主线段。判定依赖 geo.py 导出弧/直角写入的 `data-kind/data-vertex/data-v1/data-v2`，老 SVG 无元数据自动跳过不误报；归属按同色优先+最近顶点，阈值 6×font-size；直角落线独立遍历 | 七闸④·只读 | `python ...\check_geo_fig.py --vol "<试卷文件夹>"` |
+| `check_bare_quantifiers.py` | **只读体检**解析 Q MD 公式外“裸数字+中文量词”（Rules 1.7，如 `40 个` 应作 `$40$ 个`）；仅扫 `>` 解析行，剔除公式/选项/序数/章节号/学科词/表格，只报告不写盘 | 只读体检（可选） | `python ...\check_bare_quantifiers.py --dir "<试卷文件夹>" [--all-md]`（有疑似退出码 1，无参 2） |
+| `fidelity_text.py` | **有文本层 PDF** 题干忠实度：按题取前 8 汉字锚点定位，difflib 算 `cov_md`（只比汉字） | 忠实度闸门（文本层） | `python ...\fidelity_text.py --md 卷.md --pdf 卷.pdf [--th 0.98]` |
+| `fidelity_check.py` | **扫描件**源卷 MD vs OCR 底稿逐题忠实度，`cov_md<--th` 点名复核；`cov_ocr` 仅参考；纯几何多图卷锚点有局限，可加 `--pages/--independent-anchor/--ocr clean` | 忠实度闸门（扫描件） | `python ...\fidelity_check.py --md 卷.md --ocr <ocr目录> [--th 0.95] [--json out.json]` |
+| `fix_spacing_units.py` | 公式 `$` 边界空格、独立数字、符号单位包裹的**批修**；**必须显式 `--dir` 指定卷**（无参打印用法并退出码 2，不再内置旧卷），路径相对脚本定位；默认 dry-run，`--apply` 写回并首次备份到 `backup_spacing/<卷名>/` | 批修 dry-run（备份 `backup_spacing/`） | `python ...\fix_spacing_units.py --dir <试卷文件夹> [--apply]`；apply 后重跑 dry-run 确认 `changed_files=0` |
+| `wrap_bare_letters.py` | 公式外裸拉丁字母（点名/线名/变量）包裹 `$...$`，相邻公式 `$$` 自动补 `$ $`；**必须显式 `--dir`**（无参退出码 2），路径相对脚本定位；默认 dry-run，`--apply` 备份到 `backup_wrap/<卷名>/` | 批修 dry-run（备份 `backup_wrap/`） | `python ...\wrap_bare_letters.py --dir <试卷文件夹> [--apply]`；先 wrap 再 fix，最后各 dry-run 收敛 |
+| `geo.py` | 几何图渲染小库：numpy 算坐标＋SVG/PNG 渲染＋`Report` 数值自证；提供 `Fig/Report/P/arc/right_angle/highlight/label/circle` | 几何工具库（留档副本；运行时以 geo-figure skill 副本为准，两处同步） | 绘图脚本 `sys.path.insert(0, r'…\解析规则\tools')` 后 `import geo` |
+| `ocr_win.ps1` | Windows 内置 OCR（WinRT `OcrEngine`，zh-Hans-CN）离线备选；零依赖、仅吃 `*.png` | OCR 离线备选 | `powershell -File ...\ocr_win.ps1 -InDir <页图目录> -OutDir <输出目录>` |
+| `check_ledger.py` | **只读**台账↔归档双向比对：台账有归档缺失、整卷未登记、单题散题（正常不进卷台账）、同区重复登记、疑似需人工辨认；兼容 7/5/3 列台账行，读 Q 文件 `source` 字段反查单题散题；规范化保留章节号/Unit 号/卷别/中间年份，避免不同卷归一撞车 | 只读对账（台账↔归档） | `python ...\check_ledger.py [--root <题库根>] [--json out.json]` |
+| `format_stage_a.py` | **阶段 A 机械改写**（Rules 第二章四项尚未脚本化的部分）：题号归一（`1、`→`1. `）、圈号包裹（`①②`→`$①②$`，公式内 / cases `\text{①}` 豁免）、选项前缀归一（`(A)/[A]/（A）`→`A. `，同行多选项拆行留空行）、填空线归一（多下划线→`___`，左右补空格、后接标点前留空格）；只动格式标记与空格，不增删题干文字；保护 frontmatter / 图片行 / 双链行 / callout 标记行 / H1 / 已有 `$...$`；跳过 `-Qnn.md` | 阶段 A 批修 dry-run（备份 `backup_format/`） | `python ...\format_stage_a.py --dir <试卷文件夹> [--dir ...] [--apply]` |
+| `fix_callout_format.py` | **callout/排版机械修复（幂等）**：四段标签去加粗（`**【答案】**`→`【答案】`）、行尾空白 rstrip、残留块公式 `$$...$$`→单 `$...$`（整行匹配）、填空线两侧补空格；跳过 frontmatter / 图片行 / 双链行；只改格式标记与空格，不增删题干文字 | 批修 dry-run（备份 `backup_callout/`） | `python ...\fix_callout_format.py --dir <试卷文件夹> [--apply]` |
+| `stage_a_pipeline.py` | **阶段 A 一键流水线**：按固定顺序串联 `format_stage_a.py` → `wrap_bare_letters.py` → `fix_spacing_units.py` → `pdf2md_verify.py` 只读自检（`$` 配对 / 填空线 / 圈号 / 残留 `$$` / 行尾空白）；只做阶段 A 机械改写，不写解析、不拆 Q 文件、不改题干。`--apply` 放开 format/fix 写回；wrap 整卷 apply 有历史误伤，需先看 dry-run 清单并用 `--apply-wrap` 显式放开；`--skip-wrap` 跳过 wrap | 阶段 A 流水线 | `python ...\stage_a_pipeline.py --dir <试卷文件夹> [--dir ...] [--apply] [--apply-wrap] [--skip-wrap]` |
+| `release_check.py` | **阶段 B 交付前一键自检**：按固定顺序串联七道机械闸门（`check_callout` → `verify_imgs` → `check_label_clearance --all` → `check_geo_fig` → `pdf2md_verify` → `check_answers` → `check_frontmatter`），汇总各步退出码与结论行，任一 FAIL 总退出码 1；`--skip <闸门名>` 跳过单项，`--json` 落盘汇总。**只读**，不写回 MD、不打包、不重建索引、不 git 提交 | 阶段 B 自检流水线（七闸串联） | `python ...\release_check.py --dir <试卷文件夹> [--skip callout,verify_imgs] [--json out.json]` |
+| `release_package.py` | **阶段 B 交付打包＋清理**：打包试卷文件夹全部文件（平铺约定，排除 `__pycache__/`/`cache/`/`backup_*/`/`*.pyc`/`*.bak*`/`*_imgcheck.json`），zip 名=文件夹名，默认落本卷临时工作区「交付包/」；`--clean` 列清单（dry-run）；`--apply-clean` 把卷夹内＋tools 下备份/缓存送 Windows 回收站（可恢复，**不含** `tools/ocr/cache/`；tools 下仅清 `.pyc`/备份目录，保留 `*.bak` 回滚副本）；不重建索引、不提交 | 打包 / 清理 | `python ...\release_package.py --dir <试卷文件夹> [--out <交付目录>] [--clean] [--apply-clean] [--json out.json]` |
+| `image_quality_check.py` | **题干位图离线体检（只读筛查）**：扫卷夹/学科目录位图（jpg/jpeg/png，SVG 不检，排除 backup/cache/【待处理】），报尺寸 / Laplacian 模糊度 / 灰度 std / 四边贴边率 / 压缩比；标签 `blank`/`tiny`/`blurry`（仅大图）/`edge-touch`/`low-contrast`；FAIL＝近空白或总像素<5000，其余候选为 WARN，`tiny` 默认仅作信息列（`--warn-tiny` 纳入 WARN）；阈值均可调。**只筛候选、不判废不改图**，贴边/模糊须人工对照原卷确认 | 只读体检（位图） | `python ...\image_quality_check.py --dir <试卷文件夹> [--root <学科目录>] [--csv r.csv] [--json r.json] [--warn-tiny]` |
+| `autocrop_images.py` | **题干位图自动去白边**：灰度二值化求墨迹包围盒，四周外扩 `--margin`（短边 6%）后裁剪，保留原色；跳过整页大图 / 近空白 / bbox 占比 ≥ `--min-fill`（旋转斜置图形四角白三角属构图，不当白边）；默认 dry-run 只报前后尺寸，`--apply` 写回前备份到 `backup_autocrop/<卷名>/`，`--review` 出前后对比拼图。**不识别文字残迹**，相邻题干/公式残迹仍须人工目检 | 批修 dry-run（备份 `backup_autocrop/`） | `python ...\autocrop_images.py --dir <试卷文件夹> [--root <目录>] [--review p.png] [--apply] [--margin 0.06]` |
+| `check_answers.py` | **答案字段只读体检**：取每题【答案】正文（同行空时回溯后续连续引用行到下一段标签，兼容答案换行卷）；标签 `empty`（FAIL，答案为空/读错段）、`bad-choice`（选择题答案剥离括号/`$` 后非单字母 A–D）、`too-long`（超长，豁免多问标记 `(1)/①/;` 与证明/多解/开放列举）、`placeholder`（仅 `略/待确认/待补/?/TODO` 等真空占位；"见解析/详见解析"属正常说理答案，不拦）；FAIL 存在退出码 1，仅 WARN 退出 0；`--json` 落明细。**只做结构/格式体检，不判数学对错**，对错验算留模型层 | 七闸⑥·只读 | `python ...\check_answers.py --dir <试卷文件夹> [--root <学科目录>] [--json out.json]` |
+| `check_frontmatter.py` | **frontmatter 元数据只读体检**：剥 BOM、兼容 CRLF 与单行/多行 YAML 列表，校验 `id/source/knowledge/tags`。FAIL：`no-frontmatter`/`no-id`/`id-mismatch`（id 与文件名不一致）；WARN：`dup-id`（跨卷撞号）、`dangling-knowledge`（知识点未在对应学科体系标题收录）、`no-tags`/`no-source`/`source-not-link`/`bom`；历史遗留 WARN 不阻断、不回改。`--json` 落明细 | 七闸⑦·只读 | `python ...\check_frontmatter.py --dir <试卷文件夹> [--root <目录>] [--json out.json]` |
+| `check_index.py` | **索引 ↔ 磁盘只读对账**：对照仓库根 `questions.json` 与磁盘 `试题题库/` Q 文件。FAIL：`orphan-item`（索引指向文件已删/移动）、`missing-index`（磁盘题未入索引）、`id-mismatch`；WARN：`dup-id`（索引内 id 重复，跨卷撞号历史遗留）、`meta-count`；不重建索引、不写盘。同步 / 打包前跑一次确认索引与磁盘一致 | 只读对账（索引↔磁盘） | `python ...\check_index.py [--index questions.json] [--repo <仓库根>] [--json out.json]` |
 
 > `check_callout.py`、`verify_imgs.py`、`check_label_clearance.py`、`check_geo_fig.py`、`pdf2md/pdf2md_verify.py`、`check_answers.py`、`check_frontmatter.py` 是拆题交付前的**七道机械闸门**；`fidelity_*` 是 OCR / 转写阶段的忠实度闸门；**任一闸门发现待修/需复核项时进程退出码为 1**（`verify_imgs.py` 仅 error 阻断、warn 不阻断），可用 `&&` 串联进校验链；`fix_spacing_units.py`、`wrap_bare_letters.py` 是批量格式化工具（默认 dry-run，写回前自动备份）。
 
@@ -411,17 +414,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 
 `backup_spacing/`、`backup_wrap/` 是 `fix_spacing_units.py`、`wrap_bare_letters.py` 在 `--apply` 写回前**自动创建**的改前快照（按卷名子目录存放）；`tools/pdf2md/backup_deblock/`、`tools/pdf2md/backup_dered/` 分别是 `pdf2md_deblock.py`、`pdf2md_dered.py` 写回前的备份（dered 默认 dry-run，须 `--apply` 才写）；默认 dry-run 不产生备份。
 
-- 存量已于 2026-12-13 清理：原各 49 文件（2026-05-04 三套七下单元卷批修前快照）已删除；三套正式卷夹均在（53/53/41 文件、各 24 MD），批修脚本可复跑。
-- 未来对新卷执行 `--apply` 时脚本重新生成 `backup_<脚本>/<卷名>/`；回滚方式是把对应卷名子目录内文件拷回卷夹覆盖。
-- 备份目录未被 git 跟踪；首次"同步"时决定入库留档或加入 `.gitignore`。批修幂等收敛（重跑 dry-run `changed_files=0`）且 git 提交后可随时删除存量备份。
+- 新卷 `--apply` 时脚本重新生成 `backup_<脚本>/<试卷文件夹>/`；回滚方式是把对应子目录内文件拷回试卷文件夹覆盖。
+- 备份目录不入 git；批修幂等收敛（重跑 dry-run `changed_files=0`），提交后可随时清理存量备份。
 
 #### 2.7.5 缓存目录（`ocr/cache/`，gitignored）
 
-`cache/` 不入库、可由"源 PDF ＋ 云 API"重跑重建。**2026-12-13 已清空全部内容、保留空目录**供脚本运行时重建；OCR 重跑、PDF 渲染与绘图脚本运行时自动重建。注意：`cache/` 被 `.gitignore` 忽略，**删除后无法用 git 恢复**，`paper_*/` 重跑需重新调用云 API（消耗每日额度与时间）；正式产物（源卷 MD、Q MD、SVG、题干图、`questions.json`）不在 cache，不受影响。
+`cache/` 不入库（`.gitignore` 忽略，删除后无法用 git 恢复），可由“源 PDF ＋ 云 API”重跑重建；`paper_*/` 重跑需重新调用云 API（消耗每日额度与时间）。当前为空目录，OCR 重跑、PDF 渲染与绘图脚本运行时自动重建。正式产物（源卷 MD、Q MD、SVG、题干图、`questions.json`）不在 cache，不受影响。
 
 #### 2.7.6 版本管理与回滚规范
 
-**当前基线（2026-12-13 改名同步后）**：目录改名提交 `7cc4935` 已推送 `origin/main`（`main` 与远端同步，无 ahead/behind）；`试题题库/待解析` 已更名为 `试题题库/解析规则`，46 个跟踪文件以 rename 提交，路径引用与 C 盘生效 Skill 副本同步更新；同日新增 `试题题库/【待处理】/` 临时投放区（全角【】、gitignore 不入库）：待处理卷与格式化阶段产物先落此区，解析后数理化归档到 `试题题库/<学科>/` 卷夹、语英平铺到对应学科目录根，`解析规则/` 仅保留规则 / 知识点 / 技能 / 工具；通州 / 清华卷夹（含源 PDF）、`tools/ocr/`（`cache/` 与 `config.ocr.json` 被忽略）等均已入库，工作区干净。最新提交以 `git log --oneline -1` 为准。
+**当前基线**：目录归属与提交状态以 `git log --oneline -1`、`git status` 实时为准；历史目录改名与临时投放区设立见 2.11 变更记录。分层口径：定稿产物先落 `试题题库/【待处理】/<卷名>/`，用户确认后归档到 `试题题库/<学科>/`（数理化卷夹、语英平铺根目录）；`解析规则/` 仅保留规则 / 知识点 / 技能 / 工具；`tools/ocr/` 的 `cache/` 与 `config.ocr.json` 被忽略。
 
 **更新脚本标准流程**：
 
@@ -439,15 +441,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 4. **cache 误删**：git 无法恢复，需用源 PDF 经 `ocr_paddle.py` 重跑（耗 API 额度）；正式产物不在 cache。
 5. **整卷回滚**：首次同步并打 tag 后，可用 `git checkout <tag> -- <卷夹>` 恢复到该基线。
 
-#### 2.8 OCR 云 API 批量识别（`tools/ocr/`，PaddleOCR AI Studio 免费通道）
+### 2.8 OCR 云 API 批量识别（`tools/ocr/`，PaddleOCR AI Studio 免费通道）
 
 把 PaddleOCR 官方云 API 接入试卷解析流水线，作为 `tools/ocr_win.ps1`（Windows 内置 OCR）的**更强引擎替代 / 补充**。脚本只负责产出**字符级底稿**，输出的 `pNN.txt` 可直接被 `tools/fidelity_check.py` 读取，下游校验链无需改动。
 
-> **状态（2026-12-13）**：已跑通异步 jobs 通道（`POST /api/v2/ocr/jobs` → 轮询 → 下载 JSONL）并完成两卷试跑——清华附中七下数学卷 32 页整卷 v6（32/32）＋100 job 扩样、2026 北京通州初二（上）期末数学 13 页整卷 v6（13/13）＋16 job 跨卷扩样；`clean_ocr.py` 已固化页脚 / 中文页脚 / 平行符号（保护 `m/min`）/ 填空线 / 水印候选等规则。当前 `ocr_paddle.py` 主程序仍是**同步 REST 后端**，异步 jobs 后端改造暂缓（早期原型已随 cache 清理删除；重启改造参考 2.8.5 的异步接口说明）。流程已固化为《【Rules-数理化试卷】》4.8.3 v1.0 SOP（4.8.2 为 OCR 细则）；未 commit/push，等用户明确「同步」。两卷 A 步骤定稿目录、试跑 / 扩样报告、验证记录与 `cache/` 内容已于 2026-12-13 按用户指令删除，正式产物以卷夹 Q MD / SVG / 源 PDF 为准；清华卷 15 题＋50 张解析 FIG、通州卷 26 题均已交付验收。
+> **现状**：异步 jobs 通道（`POST /api/v2/ocr/jobs` → 轮询 → 下载 JSONL）已跑通；`clean_ocr.py` 已固化页脚 / 中文页脚 / 平行符号（保护 `m/min`）/ 填空线 / 水印候选等规则。`ocr_paddle.py` 主程序当前仍是**同步 REST 后端**，异步 jobs 后端改造暂缓（重启改造参考 2.8.5 异步接口说明）。流程已固化为《【Rules-数理化试卷】》4.8.3 v1.0 SOP（4.8.2 为 OCR 细则）。
 
 > 定位：OCR 只出底稿，**不直接定稿**。题干仍须按《【Rules-数理化试卷】》4.8 逐字校对，并通过 `fidelity_check.py`（扫描件 `cov_md ≥ 0.95`）；PDF 有文本层时按 4.8.1 走 `fidelity_text.py`，不要走 OCR。
 
-##### 2.8.1 它在流水线里的位置
+#### 2.8.1 它在流水线里的位置
 
 ```
 扫描件/图片页 ──► ocr_paddle.py（本工具，云 API）──► p01.txt / p02.txt ...（每行一条文本）
@@ -462,7 +464,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-index.ps1 -Version
 - 云 API 不跑本地推理、不加载本地模型；本机只需 Python 标准库（`urllib`），**无需安装 paddleocr/paddlepaddle**。
 - 仅 `--pdf` 渲染需要 `pymupdf`（本仓库 tools 环境已装）。
 
-##### 2.8.2 快速开始（三步）
+#### 2.8.2 快速开始（三步）
 
 **第 1 步：获取 Token 与 API_URL**
 
@@ -498,7 +500,7 @@ python "试题题库\解析规则\tools\ocr\ocr_paddle.py" --check-live
 
 `--check-live` 成功会打印 `[OK] 云端连通，errorCode=0` 与识别行数；若失败按 2.8.6 排查。
 
-##### 2.8.3 批量识别命令
+#### 2.8.3 批量识别命令
 
 **3.1 页图目录（推荐，绕开云端 PDF 前 10 页限制）**。页图命名建议 `p01.png、p02.png …`（与 `ocr_win.ps1` 一致）：
 
@@ -539,7 +541,7 @@ PDF 会先用 PyMuPDF 按 `--dpi`（默认 220）渲染成 PNG 并缓存到 `too
 | `--check` / `--check-live` | 本地体检 / 真实连通测试 |
 | `--config <路径>` | 指定其它配置文件 |
 
-##### 2.8.4 输出文件与 fidelity 衔接
+#### 2.8.4 输出文件与 fidelity 衔接
 
 `-OutDir` 下每页产出：
 
@@ -571,7 +573,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 - **只报告不自动改**：图内标签碎行、疑似上标 / 下标、拆散分数、字符误识（`15f`、`P00`）、低置信水印乱码、机构水印候选短行（`北京优学/网校/学堂/培优` 等，限 ≤10 字，只进候选不硬删）。脚本**不重建公式语义、不补漏字、不删低置信内容**。
 - 单文件输入默认输出到 `<文件目录>\clean\<stem>.clean.txt`；目录输入默认 `<目录>\clean\`，自动排除 `*.clean.txt` 与 `doubao_*` 对照稿。
 
-**4.2 人机分工（两卷试跑验证，流程已固化进 4.8.3）**
+**4.2 人机分工（流程已固化进 4.8.3）**
 
 | 环节 | 线上 OCR + clean_ocr | 豆包（对照原图 + 答案） |
 |---|---|---|
@@ -580,20 +582,20 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | 格式 / 拆题 / 命名 | 不负责 | Rules 格式化、callout、填空空格、选项前缀、单位空格、HTML 链接、数理化拆题 |
 | 水印 / 页码 | 高置信页码 / 手机号 / URL / 关键词自动清 | 对照原图删斜体乱码，保留正常虚线 / 图形 |
 | 图形图像 | Structure/VL 切图块、给位置 | 裁图去留白 / 居中 / 补全 / 合并；几何题 geo-figure 同构重绘 |
-| 校验提交 | — | fidelity + 目检；等「同步」才 commit/push |
+| 校验提交 | — | fidelity + 目检；未获用户「同步」不 commit/push |
 
 **4.3 全卷定稿（A 步骤）经验：$ 包裹、配图提取、漏识别与跨页**
 
-通州初二上卷（13 页，试题 p1–p5 共 26 题）已用「v6 整卷 raw → clean → 豆包对照原图」完成 A 步骤源卷 MD（定稿目录已于 2026-12-13 清理，方法保留如下）：
+全卷定稿（A 步骤）经验：
 
 1. **数字 `$` 包裹（理工类通用，2026-12-12 拍板，覆盖旧"单位外移"口径，详见 Rules 1.7）**：符号单位整体包入 `$1650m$`、`$30^\circ$`、`$18\%$`、`$9:00$`；中文量词数字单独包并留空格 `$40$ 分钟`、`$30$ 元`、`$2$ 倍`；忠于原卷用字（拉丁符号与中文单位不互改）。
 2. **配图提取（电子版 PDF）**：带同尺寸 SMask 蒙版的图直接 `extract_image` 会得到纯黑块，改用 `page.get_pixmap(clip=page.get_image_rects(xref)[0], dpi=...)` 按放置框渲染（pymupdf 正确合成蒙版）；按 rect 裁剪可避开图外相切的表格线；重叠的浅蓝/浅黄机构水印用"有色偏(max-min>5)且高亮(mean>195)"像素置白，中性灰线条/填充保留；统一加 24px 白边。模糊图重绘并送人工审核，不为截图而截图。
-3. **漏识别无痕迹，必须对照原图**：clean 候选报不出整段缺失——通州 Q17 三次根号 $\sqrt[3]{8}$ 整段丢失、Q08 选项 C.$5$ 被漏、Q26 小问 (1)(2) 乱码、Q03 循环点丢失；跨页题（Q22、Q25）按题号拼接；表格与多选项分式重组为 MD 表格/公式选项；图片选项保留 `A.`/`B.`/`C.`/`D.` 前缀。
-4. **A 步骤边界**：只定稿试题题干＋配图，不写解答/答案、不拆 Q 文件；答案页 p6–p13 仅用于核对。几何图正式拆题阶段按 geo-figure 重绘（端点粗体、几何同构、不预画辅助线）。
+3. **漏识别无痕迹，必须对照原图**：clean 候选报不出整段缺失（整段公式丢失、选项漏字、小问乱码、循环点丢失均可能出现）；跨页题按题号拼接；表格与多选项分式重组为 MD 表格/公式选项；图片选项保留 `A.`/`B.`/`C.`/`D.` 前缀。
+4. **A 步骤边界**：只定稿试题题干＋配图，不写解答/答案、不拆 Q 文件；答案页仅用于核对。几何图正式拆题阶段按 geo-figure 重绘（端点粗体、几何同构、不预画辅助线）。
 
-##### 2.8.5 模型怎么选
+#### 2.8.5 模型怎么选
 
-**5.1 小样本实测（2026-12-12，清华附中七下数学卷 p1/p2/p18，200dpi，串行端到端含上传+轮询+下载，单次未平均）**
+**5.1 小样本实测（少量页面、单次端到端含上传+轮询+下载，未平均）**
 
 | 模型 | p1 / p2 / p18 耗时（秒） | 均值 | 质量观察 |
 |---|---|---:|---|
@@ -602,7 +604,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | **PP-StructureV3** | 50.8 / 38.1 / 56.6 | ≈48.5 | 公式 / 版面 / 配图结构强，输出 Markdown+图片块；碎片与 MD 双份冗余需去重 |
 | **PaddleOCR-VL-1.8** | 223.0 / 10.2 / 112.4 | ≈115.2 | 最接近干净 MD（填空 / `\frac` / 上下标 / 自动去水印较好），但慢且波动大；生成式有丢字错字（`15t°→15°`、`N₁→W₁`、`Q→ϱ`），**不能当 fidelity 真值** |
 
-> 样本仅 3 页、单次计时，用于选型方向。**扩样与整卷已完成（2026-12-12）**：清华 10 页×4 模型×多次共 100 job；通州 16 job（v6×9、v5×3、Structure×2、VL×2），冷启动均值 v6 ≈ $8.35\pm5.00$s/页、v5 ≈ $6.45\pm2.15$s、Structure ≈ $53.01\pm29.90$s、VL ≈ $106.83\pm42.70$s；重复提交约 40–55% 命中云端缓存秒回且字符一致，生产每页一次冷请求即可。整卷 v6：清华 32/32、通州 13/13。有正式源卷 MD 后的 cov_md≥0.95 回归仍待做（通州 A 步骤源卷 MD 可作局部真值雏形）。
+> 样本量小、单次计时，仅作选型方向；重复提交约 40–55% 命中云端缓存秒回且字符一致，生产每页一次冷请求即可。整卷 v6 已跑通；有正式源卷 MD 后再做 cov_md≥0.95 回归。
 
 **5.2 选型建议（组合使用，非单选）**
 
@@ -617,7 +619,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 - **异步 jobs**（2026-12 实测可用，主脚本待改造）：`POST https://paddleocr.aistudio-app.com/api/v2/ocr/jobs`（multipart：`model`+`optionalPayload`+`file`，或 JSON `fileUrl`）→ 取 `data.jobId` → `GET /api/v2/ocr/jobs/{jobId}` 轮询 `state=pending/running/done/failed` → 下载 `data.resultUrl.jsonUrl` 解析 JSONL；认证头 `Authorization: Bearer <TOKEN>`。PP-OCR 系列取 `result.ocrResults[].prunedResult.rec_texts`，VL/Structure 取 `result.layoutParsingResults[].markdown.text`。异步文档模型枚举滞后（未列 PP-OCRv6），但实测 v6 可用；错误码 10007 = 模型名错误。
 - 控制台 `aistudio.baidu.com/paddleocr/task` 复制各模型 `API_URL` 填入 `config.ocr.json`；`api_url` 与 token 必须匹配。
 
-##### 2.8.6 配额、限制与故障排查
+#### 2.8.6 配额、限制与故障排查
 
 **配额与限制（2026-09 官方文档）**
 
@@ -646,7 +648,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 - **缓存**：按「文件哈希 + api_url + 模型/参数」缓存到 `tools/ocr/cache/`，重跑不重复调用、不重复耗额度；`--no-cache` 强制刷新。`cache/` 已被 `.gitignore` 忽略。
 - **安全**：`config.ocr.json` 含 Token，已忽略入库；请勿把 Token 贴进对话、截图或提交到 Git。
 
-##### 2.8.7 与 Rules 4.8 / 4.8.1 / 4.8.2 的关系（重要）
+#### 2.8.7 与 Rules 4.8 / 4.8.1 / 4.8.2 的关系（重要）
 
 1. **OCR 只出底稿，不改文字**：题干每个字、标点仍以原卷为准；OCR 误识（尤其数字、字母、公式、圈号、着重号）必须回原图人工定夺，**不猜**。
 2. **只做格式层转换**：公式转 `$...$`、圈号加 `$①$`、着重号 `$\underset{\cdot}{字}$`、填空线 `___` 后留空格、选项图保留 `A./B./C./D.` 前缀——这些在人工 / AI 编辑阶段完成，OCR 不替代。
@@ -655,7 +657,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 5. **疑似笔误不自行更正**：原样保留并在交付报告单列【待确认】，由用户裁决。
 6. **clean_ocr.py 只做高置信机械清洗**：页脚 / 中文页脚 / 水印候选 / 平行符号（保护 `m/min`）/ 填空线 / 空白可自动处理并留报告；公式语义、漏字、低置信乱码、图标签归并仍由豆包对照原图完成（见 2.8.4 与 Rules 4.8.2）。
 
-##### 2.8.8 二期：接入题库 Web 程序（可选，暂未实现）
+#### 2.8.8 二期：接入题库 Web 程序（可选，暂未实现）
 
 当前题库 Web（`serve.ps1` + `index.html`）是**本地只读**服务，没有上传 / 写接口。若以后要在网页里「上传试卷 → OCR → 预览 → 写入【待处理】」，建议：
 
@@ -665,7 +667,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 
 一期命令行流水线已可独立满足试卷解析入库，无需改动只读 Web 程序。
 
-##### 2.8.9 OCR 目录文件清单与参考
+#### 2.8.9 OCR 目录文件清单与参考
 
 | 文件 | 作用 |
 |---|---|
@@ -674,14 +676,13 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | `ocr_paddle.ps1` | PowerShell 包装，参数对齐 `ocr_win.ps1` |
 | `config.ocr.example.json` | 配置模板（入库）；复制为 `config.ocr.json` 后填 Token |
 | `config.ocr.json` | 本机凭证（**不入库**，已 gitignore） |
-| `cache/` | gitignored 过程缓存，**2026-12-13 已清空（保留空目录）**；OCR 重跑、PDF 渲染与绘图脚本运行时自动重建 |
-| （已清理） | 两卷 A 步骤定稿全卷、试跑 / 跨卷扩样报告、通州验证记录均于 2026-12-13 按用户指令删除；正式产物以各卷夹 Q MD、SVG、源 PDF 与 `questions.json` 为准，全流程见《【Rules-数理化试卷】》4.8.3 |
+| `cache/` | gitignored 过程缓存，当前为空目录；OCR 重跑、PDF 渲染与绘图脚本运行时自动重建 |
 
 参考：[PaddleOCR 官方 Python SDK 文档](https://www.paddleocr.ai/latest/version3.x/inference_deployment/serving/paddleocr_official_api/python.html) · [API 配额与错误码](https://ai.baidu.com/ai-doc/AISTUDIO/Xmjclapam) · [PP-OCRv5 API](https://ai.baidu.com/ai-doc/AISTUDIO/Kmfl2ycs0)
 
 ### 2.9 PDF 直读拆卷与 `tools/pdf2md/`（扫描卷不经整卷 OCR）
 
-把扫描 PDF 直接交给多模态读页面，跳过「整卷 OCR 成 MD」这一层，直接产出符合《Rules-数理化试卷》的 Q 文件；配图一律从 PDF 裁原图，只有解析需要辅助线时才画新图。**完整实战手册（310 行，含六阶段、三步定位、八条边界、机械检测、红笔处理、重绘判据、新卷清单）见同目录 [`tools/pdf2md/【PDF直读拆卷-操作手册】.md`](试题题库/解析规则/tools/pdf2md/【PDF直读拆卷-操作手册】.md)**（2026-12-13 由 `解析规则/` 根移入，与脚本同目录）。
+把扫描 PDF 直接交给多模态读页面，跳过「整卷 OCR 成 MD」这一层，直接产出符合《Rules-数理化试卷》的 Q 文件；配图一律从 PDF 裁原图，只有解析需要辅助线时才画新图。**完整实战手册（六阶段、三步定位、八条边界、机械检测、红笔处理、重绘判据、新卷清单）见同目录 [`tools/pdf2md/【PDF直读拆卷-操作手册】.md`](试题题库/解析规则/tools/pdf2md/【PDF直读拆卷-操作手册】.md)，脚本与手册同目录。**
 
 #### 2.9.1 脚本清单（8 个 .py ＋ 示例 JSON，纯标准库 + pymupdf + numpy + PIL）
 
@@ -692,12 +693,12 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | `pdf2md_page.py` | 整页 / 区域渲染为图片（PyMuPDF，按 dpi） | `--pdf 卷.pdf --page 2 --out p2.png --dpi 140` |
 | `pdf2md_band.py` | 纵向墨迹投影分段定 y（窄横带内合并连续有墨行） | `--pdf 卷.pdf --page 2 --x 0.20,0.78 --y 0.10,0.36` |
 | `pdf2md_xprobe.py` | 一页并排多图时横向扫描切列定 x | `--pdf 卷.pdf --page 7 --y 0.30,0.51`（`--gap` 默认 0.010） |
-| `pdf2md_crop.py` | 按坐标 JSON 批量裁图并自动拼 `review.png` | `--pdf 卷.pdf --out 卷夹 --prefix MAT-... --spec crops.json` |
-| `pdf2md_deblock.py` | 把 `$$` 块公式统一改为单 `$`（先预览，`--apply` 写回并首次备份到 `backup_deblock/<卷名>/`） | `--dir 卷夹 [--apply]` |
-| `pdf2md_verify.py` | Q MD 机械规范校验：`$` 配对、填空线空格、圈号包裹、残留 `$$`、行尾空白 | `--dir 卷夹 --glob "MAT-****-Q*.md"` |
-| `pdf2md_edge.py` | 配图边界墨迹检测（四边切到内容 / 底 12 行左 60 列缺图注或端点字母） | `--dir 卷夹 --prefix MAT-...` |
+| `pdf2md_crop.py` | 按坐标 JSON 批量裁图并自动拼 `review.png` | `--pdf 卷.pdf --out <试卷文件夹> --prefix MAT-... --spec crops.json` |
+| `pdf2md_deblock.py` | 把 `$$` 块公式统一改为单 `$`（先预览，`--apply` 写回并首次备份到 `backup_deblock/<卷名>/`） | `--dir <试卷文件夹> [--apply]` |
+| `pdf2md_verify.py` | Q MD 机械规范校验：`$` 配对、填空线空格、圈号包裹、残留 `$$`、行尾空白 | `--dir <试卷文件夹> --glob "MAT-****-Q*.md"` |
+| `pdf2md_edge.py` | 配图边界墨迹检测（四边切到内容 / 底 12 行左 60 列缺图注或端点字母） | `--dir <试卷文件夹> --prefix MAT-...` |
 | `pdf2md_dered.py` | 擦除边缘被切断的红笔残迹（颜色分离只删红像素，黑字不动）；**默认 dry-run 只统计不写，加 `--apply` 才写回**并首次备份到 `backup_dered/<父目录名>/` | `--file x.png --region 0,0,60,-1 [--purge 205] [--apply]` |
-| `example_crops.json` | 裁剪坐标配置示例（本卷 16 张配图，可直接复现） | 复制后按卷修改 |
+| `example_crops.json` | 裁剪坐标配置示例 | 复制后按卷修改 |
 
 #### 2.9.2 六阶段流程
 
@@ -725,8 +726,8 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | 数理化规则 | `试题题库/解析规则/【Rules-数理化试卷】.md` | 排版规范、格式化六项、callout、拆题流程、ID/命名、几何配图、**4.8.3 全卷解析 SOP v1.0**、4.7 验证清单 |
 | 语英规则 | `试题题库/解析规则/【Rules-语英试卷】.md` | 语文 / 英语整卷解析（作文每题完整范文）、填空线、选项、对话格式 |
 | 收藏笔记规则 | `试题题库/解析规则/【Rules-微信收藏笔记】.md` | 微信收藏汇总文章整理（不拆题、不进索引） |
-| 合并技能（仓库副本） | `试题题库/解析规则/【Skill-试卷格式化解析】.md` | 阶段 A 格式化＋阶段 B 解析拆题可执行摘要 |
-| 合并技能（生效） | `C:\Users\LSSTUDIO\.agents\skills\试卷格式化解析\SKILL.md` | 豆包会话实际加载的用户技能（与仓库副本同源；新会话生效） |
+| 合并技能（仓库正本） | `试题题库/解析规则/【Skill-试卷格式化解析】.md` | 阶段 A 格式化＋阶段 B 解析拆题可执行摘要，规则唯一正本 |
+| 合并技能（生效指针） | `C:\Users\LSSTUDIO\.agents\skills\试卷格式化解析\SKILL.md` | 会话加载入口指针，只定位正本；正本更新后需同步指针口径 |
 | 几何技能 | `C:\Users\LSSTUDIO\.claude\skills\geo-figure\SKILL.md`（脚本 `scripts\geo.py`） | 几何 SVG 配图算坐标 → 画图 → Report 自证 → 目检 |
 | 知识点体系 | `试题题库/解析规则/【初中数学/物理/化学/英语/语文知识点体系-*.md】` | Q 文件 `knowledge` 与【考点】锚点逐字一致的来源，不可改写 |
 | 提取技能 | `试题题库/解析规则/菁优网试卷提取格式化/`、`组卷网试卷提取格式化/`、`出卷网试卷提取格式化/` | 三站分享卷 HTML→MD 提取（SKILL.md + references + scripts） |
@@ -736,7 +737,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 
 ### 2.11 工具变更记录
 
-> 后续每次更新工具，请在本表追加一行；若脚本引入 `__version__`，同步把 2.7.2 表"状态"列改为具体版本号。
+> 后续每次更新工具，请在本表追加一行；若脚本引入 `__version__`，同步把 2.7.2 表“类型 / 归属”列补注具体版本号。
 
 | 日期 | 文件 / 目录 | 改动 | 原因 | 验证 |
 |---|---|---|---|---|
@@ -765,5 +766,7 @@ python "试题题库\解析规则\tools\ocr\clean_ocr.py" `
 | 2026-12-30 | `tools/check_frontmatter.py`（新增）、`release_check.py` 纳入第六闸门 | frontmatter 元数据只读体检：剥 BOM、兼容 CRLF 与单行/多行 YAML 列表；FAIL 缺 frontmatter/缺 id/id 与文件名不一致；WARN 跨卷撞号/悬空知识点/缺标签/非双链来源/BOM；历史遗留 WARN 不阻断不回改 | 补上五闸门未覆盖的元数据盲区：id 命名、知识点锚点、tags/source 完整性，避免悬空双链与错位 id 流入交付 | 全库 3755 个 Q 文件：FAIL 0 / WARN 245（撞号 75 组 150、悬空标签 26、BOM 36、非双链来源 41）；归档卷六闸门全绿；git 仍待「同步」 |
 | 2026-12-30 | `tools/check_index.py`（新增） | 索引 ↔ 磁盘只读对账：孤儿条目/漏索引/id 不一致判 FAIL，索引内 id 重复、meta 计数不符判 WARN；不重建索引、不写盘；同步/打包前跑一次确认一致 | 补单向 build-index 之外的反向对账，检出索引过期、文件被删/移动后残留的孤儿条目与漏索引题 | 全库索引 3755 / 磁盘 3755：FAIL 0 / WARN 150（均为历史撞号 dup-id），无孤儿条目、无漏索引、无 id 不一致；git 仍待「同步」 |
 | 2026-12-30 | `tools/check_geo_fig.py`（新增）、`tools/geo.py` 导出元数据、`release_check.py` 纳入第四闸门 | 几何 FIG 角弧/直角/标签归属只读自检：标签出角楔形外、弧标颜色配反、同顶点相邻角未分色、直角边悬空四类告警；依赖 geo.py 写入的 `data-kind/data-vertex/data-v1/data-v2`，老 SVG 无元数据自动跳过不误报；直角落线独立遍历 | 把本轮反复返工的角标签错位/邻补配反/直角悬空从人工目检前置到机器闸门，减少人工审核漏网；点位/角度/板型/比例仍须人工对照原图 | 七下七章综合练习卷 14 张 FIG、40 处角弧/直角、103 标签 0 告警；出角外/颜色配反/直角悬空反例均可检出，真落线不误报；归档卷七闸全绿；git 仍待「同步」 |
+| 2027-01-02 | 仓库根 README、`【Skill-试卷格式化解析】.md`、`release_package.py`、`tools/` 清单 | 规则/工具结构与措辞梳理：版本号与索引规模对齐 v2.14.1 实测；工具表补 `fix_callout_format.py`，状态列历史卷基线改为“类型/归属”；阶段 B 口径对齐两层定稿位＋临时区交付包＋回收站；精简 2.7/2.8/2.9 历史试跑数字与日期绑定；命令占位统一 `<试卷文件夹>`；`release_package.py` help 残留 dist/ 文案更正 | 为多 AI 协作提供稳定、自包含的导航与清单；历史卷体检记录留痕于 2.11 旧行 | 22 个根脚本与 tools 目录实测一致；三站提取技能目录齐全；生效技能路径核实存在；未获「同步」不 commit/push |
+| 2027-01-02 | `tools/release_package.py`、README 2.7.2 表 | `--apply-clean` 由彻底删除改为送 Windows 回收站（PowerShell VB `FileSystem.DeleteFile/DeleteDirectory` + `SendToRecycleBin`，零第三方 Python 依赖，`-EncodedCommand` 传中文路径）；顺带修正清理范围：范围 A 卷内含 `.bak`/`_imgcheck.json`，范围 B tools 下仅清 `.pyc`/备份目录、保留 `*.bak` 回滚副本、不进 `ocr/cache` | 对齐“过程件送回收站（可恢复，不彻底抹除）”口径；消除 tools `.bak` 回滚副本被误清的既有缺陷 | 隔离测试卷 dry-run 清单正确；`--apply-clean` 退出码 0，正式产物与 tools `.bak` 保留、匹配项进回收站；`py_compile` 通过；未获「同步」不 commit/push |
 
 > **文档维护原则**：仓库根 `README.md` 是题库应用与试卷解析工具链的唯一总入口；`tools/` 各子目录不再放独立 README，专题操作手册（如 pdf2md 手册）放在对应工具目录并在本文件 2.9 索引；规则细节以《【Rules-数理化试卷】》为准，本 README 只做导航与操作摘要，二者冲突时以 Rules 为准。

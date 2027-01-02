@@ -169,9 +169,9 @@ description: 对数理化试卷（数学、物理、化学）执行「格式化 
 
 > 完整 SOP 见 Rules 4.8.3（A 阶段 8 步 / B 交付前检查清单 / C 效率计时 / D 暂缓项）。阶段 B 不得修改源试卷 MD。
 
-### B1 建卷夹、移源文件
+### B1 建试卷文件夹、移源文件
 
-数理化在 `试题题库/<学科>/` 下建同名试卷文件夹，把源 PDF 和源 MD 从 `试题题库/【待处理】/` **一并移入**；语文 / 英语不建卷夹，源 MD、PDF 移入 `试题题库/<学科>/` 根目录平铺；`【待处理】/` 处理后不得残留。源 MD 全程不得修改（无 callout、图片不换本地路径）。
+开工即建 `试题题库/【待处理】/<卷名>/` 试卷文件夹（只 2 层，不建更深子层），把源 PDF/Word/MD 从 `【待处理】/` 根 **一并移入**；Q 文件、题干图、解析 FIG 等定稿产物都组装在该文件夹内并跑闸门。**此阶段不建、不迁入正式学科夹，待用户逐题/整卷确认后才整体归档到 `试题题库/<学科>/`（数理化建卷夹）**。语文 / 英语不拆题、不建文件夹，源 MD/PDF 平铺在 `试题题库/<学科>/` 根目录，图片用 HTML 链接。源 MD 全程不得修改（无 callout、图片不换本地路径）。
 
 ### B2 逐题拆成独立 Q 文件
 
@@ -204,7 +204,7 @@ tags:
 
 ### B3 图片本地化与命名
 
-- 题干网络图片下载到卷夹（与 Q 文件同目录，**禁止子文件夹**），命名 `{题目ID}-P{序号}.扩展名`，每题从 P01 重新编号；Q 文件内引用换本地路径；源 MD 图片保持网络链接不动。
+- 题干网络图片下载到试卷文件夹（与 Q 文件同目录，**禁止子文件夹**），命名 `{题目ID}-P{序号}.扩展名`，每题从 P01 重新编号；Q 文件内引用换本地路径；源 MD 图片保持网络链接不动。
 - **题干配图清晰度闸门**：清晰扫描卷直接裁剪原图（四边留白、去水印）保留 JPG/PNG；**模糊失真卷由 AI 判断并给出 SVG 重绘建议，经用户确认后才重绘**，重绘 SVG 须几何同构并交人工目检。
 
 ### B4 几何配图（geo-figure）
@@ -214,19 +214,26 @@ tags:
 - 硬性要求：端点字母粗体、字号偏大并避开线段贯穿；角度数值常规字重；角数字（∠1/∠2）置于角弧外侧空白处，不与角弧叠加或被包围；几何同构（点位 / 线段 / 方位 / 比例照原卷）；初始态不预画待补辅助线；原卷有图注则重绘图带图注；`set_aspect("equal")` 图幅不压扁；每个垂足 / 辅助点有“点 + 辅助虚线 + 直角标记”三件套。
 - 引用：callout 内【解析】末尾、【易错点】前写 `![解题配图|600]({题目ID}-FIG01.svg)`；FIG 序号与 P 序号相互独立。
 
-### B5 终检四闸门（交付前必须全 0）
+### B5 交付前七道机械闸门（必须全 0）
 
-1. `tools/check_callout.py --dir <卷夹>`：四段 callout 结构。
-2. `tools/verify_imgs.py --vol <卷夹>`：图片缺失 / 孤儿 / 归属 / HTML 残留，`待修` 必须 0。
-3. `tools/check_label_clearance.py --vol <卷夹> [--all]`：SVG 标签避让（`--all` 连解析 FIG 一起扫）。
-4. `tools/pdf2md/pdf2md_verify.py --dir <卷夹>`：`$` 配对、填空线、圈号、残留 `$$`、行尾空白。
+一键入口 `tools/release_check.py --dir <试卷文件夹>` 串联（只读、不打包）：
 
-忠实度：扫描件 `fidelity_check.py --th 0.95`、文本层 `fidelity_text.py --th 0.98`。
+1. `check_callout.py --dir`：四段 callout 结构。
+2. `verify_imgs.py --vol`：图片缺失 / 孤儿 / 归属 / HTML 残留，`待修` 必须 0。
+3. `check_label_clearance.py --vol --all`：SVG 标签避让（`--all` 连解析 FIG 一起扫）。
+4. `check_geo_fig.py --vol`：几何 FIG 角标签出角外、弧标配色、相邻角分色、直角边悬空。
+5. `pdf2md/pdf2md_verify.py --dir`：`$` 配对、填空线、圈号、残留 `$$`、行尾空白。
+6. `check_answers.py --dir`：答案字段结构 / 格式（不判数学对错）。
+7. `check_frontmatter.py --dir`：元数据 id/source/knowledge/tags（不判内容对错）。
 
-### B6 归档与索引
+索引↔磁盘对账另跑 `check_index.py`；忠实度：扫描件 `fidelity_check.py --th 0.95`、文本层 `fidelity_text.py --th 0.98`。完整口径见 Rules 4.8.3 步骤 6。
 
-- 整卷移入上级对应学科文件夹（初中数学 / 初中物理 / …）；重建 `questions.json`（仓库根 `build-index.ps1`，输出 `[OK] 题目 N / 试卷 N / 知识点 N / 跳过 N`）。
-- 交付 zip 放主项目交付目录；**未获用户明确“同步”前不 commit / push**；提交时分组显式 `git add <路径>`、中文 conventional commit、禁 `git add -A`、不 amend、不 force push main。
+### B6 归档、打包与同步
+
+- 打包：`release_package.py --dir <试卷文件夹>`，zip 默认落本卷临时工作区「交付包/」，不进仓库根目录。
+- 归档：用户逐题/整卷确认后，把待处理「试卷文件夹」整体迁入 `试题题库/<学科>/` 对应卷夹，再 `build-index.ps1` 重建 `questions.json` / `index.html`（输出 `[OK] 题目 N / 试卷 N / 知识点 N / 跳过 N`，skipped=0）。
+- 清理：过程件（OCR 底稿、候选/中间/预览图、一次性脚本、卷内返工备份、交付包 zip）同步后送回收站（可恢复，不彻底抹除）；保留 tools 正式脚本、OCR `cache/`、脚本 `.bak`。
+- **未获用户明确“同步”前不 commit / push**；提交时分组显式 `git add <路径>`、中文 conventional commit、禁 `git add -A`、不 amend、不 force push main。
 
 ## 与其他技能、规则的衔接
 
